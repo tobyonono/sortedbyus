@@ -59,9 +59,9 @@ export const serviceList: Service[] = [
     offer: [
       { title: "Flowers and cakes", body: "Fresh bouquets and custom cakes from bakers and florists we trust." },
       { title: "Hampers", body: "Curated or made to order, for families, friends and clients." },
-      { title: "Same-day delivery", body: "Most Lagos gifts delivered the same day, timed to the minute." },
+      { title: "Same-day delivery", body: "Most Lagos requests are sorted the same day." },
       { title: "Party set-ups", body: "Balloons, décor and a cake, set up before the guest of honour arrives." },
-      { title: "Gifts from abroad", body: "Living overseas? We’ll make sure the surprise lands at home." },
+      { title: "Gifts from abroad", body: "Living overseas? We’ll deliver to your family at home, with photos so you know it’s done." },
       { title: "Corporate gifting", body: "Branded gifts for clients and staff, delivered across Nigeria." },
     ],
     examples: [{ label: "Flowers", text: "Flowers for my mum in Abuja on Sunday" }, { label: "Anniversary", text: "Dinner and flowers for our tenth anniversary" }, { label: "Corporate", text: "Thank-you gifts for 40 clients in December" }, { label: "Hampers", text: "A surprise hamper delivered to Ikoyi by 6pm" }, { label: "From abroad", text: "A birthday gift for my sister in Lagos, sent from London" }, { label: "Birthdays", text: "Balloons and a cake for a fifth birthday" }, { label: "Baby shower", text: "Gifts and décor for a baby shower" }, { label: "Graduation", text: "A cake and a photographer for a graduation" }],

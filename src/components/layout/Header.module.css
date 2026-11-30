@@ -47,7 +47,7 @@
   display: block;
   height: 34px;
   width: auto;
-  aspect-ratio: 191.77 / 34;
+  aspect-ratio: 221.42 / 34;
 }
 
 .right {
@@ -110,41 +110,63 @@
 .burger[data-open="true"] i:nth-child(2) { opacity: 0; }
 .burger[data-open="true"] i:nth-child(3) { top: 6px; transform: rotate(-45deg); }
 
-/* Menu panel — Røros timing: the panel fades in over 300ms while each link slides 20px in from the
-   left over 1.5s on a long ease-out, 30ms apart (stagger set inline in Header.tsx). Closing only fades
-   the panel; the links reset once it has gone. */
-.panel {
+/* Menu panel: a sheet that drops from the top over a dimmed page. Three columns: the photo of the page you're
+   pointing at, the main pages large, then the services, contact and request small. The sheet unfolds down
+   while each link slides 20px in from the left over 1.5s on a long ease-out, 30ms apart (Røros timing, stagger
+   set inline in Header.tsx). Closing folds the sheet back up; the links reset once it has gone. */
+.scrim {
   position: fixed;
   inset: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 160px var(--gutter) 48px;
-  background: var(--espresso);
+  z-index: 0;
+  background: rgb(14 9 5 / 0.78);
   opacity: 0;
   visibility: hidden;
-  transition: opacity var(--dur) var(--ease-out), visibility 0s linear var(--dur);
+  transition: opacity 400ms var(--ease-out), visibility 0s linear 400ms;
 }
-.panel[data-open="true"] {
+.scrim[data-open="true"] {
   opacity: 1;
   visibility: visible;
-  transition: opacity var(--dur) var(--ease-out), visibility 0s;
+  transition: opacity 500ms var(--ease-out), visibility 0s;
+}
+/* the sheet unfolds down from the top as it opens and folds back up as it closes: its clip edge travels on the
+   drawer curve (--ease-drawer), 500ms down and a quicker 400ms up */
+.panel {
+  --fold-open: 500ms;
+  --fold-close: 400ms;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1;
+  max-height: 100dvh;
+  overflow-y: auto;
+  padding: 128px var(--gutter) 72px;
+  background: var(--espresso);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path var(--fold-close) var(--ease-drawer), visibility 0s linear var(--fold-close);
+}
+.panel[data-open="true"] {
+  clip-path: inset(0);
+  visibility: visible;
+  transition: clip-path var(--fold-open) var(--ease-drawer), visibility 0s;
+}
+.panelInner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: start;
 }
 .panel ul {
   list-style: none;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
-  max-width: var(--content);
-  width: 100%;
 }
 .panel li {
   opacity: 0;
   transform: translateX(-20px);
-  /* reset after the panel's 300ms fade-out, so closing doesn't animate the links */
+  /* reset once the sheet has folded away, so closing doesn't animate the links */
   transition:
-    opacity 0s linear var(--dur),
-    transform 0s linear var(--dur);
+    opacity 0s linear var(--fold-close),
+    transform 0s linear var(--fold-close);
 }
 .panel[data-open="true"] li {
   opacity: 1;
@@ -153,96 +175,133 @@
     opacity var(--dur) var(--ease-out),
     transform 1.5s var(--ease-out);
 }
-/* Two columns: the main pages large on the left, "What we do" with the six services on the right */
-.panelNav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px 64px;
-  align-items: start;
-  max-width: var(--content);
-  width: 100%;
-  margin: 0 auto;
+
+/* the photo: every menu page's hero stacked, the pointed-at one fading in on top of the last. The one it
+   replaces stays fully shown underneath until the fade is done, so the dark frame never shows through mid-swap
+   (fading one out while the other fades in made it blink, twice when you crossed two links). */
+.photo {
+  grid-column: 1 / 5;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--espresso), var(--apricot) 6%);
 }
-.panelNav ul {
-  margin: 0;
+/* each photo is framed into the part the cut leaves showing (as the banners' --base-inset), so its subject
+   isn't hidden behind the block */
+.photo img {
+  position: absolute;
+  inset: 0 0 0 22%;
+  width: 78%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0s linear var(--dur);
 }
-.mainList {
-  order: -1;
+.photo img[data-on] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity var(--dur) var(--ease-out);
+}
+/* the page heroes' pointed block (home.module.css .heroBlock) on the photo's left, 30% of it to the point, so the
+   menu echoes the intro banner under it: the same colour (--muted), the right edge slanting out to a point at
+   mid-height and back at the hero's slope (depth 12% of the photo's height: 9% of its width at 4:3), the point
+   rounded the same way (6px in, the curve starting 25px up and down each edge). */
+.photo::after {
+  --base: 21%;
+  --tri-d: 9%;
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  background: var(--muted);
+  clip-path: polygon(0 0, var(--base) 0, calc(var(--base) + var(--tri-d)) 50%, var(--base) 100%, 0 100%);
+}
+@supports (clip-path: shape(from 0 0, line to 1px 1px)) {
+  .photo::after {
+    clip-path: shape(
+      from 0% 0%,
+      line to var(--base) 0%,
+      line to calc(var(--base) + var(--tri-d) - 6px) calc(50% - 25px),
+      curve to calc(var(--base) + var(--tri-d) - 6px) calc(50% + 25px) with calc(var(--base) + var(--tri-d)) 50%,
+      line to var(--base) 100%,
+      line to 0% 100%,
+      close
+    );
+  }
+}
+
+/* the page's edges, like the header: the photo lines up under the logo, the side column ends under Close */
+.mainNav {
+  grid-column: 6 / 10;
 }
 .mainList li a {
   display: inline-block;
   font-family: var(--display);
-  font-size: clamp(40px, 6vw, 72px);
-  line-height: 1.15;
+  font-size: clamp(36px, 4.2vw, 60px);
+  line-height: 1.22;
   letter-spacing: var(--tracking-display);
+  white-space: nowrap;
   color: var(--apricot);
   text-decoration-thickness: 3px;
 }
+
+.side {
+  grid-column: 10 / 13;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  padding-top: 10px;
+  color: var(--apricot);
+}
 .groupHead {
-  margin: 0 0 16px;
-  font-size: var(--fs-ui);
+  margin: 0 0 10px;
+  font-size: var(--fs-sm);
   color: rgb(var(--apricot-rgb) / 0.65);
 }
 .subList li a {
   display: inline-block;
-  padding: 6px 0;
-  font-family: var(--display);
-  font-size: clamp(22px, 2.2vw, 30px);
-  line-height: 1.2;
+  padding: 4px 0;
+  font-size: var(--fs-ui);
+  line-height: 1.35;
   color: var(--apricot);
-  text-decoration-thickness: 2px;
 }
-/* Menu underlines: thicker and set further below the text than the site default; on hover the line
-   eases up a little (not tight to the text). The current page's link keeps its underline. */
-.mainList li a,
-.subList li a {
-  text-underline-offset: 0.26em;
-}
-.mainList li a[aria-current="page"],
-.subList li a[aria-current="page"] {
-  text-decoration-color: currentColor;
-}
-@media (hover: hover) and (pointer: fine) {
-  .mainList li a:hover,
-  .subList li a:hover {
-    text-underline-offset: 0.18em;
-  }
-}
-.panelFoot {
-  max-width: var(--content);
-  width: 100%;
-  margin: 0 auto;
+/* Menu links: no underline; the one you point at fades back a little. */
+.mainList {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  color: var(--apricot);
+  flex-direction: column;
+  gap: 16px;
 }
-.panelCta {
-  display: inline-flex;
-  align-items: center;
+.subList {
+  display: flex;
+  flex-direction: column;
   gap: 10px;
-  padding: 14px 22px;
-  background: var(--butter);
-  color: var(--espresso);
-  border-radius: 2px;
-  font-weight: 500;
+}
+.menuLink {
   text-decoration: none;
-  transition: background-color var(--dur) var(--ease);
+  transition: opacity var(--dur) var(--ease);
+}
+/* the page you're on keeps its underline */
+.menuLink[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.1428em;
 }
 @media (hover: hover) and (pointer: fine) {
-  .panelCta:hover {
-    background: var(--butter-hover);
-  }
-  .panelCta:hover svg {
-    transform: translateX(3px);
+  .menuLink:hover {
+    opacity: 0.6;
   }
 }
-.panelContact {
-  display: flex;
-  gap: 28px;
-  flex-wrap: wrap;
+@media (prefers-reduced-motion: reduce) {
+  .photo img {
+    transition: none;
+  }
+  /* no fold: the sheet just appears and goes */
+  .panel,
+  .panel[data-open="true"] {
+    --fold-close: 0ms;
+    --fold-open: 0ms;
+  }
 }
 
 @media (max-width: 900px) {
@@ -277,16 +336,24 @@
     font-size: var(--fs-ui);
     gap: 10px;
   }
+  /* phones: the whole screen, one column, no photo */
   .panel {
-    padding-top: 120px;
-    overflow-y: auto;
+    inset: 0;
+    padding: 112px var(--gutter) 48px;
   }
-  .panelNav {
+  .panelInner {
     grid-template-columns: 1fr;
-    gap: 32px;
+    row-gap: 40px;
   }
-  .subList li a {
-    padding: 4px 0;
+  .photo {
+    display: none;
+  }
+  .mainNav,
+  .side {
+    grid-column: 1;
+  }
+  .side {
+    padding-top: 0;
   }
 }
 

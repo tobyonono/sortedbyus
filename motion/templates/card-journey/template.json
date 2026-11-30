@@ -1,7 +1,7 @@
 {
   "id": "card-journey",
   "name": "Card journey",
-  "description": "A camera glides across a wall of request cards, stopping on each featured photo card. Loops.",
+  "description": "A camera works down a wall of request cards, drifting on each featured photo card as its request rises in. Loops.",
   "engine": "code",
   "cavalryScene": "Sorted-by-Us-Card-Journey.cv",
   "controls": [
@@ -67,26 +67,30 @@
     {
       "key": "holdSeconds",
       "type": "number",
-      "label": "Hold on each card",
+      "label": "Time on each card",
       "unit": "s",
-      "min": 0.2,
+      "min": 0.8,
+      "max": 4,
+      "step": 0.05,
+      "group": "Camera",
+      "hint": "The camera drifts towards the next card while it's here"
+    },
+    {
+      "key": "glideSeconds",
+      "type": "number",
+      "label": "Glide to the next card",
+      "unit": "s",
+      "min": 0.6,
       "max": 3,
       "step": 0.05,
       "group": "Camera"
-    },
-    {
-      "key": "spring",
-      "type": "spring",
-      "label": "Camera glide",
-      "group": "Camera",
-      "hint": "Travel time is set by the spring"
     },
     {
       "key": "pillEntrance",
       "type": "entrance",
       "label": "Request appears",
       "group": "Camera",
-      "hint": "The featured card's request, each time the camera arrives"
+      "hint": "The featured card's request, as the camera reaches it. It stays once it's in."
     },
     {
       "key": "zoomIn",
@@ -372,7 +376,8 @@
         "request": "Flowers for an anniversary"
       }
     ],
-    "holdSeconds": 0.72,
+    "holdSeconds": 1.52,
+    "glideSeconds": 1.2,
     "zoomIn": 1.35,
     "zoomOut": 0.85,
     "colours": {
@@ -381,16 +386,9 @@
     "overlayOpacity": 36,
     "format": "landscape",
     "fps": 25,
-    "spring": {
-      "preset": "glide",
-      "stiffness": 22,
-      "damping": 9.4,
-      "mass": 1,
-      "velocity": 0
-    },
     "typeStyle": "display",
     "pillEntrance": {
-      "kind": "cut",
+      "kind": "rise",
       "spring": {
         "preset": "card",
         "stiffness": 388,

@@ -28,7 +28,7 @@
   --error: #9a3b2a; /* form validation text */
   /* The earth family: section bands, tiles and card cuts */
   --caramel: #b89562;
-  --terracotta: #a5745b;
+  --terracotta: #b28067; /* lifted from #a5745b (Nov 2026) so espresso text on it passes 4.5:1 (now 4.6) */
   --taupe: #9e8f7f;
   --apricot-rgb: 255 235 208; /* for rgb(var(--apricot-rgb) / alpha) on dark backgrounds */
 

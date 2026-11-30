@@ -178,6 +178,8 @@
   /* no outline: the lighter fill sets it off the band, and the coloured cut gives it a base */
   border-radius: 6px;
   background: color-mix(in srgb, var(--espresso), var(--apricot) 6%);
+  /* hover tilt: the angles are eased frame by frame in NetworkMap.tsx, so no CSS transition here */
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
 }
 .cardBody {
   flex: 1;

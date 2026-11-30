@@ -105,6 +105,10 @@ const timing = (n: number) => {
 
 /* reduced motion, read the React way so the server (which can't know) and the browser agree on first paint */
 const reduceQuery = "(prefers-reduced-motion: reduce)";
+/** how far the card tips at its edges on hover, in degrees */
+const TILT = 8;
+/** how softly the card follows the mouse (ms time constant: higher is softer and slower) */
+const TILT_EASE = 140;
 const subscribeReduce = (cb: () => void) => {
   const q = window.matchMedia(reduceQuery);
   q.addEventListener("change", cb);
@@ -123,6 +127,44 @@ export default function NetworkMap({ bare = false, wide = false, className = "" 
   const [inView, setInView] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const anims = useRef<SVGGElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  // hover tilt: the point under the mouse presses into the card, the opposite edge lifts (mouse only, not with
+  // reduced motion). The pointer sets a target; each frame the card glides part of the way there (frame-rate
+  // independent), so it never jumps or restarts mid-move. Written straight to CSS variables: no re-renders.
+  const tiltState = useRef({ x: 0, y: 0, tx: 0, ty: 0, raf: 0, last: 0 });
+  const tiltFrame = (now: number) => {
+    const s = tiltState.current;
+    const el = cardRef.current;
+    if (!el) return;
+    const dt = s.last ? Math.min(now - s.last, 64) : 16;
+    s.last = now;
+    const k = 1 - Math.exp(-dt / TILT_EASE);
+    s.x += (s.tx - s.x) * k;
+    s.y += (s.ty - s.y) * k;
+    el.style.setProperty("--tilt-x", `${s.x.toFixed(3)}deg`);
+    el.style.setProperty("--tilt-y", `${s.y.toFixed(3)}deg`);
+    const settled = Math.abs(s.tx - s.x) < 0.01 && Math.abs(s.ty - s.y) < 0.01;
+    s.raf = settled ? 0 : requestAnimationFrame(tiltFrame);
+    if (settled) s.last = 0;
+  };
+  const aim = (tx: number, ty: number) => {
+    const s = tiltState.current;
+    s.tx = tx;
+    s.ty = ty;
+    if (!s.raf) s.raf = requestAnimationFrame(tiltFrame);
+  };
+  const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = cardRef.current;
+    const map = el?.parentElement;
+    if (!el || !map || still || e.pointerType !== "mouse") return;
+    // measured from the card's flat box (not its tilted one), so the tilt never feeds back into itself
+    const p = map.getBoundingClientRect();
+    const x = (e.clientX - p.left - el.offsetLeft) / el.offsetWidth - 0.5;
+    const y = (e.clientY - p.top - el.offsetTop) / el.offsetHeight - 0.5;
+    aim(y * TILT, -x * TILT);
+  };
+  const untilt = () => aim(0, 0);
+  useEffect(() => () => cancelAnimationFrame(tiltState.current.raf), []);
   // the story whose answer is back at the card (tagged, so a new story always starts unsorted)
   const [sortedStory, setSortedStory] = useState<number | null>(null);
   const done = still || sortedStory === active;
@@ -207,6 +249,9 @@ export default function NetworkMap({ bare = false, wide = false, className = "" 
 
         {/* the request card: fills as the request lands, then shows our reply once the answers are back */}
         <div
+          ref={cardRef}
+          onPointerMove={tilt}
+          onPointerLeave={untilt}
           className={m.card}
           style={{ left: pct(card.x, W), top: pct(card.y, H), width: pct(card.w, W), minHeight: pct(card.h, H) }}
           aria-hidden="true"

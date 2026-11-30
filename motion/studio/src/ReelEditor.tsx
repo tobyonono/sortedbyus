@@ -15,7 +15,7 @@ import { compositionLinks } from "./links";
 import { baseId, isDraft, preferDrafts, readComposition, slugify, sourceOf, type Doc, type StoredDoc } from "./compositions";
 import { download, exportVideo } from "./exporter";
 import { ExportDialog, type ExportMeta } from "./ExportDialog";
-import { Exports, type SavedExport } from "./Exports";
+import { Exports, reviewPatch, type SavedExport } from "./Exports";
 import { Modal } from "./Modal";
 import { PlayablePreview } from "./PlayablePreview";
 import { Stage } from "./Stage";
@@ -94,7 +94,7 @@ export function ReelEditor({
   const loadExports = useCallback(async () => {
     try {
       const r = await client.fetch<{ exports?: SavedExport[] } | null>(
-        `*[_id == $id][0]{"exports": exports[]{_key, format, fps, seconds, createdAt, filename, approvedFor, "url": file.asset->url, "size": file.asset->size}}`,
+        `*[_id == $id][0]{"exports": exports[]{_key, format, fps, seconds, createdAt, filename, approvedFor, rejectedNote, rejectedAt, "url": file.asset->url, "size": file.asset->size}}`,
         { id },
       );
       setExports(r?.exports ?? []);
@@ -640,13 +640,15 @@ export function ReelEditor({
         <Campaigns client={client} id={reel._id} kind="reel" />
         <Exports
           items={exports ?? undefined}
-          onApprove={(key, channels) => {
-            setExports((x) => x?.map((e) => (e._key === key ? { ...e, approvedFor: channels } : e)) ?? x);
+          onReview={(key, review) => {
+            setExports((x) => x?.map((e) => (e._key === key ? { ...e, approvedFor: review.approvedFor, rejectedNote: review.rejectedNote, rejectedAt: review.rejectedAt } : e)) ?? x);
+            const { set, unset } = reviewPatch(key, review);
             client
               .patch(reel._id)
-              .set({ [`exports[_key=="${key}"].approvedFor`]: channels })
+              .set(set)
+              .unset(unset)
               .commit()
-              .catch((e) => fail("Couldn’t save the approval", e));
+              .catch((e) => fail("Couldn’t save the review", e));
           }}
         />
       </aside>

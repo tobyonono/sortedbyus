@@ -5,7 +5,7 @@ import { aspectLabel, compositionSource, FORMAT_KEYS, normalise, templateField, 
 import { download, exportVideo } from "./exporter";
 import { applyPhoto, Controls, type PhotoTarget } from "./Controls";
 import { ExportDialog, type ExportMeta } from "./ExportDialog";
-import { Exports, type SavedExport } from "./Exports";
+import { Exports, reviewPatch, type SavedExport } from "./Exports";
 import { NewComposition } from "./NewComposition";
 import { MediaPicker } from "./MediaPicker";
 import { Stage } from "./Stage";
@@ -159,7 +159,7 @@ export function Studio({ client }: { client: SanityClient }) {
     const request = ++exportRequest.current;
     try {
       const r = await client.fetch<{ exports?: SavedExport[] } | null>(
-        `*[_id == $id][0]{"exports": exports[]{_key, format, fps, seconds, createdAt, filename, approvedFor, "url": file.asset->url, "size": file.asset->size}}`,
+        `*[_id == $id][0]{"exports": exports[]{_key, format, fps, seconds, createdAt, filename, approvedFor, rejectedNote, rejectedAt, "url": file.asset->url, "size": file.asset->size}}`,
         { id },
       );
       if (latest.current?._id === id && request === exportRequest.current) setExports({ id, items: r?.exports ?? [] });
@@ -859,14 +859,17 @@ export function Studio({ client }: { client: SanityClient }) {
           <Campaigns client={client} id={doc._id} kind="composition" />
           <Exports
             items={exports?.id === doc._id ? exports.items : undefined}
-            onApprove={(key, channels) => {
+            onReview={(key, review) => {
               const id = doc._id;
-              setExports((x) => (x?.id === id && x.items ? { id, items: x.items.map((e) => (e._key === key ? { ...e, approvedFor: channels } : e)) } : x));
+              const apply = (e: SavedExport) => (e._key === key ? { ...e, approvedFor: review.approvedFor, rejectedNote: review.rejectedNote, rejectedAt: review.rejectedAt } : e);
+              setExports((x) => (x?.id === id && x.items ? { id, items: x.items.map(apply) } : x));
+              const { set, unset } = reviewPatch(key, review);
               client
                 .patch(id)
-                .set({ [`exports[_key=="${key}"].approvedFor`]: channels })
+                .set(set)
+                .unset(unset)
                 .commit()
-                .catch((e) => fail("Couldn’t save the approval", e));
+                .catch((e) => fail("Couldn’t save the review", e));
             }}
           />
         </Controls>

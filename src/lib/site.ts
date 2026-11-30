@@ -27,8 +27,8 @@ export const serviceNav = [
 ];
 
 export const nav = [
+  { label: "About us", href: "/about" },
   { label: "How it works", href: "/how-it-works" },
   { label: "Corporate", href: "/corporate" },
-  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

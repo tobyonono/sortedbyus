@@ -18,6 +18,7 @@ export default function CutBanner({
   block = true,
   align = "center",
   step = false,
+  staggered = false,
   className = "",
   children,
   style,
@@ -36,6 +37,9 @@ export default function CutBanner({
   /** the diagonal as the double cut turned on its side: two slanted runs with a soft jog back at half height
    *  (desktop). Set --edge-top further in than --edge-bottom, so the photo steps in on the bottom half. */
   step?: boolean;
+  /** the content doesn't rise as one block: its children bring themselves in, one after another, keyed off
+   *  the banner's [data-in] (e.g. the closing banners' heading, then button) */
+  staggered?: boolean;
   className?: string;
   children: ReactNode;
 } & Omit<ComponentPropsWithoutRef<"section">, "children">) {
@@ -49,6 +53,7 @@ export default function CutBanner({
       data-block={block || undefined}
       data-align={align}
       data-step={step || undefined}
+      data-staggered={staggered || undefined}
       style={{ ["--tone" as string]: tone, ...(base?.focus ? { ["--base-pos" as string]: base.focus } : {}), ...style }}
       {...rest}
     >

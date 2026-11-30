@@ -17,12 +17,15 @@ export default function Closing({ image, title = "Consider it sorted.", words, l
   focus?: string;
 }) {
   return (
-    <CutBanner base={image} block={false} className={h.banner} aria-labelledby="closing-heading" style={focus ? { ["--base-pos" as string]: focus } : undefined}>
+    <CutBanner base={image} block={false} staggered className={h.banner} aria-labelledby="closing-heading" style={focus ? { ["--base-pos" as string]: focus } : undefined}>
       <div className={h.bannerCopy}>
         <h2 id="closing-heading">
           {words?.trim() ? (levels?.trim() ? <Stagger text={words} levels={parseLevels(levels)} /> : words) : title}
         </h2>
-        <ButtonLink href={href} variant="primary" arrow>{cta}</ButtonLink>
+        {/* wrapped, so the entrance's transition never replaces the button's own hover and press transitions */}
+        <div>
+          <ButtonLink href={href} variant="primary" arrow>{cta}</ButtonLink>
+        </div>
       </div>
     </CutBanner>
   );

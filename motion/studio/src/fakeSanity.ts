@@ -68,7 +68,18 @@ export function fakeSanity(seed: Doc[]) {
             }
           }),
           p),
-        unset: (keys: string[]) => (ops.push((d) => keys.forEach((k) => delete d[k])), p),
+        unset: (keys: string[]) =>
+          (ops.push((d) =>
+            keys.forEach((k) => {
+              // exports[_key=="abc"].rejectedNote
+              const m = /^(\w+)\[_key=="([^"]+)"\]\.(\w+)$/.exec(k);
+              if (m) {
+                const item = (d[m[1]] ?? []).find((x: any) => x._key === m[2]);
+                if (item) delete item[m[3]];
+              } else delete d[k];
+            }),
+          ),
+          p),
         setIfMissing: (o: Record<string, any>) => (ops.push((d) => Object.keys(o).forEach((k) => (d[k] ??= o[k]))), p),
         append: (k: string, items: any[]) => (ops.push((d) => (d[k] = [...(d[k] ?? []), ...items])), p),
         commit: async () => {

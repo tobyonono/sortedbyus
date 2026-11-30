@@ -1,7 +1,9 @@
 // "Word roll": a column of words rolls one line at a time on a spring, the
 // line at the centre highlighted, next to a fixed lead word. The list repeats,
 // so the last word rolls into the first and the video loops seamlessly.
-import { colour, fontCss, formatSize, springAt, springSettling, type BaseData, type Control, type SpringValue, type Template } from "../../engine";
+// By the motion signature (docs/augments/motion-signature): each word rises into the slot from below, settles
+// without bouncing, and rests at least 0.6s before the next.
+import { colour, fontCss, formatSize, noBounce, springAt, springSettling, type BaseData, type Control, type SpringValue, type Template } from "../../engine";
 import spec from "./template.json";
 
 export interface WordRollData extends BaseData {
@@ -14,7 +16,6 @@ export interface WordRollData extends BaseData {
   fadeEdges: "on" | "off";
   holdSeconds: number;
   spring: SpringValue;
-  direction: "up" | "down";
   colours: { background: string; active: string; other: string };
 }
 
@@ -22,7 +23,7 @@ const defaults = { ...spec.defaults, words: spec.defaults.words.map((w, i) => ({
 
 function timing(d: WordRollData) {
   const hold = Math.max(1, Math.round(d.holdSeconds * d.fps));
-  const roll = Math.max(1, Math.round(springSettling(d.spring).seconds * d.fps));
+  const roll = Math.max(1, Math.round(springSettling(noBounce(d.spring)).seconds * d.fps));
   return { hold, roll, step: hold + roll };
 }
 
@@ -51,12 +52,12 @@ export const wordRoll: Template<WordRollData> = {
     const [W, H] = formatSize(d.format);
     const px = (d.typeSize / 100) * Math.min(W, H);
     const lineH = px * d.lineHeight;
-    const dir = d.direction === "up" ? 1 : -1;
+    const dir = 1; // the next word waits below and rises into the slot
 
     // Position in the list: whole steps plus the spring's progress through the current roll.
     const i = Math.floor(frame / step);
     const into = frame % step;
-    const p = into < hold ? 0 : into >= hold + roll - 1 ? 1 : springAt(d.spring, (into - hold) / d.fps);
+    const p = into < hold ? 0 : into >= hold + roll - 1 ? 1 : springAt(noBounce(d.spring), (into - hold) / d.fps);
     const pos = i + p;
 
     ctx.save();

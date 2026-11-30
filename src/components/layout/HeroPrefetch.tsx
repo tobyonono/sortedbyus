@@ -27,8 +27,8 @@ const pathOf = (el: EventTarget | null) => {
 /**
  * Next prefetches a page's code, not its images, so a click-through used to show the hero's blurred
  * placeholder while the photo downloaded. This starts the destination's hero photo downloading as soon as
- * someone points at, focuses or touches a link to it, and fetches every menu destination when the menu
- * opens (Header fires "sbu:menu-open").
+ * someone points at, focuses or touches a link to it. (It used to fetch every menu destination when the menu
+ * opened, but those full-size downloads held up the menu's own photo.)
  */
 export default function HeroPrefetch({ map }: { map: Record<string, string> }) {
   useEffect(() => {
@@ -39,16 +39,13 @@ export default function HeroPrefetch({ map }: { map: Record<string, string> }) {
       const p = pathOf(e.target);
       if (p) warm(p);
     };
-    const onMenu = () => Object.keys(heroes).forEach(warm);
     document.addEventListener("pointerover", onIntent, { passive: true });
     document.addEventListener("focusin", onIntent);
     document.addEventListener("touchstart", onIntent, { passive: true });
-    window.addEventListener("sbu:menu-open", onMenu);
     return () => {
       document.removeEventListener("pointerover", onIntent);
       document.removeEventListener("focusin", onIntent);
       document.removeEventListener("touchstart", onIntent);
-      window.removeEventListener("sbu:menu-open", onMenu);
     };
   }, [map]);
   return null;

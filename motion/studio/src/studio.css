@@ -296,7 +296,8 @@
   opacity: 1;
 }
 
-.studio .comp-menu > div {
+.studio .comp-menu > div,
+.studio .comp-menu > form {
   position: absolute;
   z-index: 5;
   top: 100%;
@@ -1705,7 +1706,7 @@
 }
 
 /* The row menu grows out of its ⋯ trigger (top right), quickly: it's opened often. */
-.studio .comp-menu[open] > div {
+.studio .comp-menu[open] > :is(div, form) {
   transform-origin: top right;
   transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -2065,4 +2066,67 @@
   justify-items: start;
   gap: 10px;
   padding: 24px 20px;
+}
+
+/* All videos: approval as a dot under each video (green approved, red rejected, amber needs approval), then campaign · edited */
+.studio .status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d99a1e;
+}
+.studio .status-dot[data-state="approved"] {
+  background: var(--ok);
+}
+.studio .status-dot[data-state="rejected"] {
+  background: var(--danger);
+}
+.studio .library-meta-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Exports: rejected with a note */
+.studio .export-rejected {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-top: 4px;
+}
+.studio .badge.rejected {
+  margin-left: 0;
+  background: #fbe4e2;
+  color: #8c1d17;
+}
+.studio .rejected-note {
+  color: var(--text);
+  font-size: 12px;
+  white-space: pre-wrap;
+}
+.studio .reject-menu > form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 260px;
+  padding: 8px;
+}
+.studio .reject-menu .approve-head {
+  padding: 0;
+}
+.studio .reject-note {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+  resize: vertical;
+}
+.studio .reject-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
 }

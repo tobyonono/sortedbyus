@@ -247,12 +247,14 @@ export default async function Home() {
         </section>
 
         {/* ---------- Closing banner: photo + angled photo cut + colour block (Narai-style) ---------- */}
-        <CutBanner base={must(c.closingImage)} block={false} className={s.banner} aria-labelledby="banner-heading">
+        <CutBanner base={must(c.closingImage)} block={false} staggered className={s.banner} aria-labelledby="banner-heading">
           <div className={s.bannerCopy}>
             <h2 id="banner-heading">{c.closingLevels?.trim() ? <Stagger text={c.closingHeading} levels={parseLevels(c.closingLevels)} /> : c.closingHeading}</h2>
-            <ButtonLink href="#request" variant="primary" arrow>
-              {c.closingButton}
-            </ButtonLink>
+            <div>
+              <ButtonLink href="#request" variant="primary" arrow>
+                {c.closingButton}
+              </ButtonLink>
+            </div>
           </div>
         </CutBanner>
       </main>

@@ -8,10 +8,38 @@
     "olive": "#a3a46e",
     "tan": "#987f61",
     "caramel": "#b89562",
-    "terracotta": "#a5745b",
+    "terracotta": "#b28067",
     "taupe": "#9e8f7f",
     "muted": "#4f3622",
     "white": "#ffffff"
+  },
+  "loud": {
+    "$comment": "Loud mode (EX-OP Scaffold, docs/augments/ex-op-scaffold/): for studio films and off-site pieces only, never the website. One pair per piece: the ink does the type and fills the tag, the tag's words take the ground. Amber on espresso leads. Every pair works both ways round.",
+    "colours": {
+      "amber": "#f59a45",
+      "umber": "#5a321a",
+      "oxblood": "#4a1912",
+      "coral": "#ff9b7a",
+      "deepMoss": "#2a3220",
+      "chartreuse": "#d3e27a",
+      "plum": "#3b1f33",
+      "pink": "#f5a3c7",
+      "night": "#1e2a3d",
+      "sky": "#9fc3f0",
+      "mint": "#bfe0c8"
+    },
+    "pairs": [
+      { "ink": "amber", "ground": "espresso", "lead": true },
+      { "ink": "espresso", "ground": "amber", "lead": true },
+      { "ink": "amber", "ground": "umber" },
+      { "ink": "coral", "ground": "oxblood" },
+      { "ink": "umber", "ground": "butter" },
+      { "ink": "chartreuse", "ground": "deepMoss" },
+      { "ink": "pink", "ground": "plum" },
+      { "ink": "sky", "ground": "night" },
+      { "ink": "oxblood", "ground": "apricot" },
+      { "ink": "deepMoss", "ground": "mint" }
+    ]
   },
   "fonts": {
     "display": "Herbik",
@@ -125,6 +153,15 @@
     "enter": 900
   },
   "rise": 16,
+  "signature": {
+    "$comment": "The motion signature, 'step, then rest' (docs/augments/motion-signature/motion-signature.md). Templates read these so every film moves the same way.",
+    "riseShare": 0.03,
+    "restSeconds": 0.6,
+    "cameraDriftPerSecond": 0.07,
+    "maxSteps": 2,
+    "arrive": "out",
+    "travel": "standard"
+  },
   "type": {
     "display": {
       "label": "Herbik",

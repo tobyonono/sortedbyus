@@ -22,6 +22,8 @@
   font-size: var(--fs-body);
   line-height: 1.45;
   text-align: center;
+  /* a step back from the heading it supports (the caramel bands set --muted to espresso; .dark keeps apricot) */
+  color: var(--muted);
 }
 /* Centred eyebrow above a centred .h2 (16px gap, like every other section label) */
 .labelCenter {
@@ -639,6 +641,20 @@
   padding: 0 var(--gutter);
   text-align: center;
 }
+/* Closing banners: the heading rises in, then the button 80ms behind it (the section intros' stagger), once
+   the banner is ~35% in view (CutBanner staggered sets [data-in] on .banner; hidden state only with JS) */
+.bannerCopy > * {
+  transition:
+    opacity var(--dur-enter) var(--ease-out) 0.1s,
+    transform var(--dur-enter) var(--ease-out) 0.1s;
+}
+.bannerCopy > :nth-child(2) {
+  transition-delay: 0.18s;
+}
+:global(.js) .banner:not([data-in]) .bannerCopy > * {
+  opacity: 0;
+  transform: translateY(var(--rise));
+}
 .bannerCopy h2 {
   font-family: var(--display);
   font-weight: 400;
@@ -693,7 +709,7 @@
   display: block;
   height: 34px;
   width: auto;
-  aspect-ratio: 191.77 / 34;
+  aspect-ratio: 221.42 / 34;
 }
 .footBottom {
   display: flex;

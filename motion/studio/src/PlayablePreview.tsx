@@ -1,17 +1,20 @@
-// A small live preview of any playable (template picker, reel screen strip,
+// A small live preview of any playable (template picker, All videos, reel screen strip,
 // composition picker). Waits for fonts and photos, then loops; or shows one
-// still frame when `still` is set.
+// still frame when `still` is set. A looping preview only draws while it's on screen, and
+// shows its `poster` frame instead for people who've asked for reduced motion.
 import { useEffect, useRef } from "react";
 import { formatSize, type Playable } from "../../engine";
 import { framePreparer } from "./framePrep";
 import { imageFor, loadFonts, preloadImages } from "./media";
 
 export function PlayablePreview({
-  playable, width, still, className, style, fluid,
+  playable, width, still, poster, className, style, fluid,
 }: {
   playable: Playable;
   width: number;
   still?: number;
+  /** Looping previews: the frame to show instead when reduced motion is on. */
+  poster?: number;
   className?: string;
   /** Display size overrides, e.g. a fixed box with object-fit: cover to crop. */
   style?: React.CSSProperties;
@@ -24,7 +27,7 @@ export function PlayablePreview({
   // Draw at the screen's pixel density so thumbnails stay sharp on retina displays.
   const dpr = typeof window === "undefined" ? 1 : Math.min(2, window.devicePixelRatio || 1);
   // Re-run when what's drawn changes, not on every render.
-  const key = `${playable.format}|${playable.fps}|${playable.frames()}|${playable.images().join("|")}|${still ?? ""}|${width}`;
+  const key = `${playable.format}|${playable.fps}|${playable.frames()}|${playable.images().join("|")}|${still ?? ""}|${poster ?? ""}|${width}`;
   const latest = useRef(playable);
   latest.current = playable;
 
@@ -51,14 +54,25 @@ export function PlayablePreview({
       prep(latest.current, frame, { width: W, height: H, fps: latest.current.fps, image: imageFor });
       paint(frame);
     };
+    // only animate while on screen (a grid of videos would otherwise all draw every frame)
+    let visible = true;
+    const io = new IntersectionObserver((entries) => (visible = entries.some((e) => e.isIntersecting)));
+    io.observe(canvas);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     Promise.all([loadFonts(), preloadImages(latest.current.images())])
       .then(() => {
         if (!active) return;
         if (still !== undefined) return draw(still);
-        const start = performance.now();
+        if (reduced && poster !== undefined) return draw(poster);
+        let elapsed = 0;
+        let prev = performance.now();
         const tick = (now: number) => {
           const p = latest.current;
-          draw(Math.max(0, Math.floor(((now - start) / 1000) * p.fps)) % Math.max(1, p.frames()));
+          if (visible) {
+            elapsed += now - prev;
+            draw(Math.max(0, Math.floor((elapsed / 1000) * p.fps)) % Math.max(1, p.frames()));
+          }
+          prev = now;
           raf = requestAnimationFrame(tick);
         };
         raf = requestAnimationFrame(tick);
@@ -66,6 +80,7 @@ export function PlayablePreview({
       .catch(() => {});
     return () => {
       active = false;
+      io.disconnect();
       cancelAnimationFrame(raf);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps

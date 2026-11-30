@@ -34,6 +34,15 @@ export function springAt(s: Spring, t: number): number {
   return 1 + x;
 }
 
+/**
+ * The motion signature's "settle, no bounce" (docs/augments/motion-signature): raise the damping to critical if
+ * it's below, so the spring arrives without overshooting. Its speed (stiffness) is kept.
+ */
+export function noBounce<S extends Spring>(s: S): S {
+  const critical = 2 * Math.sqrt(s.stiffness * Math.max(s.mass, 0.001));
+  return s.damping >= critical ? s : { ...s, damping: critical };
+}
+
 const SETTLE_LIMIT = 12;
 const settleCache = new Map<string, { seconds: number; capped: boolean }>();
 

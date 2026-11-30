@@ -1,8 +1,10 @@
-// "Card journey" in code. Mirrors the Cavalry film (Sorted-by-Us-Card-Journey.cv):
-// a staggered wall of request cards; a camera holds on each featured photo
-// card, pulls back, glides to the next and pushes in. The last stop returns to
-// the first, so it loops. Layout and camera numbers are the Cavalry ones.
-import { colour, drawCover, entrance, fontCss, formatSize, springAt, springSettling, withEntrance, type BaseData, type Control, type Ctx2D, type EntranceValue, type SpringValue, type Template } from "../../engine";
+// "Card journey" in code, moving by the motion signature (docs/augments/motion-signature/motion-signature.md):
+// a staggered wall of request cards, worked from the top down so the cards rise into view. On each featured
+// card the camera never stops: it drifts towards the next card and pushes in a little while the request rises in.
+// Then two steps: it pulls back, and glides to the next card, landing still drifting. Each request stays once
+// it's in. The last stop glides back to the first, so it loops. Layout numbers are from the Cavalry film.
+import brand from "../../brand.json";
+import { colour, drawCover, entrance, fontCss, noBounce, formatSize, withEntrance, type BaseData, type Control, type Ctx2D, type EntranceValue, type Template } from "../../engine";
 import spec from "./template.json";
 
 export interface Stop {
@@ -24,9 +26,10 @@ export interface FillCard {
 export interface CardJourneyData extends BaseData {
   stops: Stop[];
   fill: FillCard[];
+  /** How long the camera spends on each featured card, drifting towards the next. */
   holdSeconds: number;
-  /** The camera's glide between cards; it also sets how long the travel takes. */
-  spring: SpringValue;
+  /** The glide from one card to the next. */
+  glideSeconds: number;
   /** Brand type style for the requests and labels. */
   typeStyle: string;
   /** How the featured card's request pill comes in when the camera arrives. */
@@ -53,48 +56,86 @@ const CARD_H = 680;
 const RADIUS = 12;
 
 type Slot = { x: number; y: number };
+type Vec = [number, number];
 const SLOTS: Slot[] = COL_X.flatMap((x, c) => (c % 2 ? ROWS_B : ROWS_A).map((y) => ({ x, y })));
 const slotIndex = (x: number, y: number) => SLOTS.findIndex((s) => s.x === x && s.y === y);
-// Where the camera stops, in order: the film's four, then two more spread out.
-const STOP_SLOTS = [slotIndex(-330, 35), slotIndex(-1650, -795), slotIndex(1650, 795), slotIndex(1650, -1695), slotIndex(-990, 1625), slotIndex(990, 865)];
+// Where the camera stops, in order: top of the wall to the bottom, so each glide brings the cards up into view.
+const STOP_SLOTS = [slotIndex(1650, -1695), slotIndex(-1650, -795), slotIndex(-330, 35), slotIndex(1650, 795), slotIndex(-990, 1625), slotIndex(990, 865)];
 
 const frames = (s: number, fps: number) => Math.max(1, Math.round(s * fps));
-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-const easeSine = (v: number) => (1 - Math.cos(Math.PI * clamp01(v))) / 2;
 
-// The camera pulls back for LEAD seconds, then glides on the spring; travel
-// time = LEAD + the spring's settle time ("set by the spring").
-const LEAD = 0.57;
+/** Cubic Hermite: from p0 to p1 over u = 0 → 1, leaving at slope m0 and arriving at slope m1 (per unit u). */
+const hermite = (p0: number, p1: number, m0: number, m1: number, u: number) => {
+  const u2 = u * u, u3 = u2 * u;
+  return (2 * u3 - 3 * u2 + 1) * p0 + (u3 - 2 * u2 + u) * m0 + (-2 * u3 + 3 * u2) * p1 + (u3 - u2) * m1;
+};
+
+/** The camera's drift while it's on a card: a share of the frame's short side per second (brand.json). */
+const DRIFT_PER_SECOND = brand.signature.cameraDriftPerSecond;
+/** How much the camera pushes in while it drifts on a card: it lands at 91.5% of the zoom and creeps up to it. */
+const CREEP = 0.915;
+const PULL_BACK = 0.64; // seconds
+const PULL_GAP = 0.08; // seconds between the pull-back finishing and the glide starting
 
 function timing(d: CardJourneyData) {
   const hold = frames(d.holdSeconds, d.fps);
-  const settling = springSettling(d.spring);
-  const move = frames(LEAD + settling.seconds, d.fps);
-  return { hold, move, seg: hold + move, capped: settling.capped };
+  const move = frames(d.glideSeconds, d.fps);
+  return { hold, move, seg: hold + move };
 }
 
-/** Camera at a frame: centre in wall units, and zoom. Fitted to the Cavalry film. */
+function stopCount(d: CardJourneyData) {
+  return Math.max(1, Math.min(d.stops.length, STOP_SLOTS.length));
+}
+
+/** Camera at a frame: centre in wall units, and zoom. */
 function camera(frame: number, d: CardJourneyData) {
-  const { hold, move, seg, capped } = timing(d);
-  const n = Math.max(1, Math.min(d.stops.length, STOP_SLOTS.length));
+  const { hold, move, seg } = timing(d);
+  const n = stopCount(d);
   const i = Math.floor(frame / seg) % n;
-  const from = SLOTS[STOP_SLOTS[i]];
-  const to = SLOTS[STOP_SLOTS[(i + 1) % n]];
-  const travelFrame = Math.max(0, (frame % seg) - hold);
-  const t = travelFrame / d.fps;
-  const travel = t <= LEAD ? 0 : springAt(d.spring, t - LEAD);
-  const out = easeSine(t / (LEAD * 1.3)) - easeSine((Math.min(travel, 1) - 0.35) / 0.65);
-  // A slow spring can be far from its target at the cap. Ease the remaining
-  // distance and zoom over the last second, and always land on the final travel frame.
-  const finish = easeSine(1 - (move - 1 - travelFrame) / (capped ? d.fps : 2));
-  const pan = travel + (1 - travel) * finish;
-  return {
-    x: from.x + (to.x - from.x) * pan,
-    y: from.y + (to.y - from.y) * pan,
-    zoom: d.zoomIn - (d.zoomIn - d.zoomOut) * out * (1 - finish),
+  const local = frame % seg;
+  const centre = (k: number): Vec => {
+    const s = SLOTS[STOP_SLOTS[((k % n) + n) % n]];
+    return [s.x, s.y];
   };
-}
+  // each card's drift points at the next card (straight down the wall if there's only one)
+  const dirAt = (k: number): Vec => {
+    const a = centre(k), b = centre(k + 1);
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy);
+    return l ? [dx / l, dy / l] : [0, 1];
+  };
+  const speed = (DRIFT_PER_SECOND * 1080) / d.zoomIn / d.fps; // wall units per frame
+  const half = (speed * hold) / 2;
+  const enter = (k: number): Vec => { const c = centre(k), v = dirAt(k); return [c[0] - v[0] * half, c[1] - v[1] * half]; };
+  const leave = (k: number): Vec => { const c = centre(k), v = dirAt(k); return [c[0] + v[0] * half, c[1] + v[1] * half]; };
 
+  let x: number, y: number;
+  if (local <= hold) {
+    const e = enter(i), v = dirAt(i);
+    x = e[0] + v[0] * speed * local;
+    y = e[1] + v[1] * speed * local;
+  } else {
+    // the glide picks up from the drift and lands on the next card already drifting
+    const u = (local - hold) / move;
+    const a = leave(i), b = enter(i + 1), va = dirAt(i), vb = dirAt(i + 1);
+    x = hermite(a[0], b[0], va[0] * speed * move, vb[0] * speed * move, u);
+    y = hermite(a[1], b[1], va[1] * speed * move, vb[1] * speed * move, u);
+  }
+
+  // zoom: creeps in through the drift, pulls back (step one), stays wide for the first part of the glide, then
+  // settles in on the next card (step two), arriving at the creep's speed so it carries straight on
+  const zIn = d.zoomIn, zOut = d.zoomOut;
+  const pull = frames(PULL_BACK, d.fps);
+  const creepEnd = Math.max(0, hold - pull - frames(PULL_GAP, d.fps));
+  const zLand = creepEnd > 0 ? zIn * CREEP : zIn;
+  const slope = creepEnd > 0 ? (zIn - zLand) / creepEnd : 0; // zoom per frame
+  const settleStart = hold + Math.round(move * 0.4);
+  let zoom: number;
+  if (local <= creepEnd) zoom = zLand + slope * local;
+  else if (local <= creepEnd + pull) zoom = hermite(zIn, zOut, slope * pull, 0, (local - creepEnd) / pull);
+  else if (local <= settleStart) zoom = zOut;
+  else zoom = hermite(zOut, zLand, 0, slope * (seg - settleStart), (local - settleStart) / (seg - settleStart));
+  return { x, y, zoom };
+}
 function luminance(hex: string) {
   const n = parseInt(hex.slice(1), 16);
   const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => v / 255);
@@ -138,8 +179,7 @@ export const cardJourney: Template<CardJourneyData> = {
   controls: spec.controls as Control[],
 
   frames(d) {
-    const n = Math.max(1, Math.min(d.stops.length, STOP_SLOTS.length));
-    return n * timing(d).seg;
+    return stopCount(d) * timing(d).seg;
   },
 
   images(d) {
@@ -172,14 +212,19 @@ export const cardJourney: Template<CardJourneyData> = {
     const halfW = W / 2 / s + CARD_W;
     const halfH = H / 2 / s + CARD_H;
 
-    // The stop the camera is on, and how long since it arrived (for the pill's entrance).
+    // The stop the camera is on, and how long since it arrived (for the pill's entrance). A featured card's
+    // request rises in as the camera reaches it and stays; cards still to come don't show theirs yet.
     const { seg } = timing(d);
-    const nStops = Math.max(1, Math.min(d.stops.length, STOP_SLOTS.length));
-    const currentSlot = STOP_SLOTS[Math.floor(frame / seg) % nStops];
+    const nStops = stopCount(d);
+    const current = Math.floor(frame / seg) % nStops;
     const sinceArrival = (frame % seg) / d.fps;
 
     const stopAt = new Map<number, Stop>();
-    d.stops.slice(0, STOP_SLOTS.length).forEach((st, i) => stopAt.set(STOP_SLOTS[i], st));
+    const stopOrder = new Map<number, number>();
+    d.stops.slice(0, STOP_SLOTS.length).forEach((st, i) => {
+      stopAt.set(STOP_SLOTS[i], st);
+      stopOrder.set(STOP_SLOTS[i], i);
+    });
     let fillIndex = 0;
 
     SLOTS.forEach((slot, si) => {
@@ -210,8 +255,9 @@ export const cardJourney: Template<CardJourneyData> = {
           ctx.fillStyle = colour("espresso");
           textBlock(ctx, quote(photoCard.request), slot.x, slot.y, 432, 31, 1.25, d.typeStyle);
         };
-        if (stop && si === currentSlot) withEntrance(ctx, entrance(d.pillEntrance, sinceArrival), { x: slot.x, y: slot.y, w: 456, h: 116 }, pill);
-        else pill();
+        const order = stop ? (stopOrder.get(si) ?? 0) : -1;
+        if (stop && order === current) withEntrance(ctx, entrance({ ...d.pillEntrance, spring: noBounce(d.pillEntrance.spring) }, sinceArrival), { x: slot.x, y: slot.y, w: 456, h: 116 }, pill);
+        else if (!stop || order < current) pill();
       } else if (fill) {
         const bg = colour(fill.colour);
         roundRect(ctx, x, y, CARD_W, CARD_H, RADIUS);

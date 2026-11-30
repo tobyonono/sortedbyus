@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 import Wordmark from "@/components/ui/Wordmark";
-import { Arrow } from "@/components/ui/Button";
 import { nav, serviceNav, site, whatsappHref } from "@/lib/site";
+import imageLoader from "@/lib/image-loader";
 import styles from "./Header.module.css";
 
 /** How far (px) you scroll back up before the hidden header slides back in. */
@@ -13,16 +13,19 @@ const REVEAL_AFTER = 48;
 
 type Mode = "top" | "hidden" | "shown";
 
+/** The menu photo is about a third of the screen wide on desktop and hidden on phones. */
+const PHOTO_WIDTHS = [640, 1080, 1600];
+const PHOTO_SIZES = "(min-width: 901px) 34vw, 1px";
+
 export default function Header({
   services = serviceNav,
+  photos = {},
   whatsappHref: waHref = whatsappHref(),
-  whatsappDisplay = site.whatsappDisplay,
-  email = site.email,
 }: {
   services?: { label: string; href: string }[];
+  /** hero photo per path: the menu shows the one for the link you point at */
+  photos?: Record<string, string>;
   whatsappHref?: string;
-  whatsappDisplay?: string;
-  email?: string;
 } = {}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -38,6 +41,33 @@ export default function Header({
     animate: boolean;
   }>({ mode: "top", animate: false });
   const [slotH, setSlotH] = useState<number>();
+  // the menu photo: the page you're pointing at, else the page you're on. Desktop only (phones hide it), and
+  // fetched ahead so it's there when the menu opens: once the page has settled, just the one it opens on;
+  // the moment you point at or focus the Menu button, the rest.
+  const [shown, setShown] = useState<string>();
+  const [warm, setWarm] = useState<"none" | "first" | "all">("none");
+  const photoFor = (href?: string) => (href && photos[href] ? href : photos[pathname] ? pathname : "/");
+  const active = photoFor(shown);
+  const desktop = () => window.matchMedia("(min-width: 901px)").matches;
+  const warmAll = () => {
+    if (desktop()) setWarm("all");
+  };
+  useEffect(() => {
+    if (!desktop()) return;
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
+    const id = idle(() => setWarm((w) => (w === "none" ? "first" : w)));
+    return () => (window.cancelIdleCallback ?? window.clearTimeout)(id);
+  }, []);
+  const point = (href: string) => ({ onPointerEnter: () => setShown(href), onFocus: () => setShown(href) });
+  // leaving a list of links (pointer or keyboard) goes back to the current page's photo. Set on the list, not
+  // each link, so crossing the gap between two links doesn't flash back to it.
+  const release = {
+    onPointerLeave: () => setShown(undefined),
+    onBlur: (e: FocusEvent<HTMLElement>) => {
+      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setShown(undefined);
+    },
+  };
+  const close = () => setOpen(false);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -79,7 +109,11 @@ export default function Header({
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    // back to the current page's photo once the menu has folded away, so it doesn't swap as the menu opens
+    if (!open) {
+      const t = window.setTimeout(() => setShown(undefined), 450);
+      return () => window.clearTimeout(t);
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -121,9 +155,10 @@ export default function Header({
             className={styles.menuBtn}
             aria-expanded={open}
             aria-controls="site-menu"
+            onPointerEnter={warmAll}
+            onFocus={warmAll}
             onClick={() => {
-              // warm the menu destinations' hero photos (HeroPrefetch)
-              if (!open) window.dispatchEvent(new Event("sbu:menu-open"));
+              if (!open) warmAll();
               setOpen((o) => !o);
             }}
           >
@@ -136,6 +171,8 @@ export default function Header({
           </button>
         </div>
 
+        {/* the page below dims while the menu is down; clicking it closes the menu */}
+        <div className={styles.scrim} data-open={open} onClick={close} aria-hidden="true" />
         <div
           id="site-menu"
           className={styles.panel}
@@ -143,51 +180,50 @@ export default function Header({
           aria-hidden={!open}
           inert={!open}
         >
-          <nav aria-label="Main" className={styles.panelNav}>
-            {/* What we do: the six service pages, grouped under one heading */}
-            <div className={styles.group}>
-              <p className={styles.groupHead} style={open ? { transitionDelay: "0ms" } : undefined}>What we do</p>
-              <ul className={styles.subList}>
-                {services.map((item, i) => (
-                  <li key={item.href} style={open ? { transitionDelay: `${(i + 1) * 30}ms` } : undefined}>
-                    <Link href={item.href} onClick={() => setOpen(false)} className="hover-link" aria-current={current(item.href)}>
+          <div className={styles.panelInner}>
+            {/* the photo of the page you're pointing at, crossfading as you move down the links */}
+            <div className={styles.photo} aria-hidden="true">
+              {Object.entries(photos)
+                .filter(([path]) => warm === "all" || (warm === "first" && path === active))
+                .map(([path, src]) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={path}
+                    src={imageLoader({ src, width: 1080 })}
+                    srcSet={PHOTO_WIDTHS.map((w) => `${imageLoader({ src, width: w })} ${w}w`).join(", ")}
+                    sizes={PHOTO_SIZES}
+                    alt=""
+                    fetchPriority={path === active ? "high" : "low"}
+                    data-on={path === active || undefined}
+                  />
+                ))}
+            </div>
+            <nav aria-label="Main" className={styles.mainNav}>
+              <ul className={styles.mainList} {...release}>
+                {nav.map((item, i) => (
+                  // Røros stagger: 30ms between links (only while opening; closing just fades the panel)
+                  <li key={item.href} style={open ? { transitionDelay: `${i * 30}ms` } : undefined}>
+                    <Link href={item.href} onClick={close} {...point(item.href)} className={styles.menuLink} aria-current={current(item.href)}>
                       {item.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </div>
-            <ul className={styles.mainList}>
-              {nav.map((item, i) => (
-                // Røros stagger: 30ms between links (only while opening; closing just fades the panel)
-                <li key={item.href} style={open ? { transitionDelay: `${i * 30}ms` } : undefined}>
-                  <Link href={item.href} onClick={() => setOpen(false)} className="hover-link" aria-current={current(item.href)}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className={styles.panelFoot}>
-            <Link
-              href="/#request"
-              onClick={() => setOpen(false)}
-              className={styles.panelCta}
-            >
-              Make a request <Arrow />
-            </Link>
-            <div className={styles.panelContact}>
-              <a
-                className="hover-link"
-                href={waHref}
-                target="_blank"
-                rel="noreferrer"
-              >
-                WhatsApp {whatsappDisplay}
-              </a>
-              <a className="hover-link" href={`mailto:${email}`}>
-                {email}
-              </a>
+            </nav>
+            <div className={styles.side}>
+              {/* What we do: the six service pages, small, beside the main pages */}
+              <nav aria-label="Services">
+                <p className={styles.groupHead}>What we do</p>
+                <ul className={styles.subList} {...release}>
+                  {services.map((item, i) => (
+                    <li key={item.href} style={open ? { transitionDelay: `${(i + nav.length) * 30}ms` } : undefined}>
+                      <Link href={item.href} onClick={close} {...point(item.href)} className={styles.menuLink} aria-current={current(item.href)}>
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </div>
           </div>
         </div>

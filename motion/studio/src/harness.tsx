@@ -215,7 +215,7 @@ function harnessSeed() {
 function harnessSeedBase() {
   return [
               { _id: "old1", _type: "motionComposition", title: "Launch flash (old format)", template: "sort-flash", data: { lead: "Sort", beats: [{ _key: "a", word: "flowers", image: "gifts" }, { _key: "b", word: "a boat trip", image: "boat" }], wordMotion: "rise" } },
-              { _id: "t1", _type: "motionComposition", title: "Intro: Consider it sorted", template: "title-card", titleCard: {} },
+              { _id: "t1", _type: "motionComposition", title: "Intro: Consider it sorted", template: "title-card", titleCard: {}, exports: [{ _key: "e1", format: "portrait", fps: 25, seconds: 3.5, createdAt: "2026-11-28T10:00:00Z", filename: "intro.mp4" }] },
               { _id: "w1", _type: "motionComposition", title: "What we sort", template: "word-roll", wordRoll: { holdSeconds: 0.35 } },
               { _id: "p1", _type: "motionComposition", title: "Lunch for twelve", template: "photo-caption", photoCaption: {} },
               {

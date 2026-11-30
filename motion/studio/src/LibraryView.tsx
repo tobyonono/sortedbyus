@@ -1,12 +1,13 @@
 // "All videos": every composition and reel as a grid of thumbnails, with filters. Opened from the
-// sidebar (All videos, Needs review, a campaign). Thumbnails only draw once scrolled into view, so
+// sidebar (All videos, Needs review, a campaign). Thumbnails play on a loop, like the New picker's; they only
+// draw once scrolled into view (and pause when scrolled away), so
 // a library of hundreds stays fast.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { SanityClient } from "@sanity/client";
 import { normaliseReel, reelSource, type ReelData } from "../../engine";
 import { baseId, isDraft, preferDrafts, readComposition, sourceOf, type Doc, type StoredDoc } from "./compositions";
 import { PlayablePreview } from "./PlayablePreview";
-import { templateById, TEMPLATES } from "./templates";
+import { TEMPLATES } from "./templates";
 
 export type LibraryFilter = {
   kind?: "all" | "reel" | "composition";
@@ -27,12 +28,17 @@ type Item = {
   review: boolean;
   status: string | null;
   approved: boolean;
+  rejected: string | null;
   thumb: (() => ReturnType<NonNullable<ReturnType<typeof sourceOf>>>) | null;
-  meta: string;
 };
 
-type Exported = { exports?: { approvedFor?: string[] }[] };
+type Exported = { exports?: { approvedFor?: string[]; rejectedNote?: string; createdAt?: string }[] };
 const approvedOf = (d: Exported) => !!d.exports?.some((e) => e.approvedFor?.length);
+/** The note on the newest export, if that one was rejected (and nothing's approved). */
+const rejectedOf = (d: Exported) => {
+  const newest = [...(d.exports ?? [])].sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""))[0];
+  return !approvedOf(d) && newest?.rejectedNote ? newest.rejectedNote : null;
+};
 
 const ago = (iso: string) => {
   const s = (Date.now() - new Date(iso).getTime()) / 1000;
@@ -87,7 +93,6 @@ export function LibraryView({
     const out: Item[] = [];
     for (const [k, raw] of comps) {
       const doc = byBase.get(k)!;
-      const t = templateById(doc.template);
       const pair = compPairs.get(k)!;
       const src = sourceOf(doc);
       out.push({
@@ -99,8 +104,8 @@ export function LibraryView({
         review: pair.draft,
         status: pair.draft ? (pair.published ? "Unpublished changes" : "Draft") : null,
         approved: approvedOf(raw),
+        rejected: rejectedOf(raw),
         thumb: src ? () => src(doc.data.format, doc.data.fps) : null,
-        meta: t?.name ?? doc.template,
       });
     }
     const reels = preferDrafts(docs.reels);
@@ -119,14 +124,20 @@ export function LibraryView({
         review: isDraft(raw._id),
         status: isDraft(raw._id) ? "Draft" : null,
         approved: approvedOf(raw),
+        rejected: rejectedOf(raw),
         thumb: reel.screens.length ? () => reelSource(reel, resolve)(reel.format, reel.fps) : null,
-        meta: `Reel · ${reel.screens.length} ${reel.screens.length === 1 ? "screen" : "screens"}`,
       });
     }
     return out;
   }, [docs]);
 
   const campaign = campaigns.find((c) => c._id === filter.campaign);
+  // which campaigns each video is in, by its id without "drafts."
+  const campaignsOf = useMemo(() => {
+    const m = new Map<string, string[]>();
+    for (const c of campaigns) for (const ref of c.motion) m.set(baseId(ref), [...(m.get(baseId(ref)) ?? []), c.title]);
+    return m;
+  }, [campaigns]);
   const shown = useMemo(() => {
     const inCampaign = campaign ? new Set(campaign.motion.map(baseId)) : null;
     const list = items.filter(
@@ -196,19 +207,24 @@ export function LibraryView({
           </div>
         ) : (
           <ul className="library-grid">
-            {shown.map((i) => (
-              <li key={i.id}>
-                <button className="library-card" onClick={() => onOpen(i.id, i.kind)} title={i.title}>
-                  <Lazy>{i.thumb ? <PlayablePreview playable={i.thumb()} width={200} still={25} className="library-thumb" fluid /> : <span className="library-thumb empty" />}</Lazy>
-                  <span className="library-name">{i.title}</span>
-                  <span className="comp-meta">
-                    {i.status && <em className="badge">{i.status}</em>}
-                    {i.approved && <em className="badge approved">Approved</em>}
-                    {[i.meta, ago(i.updatedAt)].join(" · ")}
-                  </span>
-                </button>
-              </li>
-            ))}
+            {shown.map((i) => {
+              // under each video: a dot for where it is in approval (green approved, red rejected, amber waiting), the campaign(s) it's in, and when it was edited
+              const state = i.approved ? "approved" : i.rejected ? "rejected" : "pending";
+              const stateLabel = i.approved ? "Approved" : i.rejected ? `Rejected: ${i.rejected}` : "Needs approval";
+              const inCampaigns = campaignsOf.get(baseId(i.id)) ?? [];
+              return (
+                <li key={i.id}>
+                  <button className="library-card" onClick={() => onOpen(i.id, i.kind)} title={i.title}>
+                    <Lazy>{i.thumb ? <PlayablePreview playable={i.thumb()} width={200} poster={25} className="library-thumb" fluid /> : <span className="library-thumb empty" />}</Lazy>
+                    <span className="library-name">{i.title}</span>
+                    <span className="comp-meta">
+                      <i className="status-dot" data-state={state} title={stateLabel} aria-label={stateLabel} role="img" />
+                      <span className="library-meta-text">{[inCampaigns.join(", "), ago(i.updatedAt)].filter(Boolean).join(" · ")}</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         )}
       </main>

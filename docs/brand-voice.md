@@ -1,7 +1,7 @@
 # Brand voice: Sorted by Us
 
 Source: copy the owner approved or rejected on the live site, the positioning work against the How&How
-branding handbook, and the copy research in `docs/copy-research.md`. Last updated: 19 November 2026. Used by the `site-copy` skill: every line of site copy
+branding handbook, and the copy research in `docs/copy-research.md`. Last updated: 28 November 2026. Used by the `site-copy` skill: every line of site copy
 should trace back to this file.
 
 ## Audience
@@ -105,6 +105,7 @@ aso-ebi · owambe · Detty December · back home · Mum / Mummy and Daddy · the
 | "Something else?" | Tell us what you have in mind. We'll look into it and let you know what's possible. |
 | Corporate | When a request falls between departments, it still needs doing. We'll find the right option, send a quote and arrange it once you've approved. |
 | Short brand lines | Consider it sorted. · Here or away, consider it sorted. · More life, less admin |
+| Service closing phrases | From your list to their door (Gifts & Celebrations, chosen 30 Nov 2026 over "The hassle's ours to handle", which led with the hassle, and "We deliver, you get the thanks") |
 | Buttons | Make a request · See what we sort · Talk to us about your team |
 | Errors and prompts | Add your name. · Add a WhatsApp or phone number so we can reply. · Pick a date, or choose Today. |
 | 404 | This page got stuck in traffic / We can't find the page you were looking for. (wit in a small place; the line under it stays plain and doesn't repeat the "Back home" button) |
@@ -121,6 +122,8 @@ aso-ebi · owambe · Detty December · back home · Mum / Mummy and Daddy · the
 - Real places, spelled right: Lagos (Island, Mainland, Lekki, Surulere), Abuja, Tarkwa Bay, Jos.
 - Always "Sorted by Us" in full, never "Sorted" on its own: The Sorted Concierge is a Lagos competitor with a
   near-identical name.
+- "Abroad" is fine on the site; it's how people describe themselves. In direct replies (WhatsApp, email) to a
+  client living in another country, use their city instead. Rules: `docs/augments/regional-adaptivity/home-and-away.md`.
 - Plain adult reading level. Fees and payment can be visible, never the first thing someone reads.
 
 ## Claims, held verbatim

@@ -61,7 +61,7 @@
     opacity var(--dur-enter) var(--ease-out) 0.1s,
     transform var(--dur-enter) var(--ease-out) 0.1s;
 }
-:global(.js) .cut:not([data-in]) .content {
+:global(.js) .cut:not([data-in]):not([data-staggered]) .content {
   opacity: 0;
   transform: translateY(var(--rise));
 }

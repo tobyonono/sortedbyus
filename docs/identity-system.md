@@ -15,6 +15,31 @@ The system gets a wide range of looks from very few parts:
 | Espresso and cream | `--espresso` #2F2116, `--cream` #FCFAF6 | page grounds and text |
 | Type | Display serif for headings, sans for everything else | `--display`, `--body` |
 
+## Which cut, which colour, where
+
+Pick the cut by the surface, and the colour by the table. Don't invent a sixth shape: if a new surface
+doesn't fit a row, use the row it's closest to and note the decision here.
+
+| Surface | Cut | Colour | Where it lives |
+|---|---|---|---|
+| Top of a page (hero) | Pointed block: the right edge slants out to a rounded point at mid-height and back | `--muted` (umber), always | `home.module.css` `.heroBlock` |
+| Menu photo | The hero's pointed block, 30% of the photo, so the open menu echoes the hero under it | `--muted`, always | `Header.module.css` `.photo::after` |
+| Banner inside a page | Angled block (`CutBanner`); stepped (`step`) where the banner sits between sections on Home | An earth colour, or `--muted` for the Corporate banner | `CutBanner` |
+| Closing banner (end of a page) | Angled photo edge, no colour block (`block={false}`) | None: the photo and its tint | `Closing.tsx`, `CutBanner` |
+| Cards (offers, models, "If something goes wrong") | Soft sawtooth along the foot (`.cut` + `.saw`); the offer cards' rises on hover | Earth colours in palette order: `earth(i)` | `pages.module.css` |
+| The map's request card | Soft sawtooth along the foot, holding "On it" and the reply | `earth(story)` | `NetworkMap.module.css` `.cardFoot` |
+| Colour tiles (About values) | Double cut, tone on tone, on hover | The tile's own colour, deepened with espresso | `Principles.module.css` |
+
+The sawtooth and the double cut are our heritage, distilled from fabric patterns down to two teeth: see
+`docs/augments/heritage-capsule/sawtooth.md`. Two teeth, never a repeating border.
+
+**Always**
+- One cut per surface. Never two blocks on one photo.
+- Butter never fills a cut.
+- Colours come from the system (this table), never from the photo.
+- Service colours (slate, marigold, sage, copper, moss, mauve) are **off-site only**: stickers, packaging,
+  social highlights. On the site, everything uses the earth colours. See `docs/collins-augments.md`.
+
 ## Rule 1: the cut is our frame for content we don't make
 
 Most of our photos aren't ours. Today they're stock; later they'll be client and partner photos. The cut
@@ -52,8 +77,9 @@ None goes on the page bare.
 ## Rule 2: one point of tension per page (on hold)
 
 **Status, Nov 2026:** we tried amber (#F59A45) type on a richer umber hero block (#5A321A), then reverted
-both. The hero is back to apricot on `--muted`, and neither colour is in the code. The rule below is how to
-use them if they come back.
+both. The hero is back to apricot on `--muted`, and neither colour is in the code. Since the EX-OP Scaffold
+(`docs/augments/ex-op-scaffold/`), the site stays quiet and amber is for loud pieces off the site and in the
+motion studio. The rule below is kept for reference.
 
 Everything else on the site is calm and harmonious: cream on brown, butter for actions. That's right for a
 concierge. One place per page is allowed a jolt: amber type on the umber hero cut. They're the same warm

@@ -1,5 +1,7 @@
 // Exports saved to Sanity for the open composition: newest first, each with a
-// download link. Files live in the Sanity media library as video files.
+// download link. Files live in the Sanity media library as video files. Each can be approved for
+// channels, or rejected with a note saying what needs to change.
+import { useRef, useState } from "react";
 import { aspectLabel, brand, type FormatKey } from "../../engine";
 
 export interface SavedExport {
@@ -13,6 +15,24 @@ export interface SavedExport {
   filename?: string;
   /** Channels this video is approved for (brand.channels values). */
   approvedFor?: string[];
+  /** Why it was rejected, when someone has rejected it. Approving it again clears this. */
+  rejectedNote?: string;
+  rejectedAt?: string;
+}
+
+/** Where an export stands in review: approved for at least one channel, rejected with a note, or neither. */
+export type Review = { approvedFor: string[]; rejectedNote?: string; rejectedAt?: string };
+
+/** The Sanity patch for an export's review: set what's there, unset a cleared rejection. */
+export function reviewPatch(key: string, r: Review) {
+  const at = (f: string) => `exports[_key=="${key}"].${f}`;
+  const set: Record<string, unknown> = { [at("approvedFor")]: r.approvedFor };
+  const unset: string[] = [];
+  if (r.rejectedNote) {
+    set[at("rejectedNote")] = r.rejectedNote;
+    set[at("rejectedAt")] = r.rejectedAt;
+  } else unset.push(at("rejectedNote"), at("rejectedAt"));
+  return { set, unset };
 }
 
 const CHANNEL_LABEL = Object.fromEntries(
@@ -29,11 +49,11 @@ const when = (iso: string) =>
 
 export function Exports({
   items,
-  onApprove,
+  onReview,
 }: {
   items: SavedExport[] | null | undefined;
-  /** Save which channels an export is approved for. */
-  onApprove?: (key: string, channels: string[]) => void;
+  /** Save an export's review: the channels it's approved for, or a rejection with a note. */
+  onReview?: (key: string, review: Review) => void;
 }) {
   return (
     <section className="section exports">
@@ -68,9 +88,15 @@ export function Exports({
                       ))}
                     </span>
                   )}
+                  {e.rejectedNote && (
+                    <span className="export-rejected">
+                      <em className="badge rejected">Rejected</em>
+                      <span className="rejected-note">{e.rejectedNote}</span>
+                    </span>
+                  )}
                 </span>
                 <span className="export-actions">
-                  {onApprove && (
+                  {onReview && (
                     <details className="comp-menu approve-menu">
                       <summary className="btn ghost small">Approve</summary>
                       <div role="group" aria-label="Approved for">
@@ -82,15 +108,15 @@ export function Exports({
                               <input
                                 type="checkbox"
                                 checked={on}
+                                // approving for a channel clears a rejection
                                 onChange={() =>
-                                  onApprove(
-                                    e._key,
-                                    on
+                                  onReview(e._key, {
+                                    approvedFor: on
                                       ? (e.approvedFor ?? []).filter(
                                           (x) => x !== c.value,
                                         )
                                       : [...(e.approvedFor ?? []), c.value],
-                                  )
+                                  })
                                 }
                               />
                               {c.label}
@@ -100,6 +126,7 @@ export function Exports({
                       </div>
                     </details>
                   )}
+                  {onReview && <RejectMenu item={e} onReview={onReview} />}
                   {e.url && (
                     <a
                       className="btn ghost small"
@@ -119,5 +146,48 @@ export function Exports({
         )}
       </div>
     </section>
+  );
+}
+
+/** Reject an export with a note saying why (it clears any approvals), or take a rejection back. */
+function RejectMenu({ item, onReview }: { item: SavedExport; onReview: (key: string, review: Review) => void }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  const [note, setNote] = useState(item.rejectedNote ?? "");
+  const close = () => ref.current?.removeAttribute("open");
+  return (
+    <details ref={ref} className="comp-menu approve-menu reject-menu">
+      <summary className="btn ghost small">{item.rejectedNote ? "Rejected" : "Reject"}</summary>
+      <form
+        onSubmit={(ev) => {
+          ev.preventDefault();
+          if (!note.trim()) return;
+          onReview(item._key, { approvedFor: [], rejectedNote: note.trim(), rejectedAt: new Date().toISOString() });
+          close();
+        }}
+      >
+        <label className="approve-head" htmlFor={`reject-${item._key}`}>
+          What needs to change?
+        </label>
+        <textarea id={`reject-${item._key}`} className="reject-note" rows={3} value={note} onChange={(ev) => setNote(ev.target.value)} placeholder="The second line is hard to read on the photo" required />
+        <div className="reject-actions">
+          {item.rejectedNote && (
+            <button
+              type="button"
+              className="btn ghost small"
+              onClick={() => {
+                onReview(item._key, { approvedFor: item.approvedFor ?? [] });
+                setNote("");
+                close();
+              }}
+            >
+              Take back
+            </button>
+          )}
+          <button type="submit" className="btn small" disabled={!note.trim()}>
+            {item.rejectedNote ? "Update" : "Reject"}
+          </button>
+        </div>
+      </form>
+    </details>
   );
 }

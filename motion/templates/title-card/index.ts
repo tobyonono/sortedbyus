@@ -1,13 +1,16 @@
-// "Title card": a few lines of type on a brand colour or a darkened photo,
-// each line coming in with the chosen entrance, staggered.
-import { colour, entrance, fontCss, formatSize, renderScene, uniqueKeys, type BaseData, type SceneElement, type Control, type EntranceValue, type Template } from "../../engine";
+// "Title card": a few lines of type on a brand colour or a darkened photo. By the motion signature
+// (docs/augments/motion-signature): each line rises onto its level and rests before the next one comes
+// (the stagger is at least the rest), nothing bounces, and the card holds at the end. "Stepped" sets the
+// lines on levels like the site's staggered type: each line starts where the one above it ends.
+import { colour, entrance, noBounce, fontCss, formatSize, renderScene, uniqueKeys, type BaseData, type SceneElement, type Control, type EntranceValue, type Template } from "../../engine";
+import brand from "../../brand.json";
 import spec from "./template.json";
 
 export interface TitleCardData extends BaseData {
   lines: { _key: string; text: string }[];
   typeStyle: string;
   typeSize: number;
-  align: "left" | "centre";
+  align: "left" | "centre" | "stepped";
   place: "top" | "middle" | "bottom";
   lineEntrance: EntranceValue;
   stagger: number;
@@ -27,7 +30,11 @@ export const titleCard: Template<TitleCardData> = {
   defaults,
   controls: spec.controls as Control[],
 
-  frames: (d) => Math.max(1, Math.round(d.durationSeconds * d.fps)),
+  // long enough for the last line to rise and rest (about 0.7s to land, then the 0.6s rest), whatever the Length says
+  frames: (d) => {
+    const n = d.lines.filter((l) => l.text).length;
+    return Math.max(1, Math.round(Math.max(d.durationSeconds, Math.max(0, n - 1) * d.stagger + 0.7 + brand.signature.restSeconds) * d.fps));
+  },
   images: (d) => (d.photo ? [d.photo] : []),
   segments(d) {
     return [{ start: 0, end: this.frames(d), label: d.lines.map((l) => l.text).join(" ") || "Title" }];
@@ -58,14 +65,24 @@ export const titleCard: Template<TitleCardData> = {
     const font = fontCss(d.typeStyle, px);
     ctx.save();
     ctx.font = font;
+    const widths = lines.map((text) => ctx.measureText(text).width);
+    // stepped: each line starts where the one above ends, squeezed in if that runs wider than the frame
+    const steps = widths.map((_, i) => widths.slice(0, i).reduce((a, b) => a + b, 0));
+    const room = W - 2 * margin;
+    const widest = Math.max(0, ...widths);
+    const lastStep = steps[steps.length - 1] ?? 0;
+    const squeeze = lastStep > 0 ? Math.min(1, Math.max(0, room - widest) / lastStep) : 1;
+    const stepped = steps.map((s) => s * squeeze);
+    const steppedW = Math.max(0, ...stepped.map((s, i) => s + widths[i]));
+    const lineEntrance = { ...d.lineEntrance, spring: noBounce(d.lineEntrance.spring) };
     lines.forEach((text, i) => {
       const y = top + i * lineH;
-      const w = ctx.measureText(text).width;
-      const x = d.align === "left" ? margin : W / 2 - w / 2;
+      const w = widths[i];
+      const x = d.align === "left" ? margin : d.align === "stepped" ? W / 2 - steppedW / 2 + stepped[i] : W / 2 - w / 2;
       out.push({
         kind: "text", key: `text:${text}`, text, font, px, colour: colour(d.colours.text),
         box: { x, y: y - lineH / 2, w, h: lineH },
-        enter: entrance(d.lineEntrance, t - i * d.stagger),
+        enter: entrance(lineEntrance, t - i * d.stagger),
         enterBox: { x: x + w / 2, y, w: w + px * 0.2, h: lineH },
       });
     });

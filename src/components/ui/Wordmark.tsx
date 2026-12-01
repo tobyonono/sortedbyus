@@ -8,8 +8,9 @@ const LETTERS = [
   { d: "M623.482 150V133.84C617.082 148.4 606.522 152.4 597.082 152.4C580.282 152.4 565.402 139.92 565.402 114.96C565.402 86 586.362 69.84 608.282 69.84C614.202 69.84 619.322 70.8 623.482 72.24V54.16C623.482 47.44 623.482 46.64 609.242 45.68V38.8C626.042 36.56 640.762 33.68 647.482 31.92C646.202 36.72 646.202 41.84 646.202 44.56V129.2L646.362 129.04C646.362 135.6 649.722 135.92 657.562 135.92V142.8C648.122 145.2 635.482 148.88 623.642 153.2V149.84L623.482 150ZM590.362 107.92C590.362 128.56 600.122 136.24 610.522 136.24C615.322 136.24 620.282 134.32 623.482 131.12V92.08C623.322 86.48 617.402 80.56 609.402 80.56C599.002 80.56 590.362 88.08 590.362 107.92Z" },
 ];
 
-/** "Sorted by Us" logo, lockup C: the circle mark, "Sorted" in Herbik Bold and "by Us" on the same baseline at
- *  56% of the size, so the full name reads at any size (never "Sorted" on its own). From Figma node 362:14
+/** "Sorted by Us" logo, lockup C: the circle mark, "Sorted" in Herbik Bold and "by Us" at 56% of the size, raised
+ *  to superscript (the top of its "b" level with the top of the "d"), so the full name reads at any size (never
+ *  "Sorted" on its own). Superscript chosen 1 Dec 2026 from the Figma trial (Augments page, EX-OP outdoor logos). From Figma node 362:14
  *  (Logo Exploration) and the Augments page, "Memory Marker · Lockup options".
  *
  *  Drawn in pixel units for its usual size: the viewBox is 34 units tall, so at 34px (the header and footer)
@@ -41,9 +42,10 @@ export default function Wordmark({ className, title = "Sorted by Us", id = "wm" 
       <g transform="scale(0.244604) translate(0 -21.7158)">
         {/* Sorted */}
         {LETTERS.map((l, i) => <path key={i} d={l.d} />)}
-        {/* by Us: on the baseline at 56% of the size (lockup C). Same Herbik Bold outline as "Sorted", drawn at
+        {/* by Us: superscript at 56% of the size (lockup C): the b's ascender (64.944 in its own units, x0.8) sits
+            level with the d's (31.92), so it's lifted from the baseline offset (31.92) to 31.92 - 0.8 x 64.944. Same Herbik Bold outline as "Sorted", drawn at
             Figma's 200 size and placed with the same 0.8 scale and offset the letters above use. */}
-        <g transform="translate(163 31.92) scale(0.8)">
+        <g transform="translate(163 -20.035) scale(0.8)">
           <path d="M651.687 147.04C653.927 141.888 655.047 137.072 655.047 130.24V80.512C655.047 75.808 655.047 75.248 645.079 74.576V69.76C656.839 68.192 667.143 66.176 671.847 64.944C670.951 68.304 670.951 71.888 670.951 73.792V104.704C675.431 94.4 682.823 91.488 689.543 91.488C701.303 91.488 711.719 100.224 711.719 117.696C711.719 137.968 697.047 149.28 681.703 149.28C673.975 149.28 668.151 147.04 664.567 144.24L653.591 148.608L651.687 147.04ZM670.951 133.824L671.063 133.712C671.175 137.632 675.319 141.776 680.919 141.776C688.199 141.776 694.247 136.512 694.247 122.624C694.247 108.176 687.415 102.8 680.135 102.8C676.775 102.8 673.191 104.256 670.951 106.496V133.824Z" />
           <path d="M724.001 170.448C719.185 170.448 713.249 168.096 713.249 161.824C713.249 156.336 716.945 153.536 720.865 153.536C728.593 153.536 727.921 160.816 731.505 160.816C734.865 160.816 737.777 154.208 740.801 146.928L741.137 146.032L723.553 106.608C721.425 101.792 718.625 99.104 713.921 98.32V93.168H746.065V98.32C740.801 99.104 738.673 101.904 740.689 106.72L749.425 127.888L758.609 106.72C760.737 101.904 758.609 99.104 753.345 98.32V93.168H776.193V98.32C771.601 99.104 768.689 101.904 766.449 106.608L760.401 119.712L746.513 149.952C740.017 163.728 735.089 170.448 724.001 170.448Z" />
           <path d="M843.037 149.504C826.573 149.504 813.469 139.984 813.469 121.84V82.864C813.469 78.72 810.333 78.272 803.949 77.712V72.112H840.461V77.712C834.189 78.272 830.941 78.72 830.941 82.864V119.376C830.941 132.256 837.661 137.968 846.509 137.968C855.693 137.968 862.077 132.032 862.077 120.384V82.864C862.077 78.72 858.941 78.272 852.557 77.712V72.112H883.245V77.712C876.861 78.272 873.725 78.72 873.725 82.864V118.592C873.725 139.984 858.829 149.504 843.037 149.504Z" />

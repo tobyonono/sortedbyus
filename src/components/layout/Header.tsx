@@ -186,48 +186,35 @@ export default function Header({
           aria-hidden={!open}
           inert={!open}
         >
-          <div className={styles.panelInner}>
-            {/* the photo of the page you're pointing at, crossfading as you move down the links */}
-            <div className={styles.photo} aria-hidden="true">
-              {Object.entries(photos)
-                .filter(([path]) => warm === "all" || (warm === "first" && path === active))
-                .map(([path, src]) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={path}
-                    src={imageLoader({ src, width: 1080 })}
-                    srcSet={PHOTO_WIDTHS.map((w) => `${imageLoader({ src, width: w })} ${w}w`).join(", ")}
-                    sizes={PHOTO_SIZES}
-                    alt=""
-                    fetchPriority={path === active ? "high" : "low"}
-                    // a cached photo can finish before React listens for load, so check on mount too
-                    ref={(el) => {
-                      if (el?.complete && el.naturalWidth > 0) markLoaded(path);
-                    }}
-                    onLoad={() => markLoaded(path)}
-                    data-on={path === onPhoto || undefined}
-                  />
-                ))}
-            </div>
-            <nav aria-label="Main" className={styles.mainNav}>
-              <ul className={styles.mainList} {...release}>
-                {nav.map((item, i) => (
-                  // Røros stagger: 30ms between links (only while opening; closing just fades the panel)
-                  <li key={item.href} style={open ? { transitionDelay: `${i * 30}ms` } : undefined}>
-                    <Link href={item.href} onClick={close} {...point(item.href)} className={styles.menuLink} aria-current={current(item.href)}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div className={styles.side}>
-              {/* What we do: the six service pages, small, beside the main pages */}
-              <nav aria-label="Services">
-                <p className={styles.groupHead}>What we do</p>
-                <ul className={styles.subList} {...release}>
-                  {services.map((item, i) => (
-                    <li key={item.href} style={open ? { transitionDelay: `${(i + nav.length) * 30}ms` } : undefined}>
+          <div className={styles.sheet}>
+            <div className={styles.panelInner}>
+              {/* the photo of the page you're pointing at, crossfading as you move down the links */}
+              <div className={styles.photo} aria-hidden="true">
+                {Object.entries(photos)
+                  .filter(([path]) => warm === "all" || (warm === "first" && path === active))
+                  .map(([path, src]) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={path}
+                      src={imageLoader({ src, width: 1080 })}
+                      srcSet={PHOTO_WIDTHS.map((w) => `${imageLoader({ src, width: w })} ${w}w`).join(", ")}
+                      sizes={PHOTO_SIZES}
+                      alt=""
+                      fetchPriority={path === active ? "high" : "low"}
+                      // a cached photo can finish before React listens for load, so check on mount too
+                      ref={(el) => {
+                        if (el?.complete && el.naturalWidth > 0) markLoaded(path);
+                      }}
+                      onLoad={() => markLoaded(path)}
+                      data-on={path === onPhoto || undefined}
+                    />
+                  ))}
+              </div>
+              <nav aria-label="Main" className={styles.mainNav}>
+                <ul className={styles.mainList} {...release}>
+                  {nav.map((item, i) => (
+                    // Røros stagger: 30ms between links (only while opening; closing just fades the panel)
+                    <li key={item.href} style={open ? { transitionDelay: `${i * 30}ms` } : undefined}>
                       <Link href={item.href} onClick={close} {...point(item.href)} className={styles.menuLink} aria-current={current(item.href)}>
                         {item.label}
                       </Link>
@@ -235,6 +222,21 @@ export default function Header({
                   ))}
                 </ul>
               </nav>
+              <div className={styles.side}>
+                {/* What we do: the six service pages, small, beside the main pages */}
+                <nav aria-label="Services">
+                  <p className={styles.groupHead}>What we do</p>
+                  <ul className={styles.subList} {...release}>
+                    {services.map((item, i) => (
+                      <li key={item.href} style={open ? { transitionDelay: `${(i + nav.length) * 30}ms` } : undefined}>
+                        <Link href={item.href} onClick={close} {...point(item.href)} className={styles.menuLink} aria-current={current(item.href)}>
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
             </div>
           </div>
         </div>

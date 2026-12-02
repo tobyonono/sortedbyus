@@ -128,26 +128,39 @@
   visibility: visible;
   transition: opacity 500ms var(--ease-out), visibility 0s;
 }
-/* the sheet unfolds down from the top as it opens and folds back up as it closes: its clip edge travels on the
-   drawer curve (--ease-drawer), 500ms down and a quicker 400ms up */
+/* the sheet unfolds down from the top as it opens and folds back up as it closes, its edge travelling on the
+   drawer curve (--ease-drawer), 500ms down and a quicker 400ms up. Done with transforms, not clip-path: the
+   panel slides down from above while its contents (.sheet) slide up by the same amount, so the contents stay
+   put and only the edge moves. (An animated clip-path made Chrome drop the whole sheet for one frame as the
+   unfold finished, about one open in ten.) The panel and the sheet are always the same height, so the two
+   moves cancel exactly. */
 .panel {
   --fold-open: 500ms;
   --fold-close: 400ms;
   position: fixed;
   inset: 0 0 auto;
   z-index: 1;
+  overflow: hidden;
+  background: var(--espresso);
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform var(--fold-close) var(--ease-drawer), visibility 0s linear var(--fold-close);
+}
+.sheet {
   max-height: 100dvh;
   overflow-y: auto;
   padding: 128px var(--gutter) 72px;
-  background: var(--espresso);
-  clip-path: inset(0 0 100% 0);
-  visibility: hidden;
-  transition: clip-path var(--fold-close) var(--ease-drawer), visibility 0s linear var(--fold-close);
+  transform: translateY(100%);
+  transition: transform var(--fold-close) var(--ease-drawer);
 }
 .panel[data-open="true"] {
-  clip-path: inset(0);
+  transform: none;
   visibility: visible;
-  transition: clip-path var(--fold-open) var(--ease-drawer), visibility 0s;
+  transition: transform var(--fold-open) var(--ease-drawer), visibility 0s;
+}
+.panel[data-open="true"] .sheet {
+  transform: none;
+  transition: transform var(--fold-open) var(--ease-drawer);
 }
 .panelInner {
   display: grid;
@@ -339,6 +352,10 @@
   /* phones: the whole screen, one column, no photo */
   .panel {
     inset: 0;
+  }
+  /* full height too, so it moves by the same amount as the panel */
+  .sheet {
+    height: 100%;
     padding: 112px var(--gutter) 48px;
   }
   .panelInner {

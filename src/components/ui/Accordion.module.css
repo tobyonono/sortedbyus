@@ -17,7 +17,7 @@
   border: 0;
   background: none;
   text-align: left;
-  font-size: 21px;
+  font-size: var(--fs-lead);
   cursor: pointer;
 }
 .caret {

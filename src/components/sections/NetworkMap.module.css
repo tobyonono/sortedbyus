@@ -99,7 +99,7 @@
   padding: 0 0.4em;
   border-radius: 50%;
   text-align: center;
-  font-size: clamp(10px, 0.95vw, 14px);
+  font-size: clamp(var(--fs-caption), 0.95vw, var(--fs-sm));
   font-weight: 500;
   line-height: 1.15;
   color: var(--espresso);
@@ -107,7 +107,7 @@
   animation: labelIn 0.35s var(--ease-out) both;
 }
 .tall .ballLabel {
-  font-size: 10px;
+  font-size: var(--fs-caption);
 }
 @keyframes labelIn {
   from {
@@ -267,10 +267,10 @@
   .cardMeta,
   .when,
   .cardFoot {
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
   }
   .cardAsk {
-    font-size: var(--fs-compact);
+    font-size: var(--fs-ui);
   }
 }
 .sorting {

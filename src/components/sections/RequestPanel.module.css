@@ -65,7 +65,7 @@
 .title {
   font-family: var(--display);
   font-weight: 400;
-  font-size: 36px;
+  font-size: var(--fs-h3);
   line-height: 1.1;
   letter-spacing: var(--tracking-tight);
 }
@@ -95,7 +95,7 @@
 .intro {
   margin: 12px 0 24px;
   max-width: 34ch;
-  font-size: var(--fs-compact);
+  font-size: var(--fs-ui);
   line-height: var(--lh-body);
   color: var(--muted);
 }
@@ -126,7 +126,7 @@
     padding: 22px 20px calc(28px + env(safe-area-inset-bottom));
   }
   .title {
-    font-size: 30px;
+    font-size: var(--fs-h4);
   }
 }
 

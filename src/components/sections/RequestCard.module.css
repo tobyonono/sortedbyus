@@ -14,9 +14,9 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   font-weight: 500;
-  color: var(--muted); /* tan failed contrast at 13px; muted ≈ 9:1 on cream */
+  color: var(--muted); /* tan failed contrast at small sizes; muted ≈ 9:1 on cream */
 }
 .title {
   margin-bottom: -4px;
@@ -102,7 +102,7 @@
 }
 .tileBig {
   font-family: var(--display);
-  font-size: 22px;
+  font-size: var(--fs-lead);
   line-height: 1.1;
   white-space: nowrap;
 }
@@ -136,7 +136,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: var(--fs-field);
+  font-size: var(--fs-sm);
 }
 .field em {
   font-style: normal;
@@ -179,7 +179,7 @@
 }
 .note {
   margin-top: -8px;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   color: var(--muted);
   text-align: center;
 }
@@ -206,7 +206,7 @@
   padding: 0;
   border: 0;
   background: none;
-  font-size: var(--fs-field);
+  font-size: var(--fs-sm);
   cursor: pointer;
 }
 

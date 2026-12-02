@@ -238,7 +238,7 @@
 .mainList li a {
   display: inline-block;
   font-family: var(--display);
-  font-size: clamp(36px, 4.2vw, 60px);
+  font-size: var(--fs-h2);
   line-height: 1.22;
   letter-spacing: var(--tracking-display);
   white-space: nowrap;

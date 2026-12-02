@@ -45,11 +45,9 @@
   --fs-h6: 24px;
   --fs-lead: 20px;
   --fs-body: 18px; /* page default and section copy */
-  --fs-compact: 17px; /* compact copy: request panel, carousel, bento, lists */
   --fs-ui: 16px; /* labels, buttons, nav */
-  --fs-field: 15px; /* form fields, map labels */
   --fs-sm: 14px;
-  --fs-xs: 13px;
+  --fs-caption: 12px; /* captions only: calendar weekdays, map labels */
   --lh-display: 1.08;
   --lh-body: 1.5;
   --tracking-display: -0.015em;

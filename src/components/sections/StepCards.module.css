@@ -107,6 +107,6 @@
     aspect-ratio: 4 / 3;
   }
   .body {
-    font-size: var(--fs-compact);
+    font-size: var(--fs-ui);
   }
 }

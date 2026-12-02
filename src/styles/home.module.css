@@ -600,7 +600,7 @@
 }
 .panelBody {
   max-width: 340px;
-  font-size: var(--fs-compact);
+  font-size: var(--fs-ui);
   line-height: var(--lh-body);
   margin-bottom: 40px;
 }

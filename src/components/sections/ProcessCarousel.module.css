@@ -83,7 +83,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: var(--fs-compact);
+  font-size: var(--fs-ui);
   font-weight: 500;
 }
 .copy .counter {
@@ -233,7 +233,7 @@
   margin-top: 14px;
   font-family: var(--display);
   font-weight: 400;
-  font-size: 40px;
+  font-size: var(--fs-h3);
   line-height: 1.05;
 }
 .stackBody {

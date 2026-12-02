@@ -59,7 +59,7 @@
 
 .quote {
   font-family: var(--display);
-  font-size: clamp(19px, 1.6vw, 24px);
+  font-size: clamp(var(--fs-lead), 1.6vw, var(--fs-h6));
   line-height: 1.15;
   letter-spacing: var(--tracking-tight);
 }

@@ -58,7 +58,7 @@ export default function ContactForm({ services }: { services: { title: string; s
   if (state === "sent") {
     return (
       <div className={d.form} role="status">
-        <h3 className={d.rowHeading} style={{ fontSize: 32 }}>Thanks, we’ve got it.</h3>
+        <h3 className={d.rowHeading} style={{ fontSize: "var(--fs-h4)" }}>Thanks, we’ve got it.</h3>
         <p className={d.rowBody}>We’ll reply on WhatsApp or by email, usually within the hour during the day.</p>
       </div>
     );
@@ -84,7 +84,7 @@ export default function ContactForm({ services }: { services: { title: string; s
         <textarea name="message" ref={msgRef} placeholder="What do you need, where and when? Any preferences, and your budget if you have one." required />
       </label>
       {(error || state === "error") && (
-        <p role="alert" style={{ color: "#a33", fontSize: 15 }}>
+        <p role="alert" style={{ color: "var(--error)", fontSize: "var(--fs-sm)" }}>
           {error || "Sorry, that didn’t send. Please try again, or message us on WhatsApp."}
         </p>
       )}

@@ -48,6 +48,12 @@ export default function Header({
   const [warm, setWarm] = useState<"none" | "first" | "all">("none");
   const photoFor = (href?: string) => (href && photos[href] ? href : photos[pathname] ? pathname : "/");
   const active = photoFor(shown);
+  // a photo only goes on once it has loaded: until then the last loaded one stays, so the dark frame never
+  // shows through (opening before the photo had arrived, or pointing at a link whose photo was still coming)
+  const [loaded, setLoaded] = useState<ReadonlySet<string>>(() => new Set());
+  const [onPhoto, setOnPhoto] = useState<string>();
+  const markLoaded = (path: string) => setLoaded((s) => (s.has(path) ? s : new Set(s).add(path)));
+  if (loaded.has(active) && onPhoto !== active) setOnPhoto(active);
   const desktop = () => window.matchMedia("(min-width: 901px)").matches;
   const warmAll = () => {
     if (desktop()) setWarm("all");
@@ -194,7 +200,12 @@ export default function Header({
                     sizes={PHOTO_SIZES}
                     alt=""
                     fetchPriority={path === active ? "high" : "low"}
-                    data-on={path === active || undefined}
+                    // a cached photo can finish before React listens for load, so check on mount too
+                    ref={(el) => {
+                      if (el?.complete && el.naturalWidth > 0) markLoaded(path);
+                    }}
+                    onLoad={() => markLoaded(path)}
+                    data-on={path === onPhoto || undefined}
                   />
                 ))}
             </div>

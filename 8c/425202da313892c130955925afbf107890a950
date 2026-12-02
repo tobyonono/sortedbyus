@@ -1,0 +1,56 @@
+src/styles/home.module.css
+  s_a1880813f97fff::t_e1437b95d953e1 603
+src/components/sections/ContactForm.tsx
+  s_a1880813f97fff::t_28193f9d4877bf 61,87
+src/components/ui/Accordion.module.css
+  s_a1880813f97fff::t_28193f9d4877bf 20
+src/components/layout/Header.module.css
+  s_a1880813f97fff::t_28193f9d4877bf 241
+src/components/sections/Bento.module.css
+  s_a1880813f97fff::t_e1437b95d953e1 46
+src/styles/pages.module.css
+  s_a1880813f97fff::t_28193f9d4877bf 193,423
+  s_a1880813f97fff::t_e1437b95d953e1 46,608
+src/components/sections/NetworkMap.module.css
+  s_a1880813f97fff::t_28193f9d4877bf 102,110
+  s_a1880813f97fff::t_e1437b95d953e1 270,273
+src/components/sections/RequestCard.module.css
+  s_a1880813f97fff::t_28193f9d4877bf 105
+  s_a1880813f97fff::t_e1437b95d953e1 17,139,182,209
+  s_a1880813f97fff::t_ea8d787348b9a2 19
+src/components/sections/RequestPanel.module.css
+  s_a1880813f97fff::t_e1437b95d953e1 98
+  s_a1880813f97fff::t_28193f9d4877bf 68,129
+src/components/sections/RequestTicker.module.css
+  s_a1880813f97fff::t_28193f9d4877bf 62
+src/components/sections/ProcessCarousel.module.css
+  s_a1880813f97fff::t_e1437b95d953e1 86
+  s_a1880813f97fff::t_28193f9d4877bf 236
+src/styles/globals.css
+  s_a1880813f97fff::t_28193f9d4877bf 50
+src/components/ui/Calendar.module.css
+  s_a1880813f97fff::t_e1437b95d953e1 73
+  s_a1880813f97fff::t_28193f9d4877bf 62
+src/app/motion/guide/guide.module.css
+  s_a1880813f97fff::t_e1437b95d953e1 64
+src/components/sections/Timeline.module.css
+  s_a1880813f97fff::t_28193f9d4877bf 58
+src/components/sections/StepCards.module.css
+  s_a1880813f97fff::t_e1437b95d953e1 110
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8c425202da313892c130955925afbf107890a950",
+  "prompts": {},
+  "sessions": {
+    "s_a1880813f97fff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "16ffe681-ddc2-484d-8ff6-683ccd1cf41c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Toby Onono <ononop@tcd.ie>"
+    }
+  }
+}

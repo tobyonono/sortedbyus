@@ -103,6 +103,9 @@
    text reaches 5:1) for picture-led ones. Muted text and hairlines go to espresso on both so they stay readable. */
 .tinted {
   --muted: var(--espresso);
+  /* eyebrow pill: espresso with apricot words, since a caramel pill vanishes on a caramel or taupe band */
+  --pill: var(--espresso);
+  --pill-ink: var(--apricot);
   /* outline buttons: espresso border (the colour they fill with on hover), since tan vanishes on caramel */
   --outline-border: var(--espresso);
   --line: rgb(var(--espresso-rgb) / 0.25);
@@ -122,6 +125,8 @@
 .dark {
   background: var(--espresso);
   color: var(--apricot);
+  --pill: var(--caramel);
+  --pill-ink: var(--espresso);
 }
 .section + .dark,
 .dark + .section {

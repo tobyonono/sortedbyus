@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { earth } from "@/lib/palette";
+import { earth, SERVICE_PILL } from "@/lib/palette";
 import { notFound } from "next/navigation";
 import { ButtonLink, Arrow } from "@/components/ui/Button";
 import Accordion from "@/components/ui/Accordion";
@@ -65,7 +65,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       />
       <main>
         <section className={d.section} aria-labelledby="offer-heading">
-          <SectionIntro id="offer-heading" label={s.title} title="What we can sort" intro="A few of the things we’re asked for most. If yours isn’t here, ask anyway." />
+          <SectionIntro id="offer-heading" label={s.title} pill={SERVICE_PILL[s.slug]} title="What we can sort" intro="A few of the things we’re asked for most. If yours isn’t here, ask anyway." />
           <ul className={d.cards}>
             {(s.offers ?? []).map((o, i) => (
               <li key={o.title}>

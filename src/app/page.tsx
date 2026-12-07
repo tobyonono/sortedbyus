@@ -93,7 +93,7 @@ export default async function Home() {
         {/* ---------- What we offer ---------- */}
         <section className={s.offer} id="offer" aria-labelledby="offer-heading">
           <Reveal className={s.introGroup} variant="cut" threshold={0.3}>
-            <p className={s.labelCenter}>{c.offerLabel}</p>
+            <p className={s.labelCenter}><span className={s.pill}>{c.offerLabel}</span></p>
             <h2 id="offer-heading" className={s.h2}>
               {c.offerHeading}
             </h2>
@@ -156,7 +156,7 @@ export default async function Home() {
         {/* ---------- Who we help: section intro, then individuals, families and corporate as its items ---------- */}
         <section className={s.who} aria-labelledby="who-heading">
           <Reveal className={`${s.whoHead} ${s.introGroup}`} variant="cut" threshold={0.3}>
-            <p className={s.labelCenter}>{c.whoLabel}</p>
+            <p className={s.labelCenter}><span className={s.pill} style={{ "--pill": "var(--olive)" } as React.CSSProperties}>{c.whoLabel}</span></p>
             <h2 id="who-heading" className={s.h2}>
               {c.whoHeading}
             </h2>

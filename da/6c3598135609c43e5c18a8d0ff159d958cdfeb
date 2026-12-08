@@ -1,0 +1,19 @@
+src/styles/pages.module.css
+  s_a1880813f97fff::t_4ea4c31f328fbc 786-789
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "da6c3598135609c43e5c18a8d0ff159d958cdfeb",
+  "prompts": {},
+  "sessions": {
+    "s_a1880813f97fff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "16ffe681-ddc2-484d-8ff6-683ccd1cf41c",
+        "model": "unknown"
+      },
+      "human_author": "Toby Onono <ononop@tcd.ie>"
+    }
+  }
+}

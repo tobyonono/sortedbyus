@@ -2,6 +2,9 @@
   "id": "site-request-card",
   "name": "Request card",
   "description": "The website's request form filling itself in: a service, a day and a city, then a name. Made from the site's own component, so it always matches the site.",
+  "group": "Requests",
+  "summary": "The site’s request form filling itself in.",
+  "nameFrom": ["service", "where"],
   "engine": "site",
   "controls": [
     { "key": "title", "type": "text", "label": "Heading", "group": "Request" },

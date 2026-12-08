@@ -2,6 +2,9 @@
   "id": "photo-mosaic",
   "name": "Photo mosaic",
   "description": "A grid of photos that builds in two waves, with an optional word over the top.",
+  "group": "Photos",
+  "summary": "A grid of photos that builds in.",
+  "nameFrom": ["word"],
   "engine": "code",
   "controls": [
     {

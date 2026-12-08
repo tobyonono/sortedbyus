@@ -9,7 +9,7 @@ import { TEMPLATE_SPECS } from "../../../../motion/templates/specs";
  * which values are allowed. Brand rules: colours are palette names, springs come from motion/brand.json.
  */
 
-type Spec = { id: string; name: string; description: string; controls: unknown[] };
+export type Spec = { id: string; name: string; description: string; controls: unknown[] };
 type Ctl = { key: string; type: string; label: string; unit?: string; min?: number; max?: number; step?: number; hint?: string; options?: { value: string; label: string }[]; item?: { key: string; type: string; label: string }[] };
 
 const TEMPLATES: Spec[] = TEMPLATE_SPECS;
@@ -61,6 +61,8 @@ function field(c: Ctl, name: string): FieldDefinition {
         type: "string",
         description: `${description}. The title of a service on the site, exactly as in the request form (a "service" document's title), or "Corporate" or "Something else".`,
       });
+    case "levels":
+      return defineField({ name, title: c.label, type: "array", description: `${description}. One whole number per word, in order: 0 is the baseline, 1 a level up, -1 a level down (${c.min} to ${c.max}).`, of: [defineArrayMember({ type: "number" })] });
     case "typeStyle":
       return defineField({ name, title: c.label, type: "string", description: `${description}. A brand type style: ${Object.keys(brand.type).join(", ")}.`, options: { list: TYPE_STYLES } });
     case "entrance":
@@ -112,7 +114,7 @@ function field(c: Ctl, name: string): FieldDefinition {
 }
 
 /** Controls with dotted keys ("colours.background") become nested objects. */
-function fieldsFor(spec: Spec): FieldDefinition[] {
+export function fieldsFor(spec: Spec): FieldDefinition[] {
   const top: FieldDefinition[] = [];
   const groups = new Map<string, FieldDefinition[]>();
   for (const c of spec.controls as Ctl[]) {
@@ -135,6 +137,7 @@ export const motionComposition = defineType({
     "A short brand video from a template in the motion studio (/studio/motion). Set `template`, then fill only that template's field. To render it, open /studio/motion?c=<document id>&export=<formats> in a browser.",
   fields: [
     defineField({ name: "title", type: "string", validation: (r) => r.required() }),
+    defineField({ name: "named", type: "boolean", hidden: true, description: "False while the title still follows the composition's copy; the studio sets it true once someone names it." }),
     defineField({
       name: "template",
       type: "string",

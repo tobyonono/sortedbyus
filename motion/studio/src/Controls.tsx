@@ -70,7 +70,15 @@ export function ControlSections({
           {controls
             .filter((c) => c.group === g)
             .map((c) => (
-              <Field key={c.key} control={c} value={get(data, c.key)} onChange={(v) => update(c.key, v)} onPickImage={onPickImage} />
+              <Field
+                key={c.key}
+                control={c}
+                value={get(data, c.key)}
+                // a levels control lists the words of the text fields it's about
+                words={c.type === "levels" ? c.words.flatMap((k) => String(get(data, k) ?? "").split(/\s+/).filter(Boolean)) : undefined}
+                onChange={(v) => update(c.key, v)}
+                onPickImage={onPickImage}
+              />
             ))}
         </Section>
       ))}
@@ -94,15 +102,48 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function Field({
   control: c,
   value,
+  words,
   onChange,
   onPickImage,
 }: {
   control: Control;
   value: unknown;
+  words?: string[];
   onChange: (v: unknown) => void;
   onPickImage: (target: PhotoTarget) => void;
 }) {
   switch (c.type) {
+    case "levels": {
+      const levels = (words ?? []).map((_, i) => Number((value as number[] | undefined)?.[i]) || 0);
+      const set = (i: number, level: number) => onChange(levels.map((l, j) => (j === i ? Math.min(c.max, Math.max(c.min, level)) : l)));
+      return (
+        <div className="field">
+          <span className="field-label">
+            {c.label}
+            {levels.some(Boolean) && (
+              <button className="btn ghost small" onClick={() => onChange(levels.map(() => 0))}>
+                Flatten
+              </button>
+            )}
+          </span>
+          {c.hint && <p className="hint">{c.hint}</p>}
+          <ol className="list levels">
+            {(words ?? []).map((word, i) => (
+              <li key={i} className="list-row">
+                <span className="level-word">{word}</span>
+                <span className="field-value">{levels[i] > 0 ? `${levels[i]} up` : levels[i] < 0 ? `${-levels[i]} down` : "level"}</span>
+                <button className="icon-btn subtle" aria-label={`Move “${word}” down a level`} disabled={levels[i] <= c.min} onClick={() => set(i, levels[i] - 1)}>
+                  <svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg>
+                </button>
+                <button className="icon-btn subtle" aria-label={`Move “${word}” up a level`} disabled={levels[i] >= c.max} onClick={() => set(i, levels[i] + 1)}>
+                  <svg viewBox="0 0 16 16"><path d="m4 10 4-4 4 4" /></svg>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      );
+    }
     case "text":
       return (
         <label className="field">
@@ -163,7 +204,36 @@ function Field({
         </div>
       );
     }
-    case "choice":
+    case "choice": {
+      // colour choices (earth colours, loud pairs) show as swatches: the ground, with "Aa" in the pair's ink
+      if (c.options.every((o) => o.swatch)) {
+        const colours: Record<string, string> = { ...brand.palette, ...brand.loud.colours };
+        const on = c.options.find((o) => o.value === value);
+        return (
+          <div className="field">
+            <span className="field-label">
+              {c.label}
+              <span className="field-value">{on?.label}</span>
+            </span>
+            <div className="swatches pairs" role="radiogroup" aria-label={c.label}>
+              {c.options.map((o) => (
+                <button
+                  key={o.value}
+                  role="radio"
+                  aria-checked={o.value === value}
+                  aria-label={o.label}
+                  title={o.label}
+                  className={`swatch${o.value === value ? " is-on" : ""}`}
+                  style={{ background: colours[o.swatch!.ground], color: o.swatch!.ink ? colours[o.swatch!.ink] : undefined }}
+                  onClick={() => onChange(o.value)}
+                >
+                  {o.swatch!.ink && <span aria-hidden>Aa</span>}
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      }
       return (
         <div className="field">
           <span className="field-label">{c.label}</span>
@@ -176,6 +246,7 @@ function Field({
           </div>
         </div>
       );
+    }
     case "image": {
       const url = resolveImage(value as string);
       return (
@@ -183,21 +254,21 @@ function Field({
           <span className="field-label">{c.label}</span>
           <div className="photo-field">
             <button
-              className="thumb large"
-              aria-label={`Choose ${c.label.toLowerCase()}`}
+              className={url ? "photo-tile" : "photo-tile is-empty"}
+              aria-label={url ? `Replace ${c.label.toLowerCase()}` : `Choose ${c.label.toLowerCase()}`}
               style={{ backgroundImage: url ? `url("${url}")` : undefined }}
               onClick={() => onPickImage({ listKey: c.key })}
-            />
-            <span className="photo-field-actions">
-              <button className="btn ghost small" onClick={() => onPickImage({ listKey: c.key })}>
-                {url ? "Change" : "Choose photo"}
+            >
+              <span className="photo-tile-action">
+                {!url && <svg viewBox="0 0 16 16" aria-hidden><path d="M8 3v10M3 8h10" /></svg>}
+                {url ? "Replace" : "Choose photo"}
+              </span>
+            </button>
+            {url && (
+              <button className="photo-remove" aria-label={`Remove ${c.label.toLowerCase()}`} title="Remove" onClick={() => onChange("")}>
+                <svg viewBox="0 0 16 16" aria-hidden><path d="m4 4 8 8m0-8-8 8" /></svg>
               </button>
-              {url && (
-                <button className="btn ghost small" onClick={() => onChange("")}>
-                  Remove
-                </button>
-              )}
-            </span>
+            )}
           </div>
           {c.hint && <p className="hint">{c.hint}</p>}
         </div>
@@ -274,6 +345,12 @@ function ListField({
   const texts = c.item.filter((i) => i.type === "text");
   const imageKey = c.item.find((i) => i.type === "image")?.key;
   const colourKey = c.item.find((i) => i.type === "colour")?.key;
+  const pairItem = c.item.find((i) => i.type === "pair");
+  const pairOptions = pairItem?.options ?? [];
+  // an item with no pair of its own takes its turn; the last one takes the closing pair
+  const turnOf = (i: number) => (pairItem?.last && i === items.length - 1 ? pairItem.last : pairOptions[i % (pairItem?.turns || pairOptions.length || 1)]?.value);
+  const swatchOf = (value: string) => pairOptions.find((o) => o.value === value)?.swatch;
+  const shade = (name?: string) => (name ? ((brand.palette as Record<string, string>)[name] ?? (brand.loud.colours as Record<string, string>)[name]) : undefined);
   const name = (it: ListItem, i: number) => (texts.length ? it[texts[texts.length - 1].key] : "") || `item ${i + 1}`;
   const patch = (i: number, key: string, v: string) => onChange(items.map((it, j) => (j === i ? { ...it, [key]: v } : it)));
   const move = (from: number, to: number) => {
@@ -285,7 +362,7 @@ function ListField({
   const blank = (): ListItem => {
     const last = items[items.length - 1] ?? ({} as ListItem);
     const item: ListItem = { _key: crypto.randomUUID().slice(0, 8) };
-    for (const f of c.item) item[f.key] = f.type === "text" ? (f === texts[texts.length - 1] ? "Something new" : "") : (last[f.key] ?? (f.type === "colour" ? "cream" : ""));
+    for (const f of c.item) item[f.key] = f.type === "text" ? (f === texts[texts.length - 1] ? "Something new" : "") : (f.type === "pair" ? "" : (last[f.key] ?? (f.type === "colour" ? "cream" : "")));
     return item;
   };
 
@@ -336,6 +413,21 @@ function ListField({
                   {Object.keys(brand.palette).map((k) => (
                     <option key={k} value={k}>
                       {k}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {pairItem && (
+              <label className="colour-pick pair-pick" title={pairOptions.find((o) => o.value === (it[pairItem.key] || turnOf(i)))?.label}>
+                <i className="chip" style={{ background: shade(swatchOf(it[pairItem.key] || turnOf(i))?.ground), color: shade(swatchOf(it[pairItem.key] || turnOf(i))?.ink) }}>
+                  Aa
+                </i>
+                <select aria-label={`${pairItem.label} for ${name(it, i)}`} value={it[pairItem.key] ?? ""} onChange={(e) => patch(i, pairItem.key, e.target.value)}>
+                  <option value="">Takes its turn</option>
+                  {pairOptions.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {o.label}
                     </option>
                   ))}
                 </select>

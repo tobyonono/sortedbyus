@@ -1,0 +1,349 @@
+{
+  "id": "framed-stories",
+  "name": "Framed stories",
+  "description": "An editorial brand film with asymmetric rounded panels, arch wipes, split screens, layered badges and staggered serif typography. Native Cavalry template studied from Seven Mills.",
+  "engine": "cavalry",
+  "cavalryScene": "Framed-Stories.cv",
+  "reference": {
+    "url": "https://res.cloudinary.com/dkkaxwh4j/video/upload/v1773133165/Seven%20Mills/MAIN_SEVEN_MILLS_SHORT_V6_Portrait_LOWRES_xzowmr.mp4",
+    "width": 1080,
+    "height": 1920,
+    "fps": 29.97002997002997,
+    "frames": 2185
+  },
+  "defaults": {
+    "title": "Framed stories — Sorted by Us",
+    "brandName": "Sorted\nby Us",
+    "website": "sortedbyus.com",
+    "font": "Herbik",
+    "format": "story",
+    "fps": 29.97002997002997,
+    "frames": 2185,
+    "revealFrames": 12,
+    "exitFrames": 5,
+    "photoTint": 20,
+    "colours": {
+      "background": "espresso",
+      "text": "cream",
+      "paper": "cream",
+      "accent": "olive"
+    },
+    "scenes": [
+      {
+        "name": "Opening brand",
+        "start": 0,
+        "end": 66,
+        "mode": "intro",
+        "text": "Sorted\nby Us"
+      },
+      {
+        "name": "A life well sorted",
+        "start": 67,
+        "end": 168,
+        "mode": "arch",
+        "text": "Life in\nNigeria,\nbeautifully\nsorted",
+        "image": "film-city-towers-looking-up.jpg",
+        "y": 220,
+        "delay": 12
+      },
+      {
+        "name": "The bigger picture",
+        "start": 169,
+        "end": 217,
+        "mode": "photo",
+        "text": "",
+        "image": "film-11.jpg",
+        "wipe": "up"
+      },
+      {
+        "name": "Your person on the ground",
+        "start": 218,
+        "end": 298,
+        "mode": "panel",
+        "text": "Your person\non the ground"
+      },
+      {
+        "name": "Time away",
+        "start": 299,
+        "end": 362,
+        "mode": "arch",
+        "text": "",
+        "image": "film-beach-zanzibar.jpg"
+      },
+      {
+        "name": "Little things",
+        "start": 363,
+        "end": 447,
+        "mode": "inset",
+        "text": "For the\nlittle things",
+        "image": "film-ceramics-still-life.jpg",
+        "delay": 12
+      },
+      {
+        "name": "Big moments",
+        "start": 448,
+        "end": 533,
+        "mode": "photo",
+        "text": "And the\nbig moments\ntoo",
+        "image": "film-beach-dancing.jpg",
+        "y": 260
+      },
+      {
+        "name": "Plans and details",
+        "start": 534,
+        "end": 674,
+        "mode": "split",
+        "text": "Plans made.\nDetails\nhandled.",
+        "image": "film-16.jpg",
+        "image2": "film-boat-rope.jpg",
+        "text2": "More time\nfor you."
+      },
+      {
+        "name": "Weekend plans",
+        "start": 675,
+        "end": 744,
+        "mode": "photo",
+        "text": "A weekend\nworth taking",
+        "image": "film-field-hills.jpg",
+        "y": 0
+      },
+      {
+        "name": "On the water",
+        "start": 745,
+        "end": 804,
+        "mode": "photo",
+        "text": "A day\non the water",
+        "image": "film-rowing-boats.jpg",
+        "y": -340
+      },
+      {
+        "name": "Something beautiful",
+        "start": 805,
+        "end": 854,
+        "mode": "photo",
+        "text": "Something\nbeautiful,\nsourced",
+        "image": "film-beads-portrait.jpg",
+        "y": -100
+      },
+      {
+        "name": "Room to breathe",
+        "start": 855,
+        "end": 906,
+        "mode": "photo",
+        "text": "A little\nroom to\nbreathe",
+        "image": "film-field-hills.jpg",
+        "y": -220,
+        "wipe": "up"
+      },
+      {
+        "name": "Better days together",
+        "start": 907,
+        "end": 1006,
+        "mode": "badge",
+        "text": "Good plans for\nbetter days\ntogether",
+        "image": "film-22.jpg",
+        "tint": 8,
+        "wipe": "side"
+      },
+      {
+        "name": "Tell us",
+        "start": 1007,
+        "end": 1062,
+        "mode": "arch",
+        "text": "Tell us\nwhat you need",
+        "image": "film-city-towers-looking-up.jpg",
+        "y": -500,
+        "delay": 22
+      },
+      {
+        "name": "The right people",
+        "start": 1063,
+        "end": 1117,
+        "mode": "photo",
+        "text": "We find\nthe right\npeople",
+        "image": "film-beach-dancing.jpg",
+        "y": -380
+      },
+      {
+        "name": "A good idea",
+        "start": 1118,
+        "end": 1181,
+        "mode": "photo",
+        "text": "From a\ngood idea",
+        "image": "film-tomatoes-lunch.jpg",
+        "y": -380
+      },
+      {
+        "name": "Every detail",
+        "start": 1182,
+        "end": 1232,
+        "mode": "photo",
+        "text": "To the\nlast detail",
+        "image": "film-beads-portrait.jpg",
+        "y": 210
+      },
+      {
+        "name": "Across Lagos",
+        "start": 1233,
+        "end": 1301,
+        "mode": "photo",
+        "text": "All across\nLagos",
+        "image": "film-city-towers-looking-up.jpg",
+        "y": -160
+      },
+      {
+        "name": "Thoughtful by nature",
+        "start": 1302,
+        "end": 1362,
+        "mode": "photo",
+        "text": "Thoughtful\nby nature",
+        "image": "film-ceramics-still-life.jpg",
+        "y": -360,
+        "wipe": "up"
+      },
+      {
+        "name": "Considered",
+        "start": 1363,
+        "end": 1426,
+        "mode": "photo",
+        "text": "Considered\nat every step",
+        "image": "film-18.jpg",
+        "y": -240,
+        "align": "centre"
+      },
+      {
+        "name": "Everyday",
+        "start": 1427,
+        "end": 1491,
+        "mode": "photo",
+        "text": "Made for\nyour everyday",
+        "image": "film-tomatoes-lunch.jpg",
+        "y": -220,
+        "align": "centre"
+      },
+      {
+        "name": "Work sorted",
+        "start": 1492,
+        "end": 1576,
+        "mode": "tag",
+        "text": "Work, sorted",
+        "image": "film-11.jpg",
+        "tint": 10
+      },
+      {
+        "name": "Life sorted",
+        "start": 1577,
+        "end": 1601,
+        "mode": "badge",
+        "text": "Life, sorted",
+        "image": "events-dinner-film-flash.jpg",
+        "tint": 10
+      },
+      {
+        "name": "The perfect gift",
+        "start": 1602,
+        "end": 1662,
+        "mode": "photo",
+        "text": "The perfect\ngift, found",
+        "image": "film-ceramics-still-life.jpg",
+        "y": -150
+      },
+      {
+        "name": "Celebrations",
+        "start": 1663,
+        "end": 1703,
+        "mode": "photo",
+        "text": "Celebrations\nwith feeling",
+        "image": "film-beach-dancing.jpg",
+        "y": 200
+      },
+      {
+        "name": "People you love",
+        "start": 1704,
+        "end": 1758,
+        "mode": "photo",
+        "text": "More time\nfor the people\nyou love",
+        "image": "film-16.jpg",
+        "y": 190,
+        "wipe": "up"
+      },
+      {
+        "name": "A little less to do",
+        "start": 1759,
+        "end": 1822,
+        "mode": "photo",
+        "text": "A little less\nto do.\nA lot more life.",
+        "image": "film-field-hills.jpg",
+        "y": 400,
+        "wipe": "side"
+      },
+      {
+        "name": "Welcome",
+        "start": 1823,
+        "end": 1952,
+        "mode": "brand-photo",
+        "text": "Welcome to",
+        "image": "film-rowing-boats.jpg"
+      },
+      {
+        "name": "Your need our solution",
+        "start": 1953,
+        "end": 2033,
+        "mode": "photo",
+        "text": "Your need.\nOur solution.",
+        "image": "film-beach-zanzibar.jpg",
+        "y": -280,
+        "wipe": "up"
+      },
+      {
+        "name": "Closing brand",
+        "start": 2034,
+        "end": 2184,
+        "mode": "end",
+        "text": "Sorted by Us\nYour person on the ground",
+        "delay": 12
+      }
+    ]
+  },
+  "controls": [
+    {
+      "key": "brandName",
+      "type": "text",
+      "label": "Brand name",
+      "group": "Brand"
+    },
+    {
+      "key": "website",
+      "type": "text",
+      "label": "Website",
+      "group": "Brand"
+    },
+    {
+      "key": "revealFrames",
+      "type": "number",
+      "label": "Text reveal",
+      "min": 6,
+      "max": 24,
+      "step": 1,
+      "group": "Motion"
+    },
+    {
+      "key": "exitFrames",
+      "type": "number",
+      "label": "Text exit",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "group": "Motion"
+    },
+    {
+      "key": "photoTint",
+      "type": "number",
+      "label": "Photo darken",
+      "min": 0,
+      "max": 80,
+      "step": 1,
+      "group": "Colour"
+    }
+  ]
+}

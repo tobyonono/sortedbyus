@@ -1,8 +1,10 @@
 // Reading compositions from Sanity, shared by the composition editor and reels.
+import { autoTitle, isNamed } from "./naming";
 import { compositionSource, normalise, templateField, type BaseData, type PlayableSource } from "../../engine";
 import { templateById } from "./templates";
 
-export type Doc = { _id: string; title: string; template: string; data: BaseData };
+/** `named` is false while the title still follows the copy (naming.ts). */
+export type Doc = { _id: string; title: string; named: boolean; template: string; data: BaseData };
 export type StoredDoc = Pick<Doc, "_id" | "title" | "template"> & Record<string, unknown>;
 
 export const baseId = (id: string) => id.replace(/^drafts\./, "");
@@ -13,7 +15,9 @@ export function readComposition(doc: StoredDoc): Doc {
   const template = templateById(doc.template);
   // Older compositions stored every template under `data`.
   const stored = doc[templateField(doc.template)] ?? doc.data;
-  return { _id: doc._id, title: doc.title, template: doc.template, data: template ? normalise(template, stored) : (stored as BaseData) };
+  const data = template ? normalise(template, stored) : (stored as BaseData);
+  const named = !template || isNamed(doc as { named?: boolean; title?: string }, template.name);
+  return { _id: doc._id, title: named ? doc.title : autoTitle(template!.name, template!.nameFrom, data), named, template: doc.template, data };
 }
 
 /** The composition's playable source, or null for an unknown template. */

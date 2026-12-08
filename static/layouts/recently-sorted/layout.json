@@ -1,0 +1,131 @@
+{
+  "id": "recently-sorted",
+  "name": "Recently sorted",
+  "description": "One tile of the Recently sorted grid: a photo in the sawtooth, the request in the client’s words, who and where, and the service as a tag. One loud pair per tile; no two neighbours share one.",
+  "group": "Requests",
+  "summary": "One tile of the Recently sorted grid.",
+  "nameFrom": ["ask"],
+  "formats": [
+    "portrait",
+    "square"
+  ],
+  "controls": [
+    {
+      "key": "photo",
+      "type": "image",
+      "label": "Photo",
+      "group": "Photo"
+    },
+    {
+      "key": "ask",
+      "type": "text",
+      "label": "The request",
+      "group": "Copy"
+    },
+    {
+      "key": "from",
+      "type": "text",
+      "label": "Who",
+      "group": "Copy"
+    },
+    {
+      "key": "where",
+      "type": "text",
+      "label": "Where",
+      "group": "Copy"
+    },
+    {
+      "key": "service",
+      "type": "service",
+      "label": "Service",
+      "group": "Copy"
+    },
+    {
+      "key": "pair",
+      "type": "choice",
+      "label": "Pair",
+      "group": "Colour",
+      "options": [
+        {
+          "value": "espresso/amber",
+          "label": "Amber on espresso",
+          "swatch": {
+            "ground": "espresso",
+            "ink": "amber"
+          }
+        },
+        {
+          "value": "amber/espresso",
+          "label": "Espresso on amber",
+          "swatch": {
+            "ground": "amber",
+            "ink": "espresso"
+          }
+        },
+        {
+          "value": "mint/deepMoss",
+          "label": "Deep moss on mint",
+          "swatch": {
+            "ground": "mint",
+            "ink": "deepMoss"
+          }
+        },
+        {
+          "value": "oxblood/coral",
+          "label": "Coral on oxblood",
+          "swatch": {
+            "ground": "oxblood",
+            "ink": "coral"
+          }
+        },
+        {
+          "value": "night/sky",
+          "label": "Sky on night",
+          "swatch": {
+            "ground": "night",
+            "ink": "sky"
+          }
+        },
+        {
+          "value": "deepMoss/chartreuse",
+          "label": "Chartreuse on deep moss",
+          "swatch": {
+            "ground": "deepMoss",
+            "ink": "chartreuse"
+          }
+        },
+        {
+          "value": "umber/amber",
+          "label": "Amber on umber",
+          "swatch": {
+            "ground": "umber",
+            "ink": "amber"
+          }
+        },
+        {
+          "value": "plum/pink",
+          "label": "Pink on plum",
+          "swatch": {
+            "ground": "plum",
+            "ink": "pink"
+          }
+        }
+      ]
+    },
+    {
+      "key": "format",
+      "type": "format",
+      "label": "Format",
+      "group": "Export"
+    }
+  ],
+  "defaults": {
+    "photo": "gifts",
+    "ask": "“Flowers for Mum in Lekki. She loves yellow.”",
+    "from": "Tolu",
+    "where": "London",
+    "service": "Gifts & Celebrations",
+    "pair": "espresso/amber",
+    "format": "portrait"
+  }
+}

@@ -1,0 +1,110 @@
+/* Static studio: only what it adds to the motion studio's stylesheet (motion/studio/src/studio.css), which
+   it shares for the bar, the library, the panel and the dialogs. */
+
+/* the pages to step through, where the motion studio has its timeline */
+.studio .page-strip {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+  align-items: center;
+  overflow-x: auto;
+  padding: 2px;
+}
+.studio .page-thumb {
+  flex: none;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  outline: 1px solid var(--line);
+  outline-offset: 1px;
+  opacity: 0.6;
+  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.studio .page-thumb:focus-visible {
+  outline: 2px solid var(--ink);
+  opacity: 1;
+}
+.studio .page-thumb canvas {
+  display: block;
+  width: auto;
+  height: 100%;
+  border-radius: 2px;
+}
+.studio .page-thumb.is-on {
+  outline: 2px solid var(--ink);
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .studio .page-thumb:hover {
+    opacity: 1;
+  }
+}
+.studio.static-studio .timeline {
+  min-height: 64px;
+}
+.studio .guides-toggle {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* the layout picker's previews are stills */
+.studio .static-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.studio .static-preview canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* export: the pages that will be made */
+.studio .export-pages {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 2px 12px;
+}
+.studio .export-page {
+  flex: none;
+  height: 180px;
+}
+.studio .export-page canvas {
+  display: block;
+  width: auto;
+  height: 100%;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 6px 20px rgb(0 0 0 / 0.08);
+}
+.studio .modal.export .hint {
+  margin-top: 10px;
+}
+
+/* previews in the picker and the export dialog fade in once their fonts, photos and painted grounds are
+   there, so they never pop in half-drawn. Opacity only, so it stays for reduced motion. */
+.studio canvas.fade-in {
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.studio canvas.fade-in.is-ready {
+  opacity: 1;
+}
+
+/* "Painting…" only shows if the wait is long enough to notice (a quarter of a second), so opening a piece
+   whose photos are already loaded doesn't flash it */
+.studio.static-studio .stage-loading {
+  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1) 250ms;
+
+  @starting-style {
+    opacity: 0;
+  }
+}

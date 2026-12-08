@@ -11,8 +11,9 @@ import { request } from "./request";
 import { motionComposition } from "./motionComposition";
 import { motionReel } from "./motionReel";
 import { campaign } from "./campaign";
+import { staticPiece } from "./staticPiece";
 
-export const schemaTypes = [request, homePage, service, howItWorksPage, corporatePage, aboutPage, contactPage, legalPage, siteSettings, motionComposition, motionReel, campaign];
+export const schemaTypes = [request, homePage, service, howItWorksPage, corporatePage, aboutPage, contactPage, legalPage, siteSettings, motionComposition, motionReel, campaign, staticPiece];
 
 /**
  * One-of-a-kind documents, registered with the Studio's singletons API (sanity.config.ts): Sanity keeps

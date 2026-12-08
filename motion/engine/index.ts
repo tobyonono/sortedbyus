@@ -60,13 +60,25 @@ type ControlKind =
   | { key: string; type: "colour"; label: string; group: string }
   | { key: string; type: "format" | "fps"; label: string; group: string }
   | { key: string; type: "spring"; label: string; group: string; hint?: string }
-  | { key: string; type: "choice"; label: string; group: string; options: { value: string; label: string }[] }
+  /** `swatch` on the options shows them as colour swatches: a ground, and (for a pair) "Aa" in its ink. Colour names from brand.json. */
+  | { key: string; type: "choice"; label: string; group: string; options: { value: string; label: string; swatch?: { ground: string; ink?: string } }[] }
   | { key: string; type: "typeStyle"; label: string; group: string }
+  /** A level for each word of the text fields named in `words`: 0 is the baseline, 1 a level up, -1 a level down. Stored as a list of numbers. */
+  | { key: string; type: "levels"; label: string; group: string; words: string[]; min: number; max: number; hint?: string }
   /** One of the website's services, as in the request form (the studio lists them from Sanity). */
   | { key: string; type: "service"; label: string; group: string; hint?: string }
   | { key: string; type: "image"; label: string; group: string; hint?: string }
   | { key: string; type: "entrance"; label: string; group: string; hint?: string }
-  | { key: string; type: "list"; label: string; group: string; max: number; item: { key: string; type: "text" | "image" | "colour"; label: string }[] };
+  | { key: string; type: "list"; label: string; group: string; max: number; item: {
+        key: string;
+        type: "text" | "image" | "colour" | "pair";
+        label: string;
+        /** "pair": the colour pairs to choose from ("ground/ink"). Empty means the item takes its turn through the first `turns` of them, and the last item takes `last`. */
+        options?: { value: string; label: string; swatch: { ground: string; ink?: string } }[];
+        turns?: number;
+        last?: string;
+      }[];
+    };
 
 export type Ctx2D = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 
@@ -96,6 +108,12 @@ export interface Template<D extends BaseData = BaseData> {
   id: string;
   name: string;
   description: string;
+  /** What it is for: the picker filters by this. */
+  group?: string;
+  /** One line for the picker card. */
+  summary?: string;
+  /** The copy fields a new one is named from, until someone names it: "caption", "lines.text" (every item) or "stops.0.request" (one item). */
+  nameFrom?: string[];
   kind: string;
   defaults: D;
   controls: Control[];
@@ -199,6 +217,9 @@ export function normalise<D extends BaseData>(t: Template<D>, raw: unknown): D {
         break;
       case "date":
         if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) put(def);
+        break;
+      case "levels":
+        put((Array.isArray(v) ? v : (def as unknown[]) ?? []).slice(0, 40).map((n) => (Number.isFinite(Number(n)) ? Math.min(c.max, Math.max(c.min, Math.round(Number(n)))) : 0)));
         break;
       case "entrance": {
         const e = v as Partial<EntranceValue> | undefined;

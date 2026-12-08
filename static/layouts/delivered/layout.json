@@ -1,0 +1,113 @@
+{
+  "id": "delivered",
+  "name": "Delivered",
+  "description": "A delivery photo the client agreed to share, with the sawtooth holding what we did. No names or addresses.",
+  "group": "Requests",
+  "summary": "A delivery photo and what we did.",
+  "nameFrom": ["text"],
+  "formats": [
+    "story",
+    "portrait"
+  ],
+  "controls": [
+    {
+      "key": "photo",
+      "type": "image",
+      "label": "Photo",
+      "group": "Photo",
+      "hint": "Only photos the client has said yes to sharing."
+    },
+    {
+      "key": "label",
+      "type": "text",
+      "label": "Label",
+      "group": "Copy"
+    },
+    {
+      "key": "text",
+      "type": "text",
+      "label": "What we did",
+      "group": "Copy"
+    },
+    {
+      "type": "choice",
+      "group": "Colour",
+      "options": [
+        {
+          "value": "caramel",
+          "label": "Caramel",
+          "swatch": {
+            "ground": "caramel"
+          }
+        },
+        {
+          "value": "olive",
+          "label": "Olive",
+          "swatch": {
+            "ground": "olive"
+          }
+        },
+        {
+          "value": "terracotta",
+          "label": "Terracotta",
+          "swatch": {
+            "ground": "terracotta"
+          }
+        },
+        {
+          "value": "taupe",
+          "label": "Taupe",
+          "swatch": {
+            "ground": "taupe"
+          }
+        }
+      ],
+      "key": "colour",
+      "label": "Block colour"
+    },
+    {
+      "key": "ground",
+      "type": "choice",
+      "label": "Block",
+      "group": "Ground",
+      "options": [
+        {
+          "value": "flat",
+          "label": "Flat"
+        },
+        {
+          "value": "textured",
+          "label": "Painted"
+        }
+      ]
+    },
+    {
+      "key": "textureSeed",
+      "type": "number",
+      "label": "Brushwork",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "group": "Ground",
+      "showWhen": {
+        "key": "ground",
+        "equals": "textured"
+      }
+    },
+    {
+      "key": "format",
+      "type": "format",
+      "label": "Format",
+      "group": "Export"
+    }
+  ],
+  "defaults": {
+    "photo": "gifts",
+    "label": "Delivered",
+    "text": "Sunflowers and yellow roses, with Mum in Lekki by 10am.",
+    "colour": "caramel",
+    "ground": "flat",
+    "textureSeed": 34,
+    "format": "story"
+  }
+}

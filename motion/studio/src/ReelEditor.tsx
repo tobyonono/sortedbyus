@@ -388,7 +388,7 @@ export function ReelEditor({
               Publish draft
             </button>
           )}
-          <button className="btn primary" disabled={!reel.screens.length} onClick={() => setExporting(true)}>
+          <button className="btn ghost" disabled={!reel.screens.length} onClick={() => setExporting(true)}>
             <svg viewBox="0 0 16 16" aria-hidden><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10" /></svg>
             Export
           </button>

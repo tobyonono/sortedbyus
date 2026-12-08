@@ -14,6 +14,8 @@ export function fakeSanity(seed: Doc[]) {
         return d ? { exports: (d.exports ?? []).map((e: any) => ({ ...e, url: e.file?.asset?._ref, size: 1_000_000 })) } : null;
       }
       if (query.includes("sanity.imageAsset")) return [];
+      // the Static studio's pieces, whole
+      if (params.t === "staticPiece") return [...store.values()].filter((d) => d._type === "staticPiece").map((d) => structuredClone(d));
       // the site's services (request form list)
       if (query.includes('_type == "service"')) return ["Shopping & Sourcing", "Travel & Holidays", "Gifts & Celebrations", "Home & Lifestyle", "Errands & Admin", "Events & Experiences"].map((title) => ({ _id: `service-${title.toLowerCase().replace(/[^a-z]+/g, "-")}`, title }));
       const docs = [...store.values()];
@@ -51,7 +53,7 @@ export function fakeSanity(seed: Doc[]) {
     async create(doc: Doc) {
       const id = `c${Math.random().toString(36).slice(2, 8)}`;
       store.set(id, touch({ ...doc, _id: id }));
-      return store.get(id);
+      return structuredClone(store.get(id));
     },
     patch(id: string) {
       const ops: ((d: Doc) => void)[] = [];

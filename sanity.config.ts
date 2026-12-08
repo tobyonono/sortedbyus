@@ -6,6 +6,7 @@ import { structure } from "./src/lib/sanity/structure";
 import { homeTool } from "./src/lib/sanity/tools/home";
 import { StudioIcon } from "./src/lib/sanity/StudioIcon";
 import { motionTool } from "./motion/studio/src/tool";
+import { staticTool } from "./static/studio/src/tool";
 
 /** Studio at /studio: built to static files in public/studio by `npm run build:studio`; the /studio base path is set in sanity.cli.ts. */
 export default defineConfig({
@@ -17,8 +18,8 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     // Requests come from the website; motion compositions and reels are made in the Motion tool
-    // (/studio/motion). Singletons are kept out of "create" menus by document.singletons below.
-    templates: (templates) => templates.filter(({ schemaType }) => schemaType !== "request" && schemaType !== "motionComposition" && schemaType !== "motionReel"),
+    // (/studio/motion), stills in the Static tool (/studio/static). Singletons are kept out of "create" menus by document.singletons below.
+    templates: (templates) => templates.filter(({ schemaType }) => schemaType !== "request" && schemaType !== "motionComposition" && schemaType !== "motionReel" && schemaType !== "staticPiece"),
   },
   document: {
     // Singletons (Homepage, pages, site settings): one document each, with the Studio's singletons API.
@@ -33,6 +34,6 @@ export default defineConfig({
   },
   plugins: [structureTool({ structure, title: "Content" })],
   // Home is first, so /studio opens the landing page; Content stays at /studio/structure.
-  tools: (prev) => [homeTool, ...prev, motionTool],
+  tools: (prev) => [homeTool, ...prev, motionTool, staticTool],
   apiVersion,
 });

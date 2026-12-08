@@ -2,6 +2,9 @@
   "id": "card-journey",
   "name": "Card journey",
   "description": "A camera works down a wall of request cards, drifting on each featured photo card as its request rises in. Loops.",
+  "group": "Requests",
+  "summary": "A camera moves down a wall of request cards.",
+  "nameFrom": ["stops.0.request"],
   "engine": "code",
   "cavalryScene": "Sorted-by-Us-Card-Journey.cv",
   "controls": [

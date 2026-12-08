@@ -1,0 +1,259 @@
+{
+  "id": "december-guide",
+  "name": "December guide",
+  "description": "“Before I land”: a pocket guide for people flying home for December. Cover, two inside pages and the back, in amber and espresso. Requests are real map stories; places stay in [brackets] until the owner fills them.",
+  "group": "Guides",
+  "summary": "A pocket guide for December visitors.",
+  "nameFrom": [
+    "title"
+  ],
+  "formats": [
+    "pocket"
+  ],
+  "controls": [
+    {
+      "key": "photo",
+      "type": "image",
+      "label": "Cover photo",
+      "group": "Cover"
+    },
+    {
+      "key": "title",
+      "type": "text",
+      "label": "Title",
+      "group": "Cover"
+    },
+    {
+      "key": "sub",
+      "type": "text",
+      "label": "Under the title",
+      "group": "Cover"
+    },
+    {
+      "key": "requestsTitle",
+      "type": "text",
+      "label": "Heading",
+      "group": "Requests page"
+    },
+    {
+      "key": "requests",
+      "type": "list",
+      "label": "Requests",
+      "group": "Requests page",
+      "max": 5,
+      "item": [
+        {
+          "key": "credit",
+          "type": "text",
+          "label": "Who, where · service"
+        },
+        {
+          "key": "ask",
+          "type": "text",
+          "label": "The request"
+        }
+      ]
+    },
+    {
+      "key": "note",
+      "type": "text",
+      "label": "Foot note",
+      "group": "Requests page"
+    },
+    {
+      "key": "placesTitle",
+      "type": "text",
+      "label": "Heading",
+      "group": "Places page"
+    },
+    {
+      "key": "places",
+      "type": "list",
+      "label": "Places",
+      "group": "Places page",
+      "max": 5,
+      "item": [
+        {
+          "key": "occasion",
+          "type": "text",
+          "label": "What for"
+        },
+        {
+          "key": "place",
+          "type": "text",
+          "label": "Place, area"
+        }
+      ]
+    },
+    {
+      "key": "descriptor",
+      "type": "text",
+      "label": "Descriptor",
+      "group": "Back"
+    },
+    {
+      "key": "contact",
+      "type": "text",
+      "label": "Web address · WhatsApp",
+      "group": "Back"
+    },
+    {
+      "key": "pair",
+      "type": "choice",
+      "label": "Pair",
+      "group": "Colour",
+      "hint": "One pair for the whole guide, used both ways round: the requests page swaps them.",
+      "options": [
+        {
+          "value": "espresso/amber",
+          "label": "Amber on espresso",
+          "swatch": {
+            "ground": "espresso",
+            "ink": "amber"
+          }
+        },
+        {
+          "value": "umber/amber",
+          "label": "Amber on umber",
+          "swatch": {
+            "ground": "umber",
+            "ink": "amber"
+          }
+        },
+        {
+          "value": "oxblood/coral",
+          "label": "Coral on oxblood",
+          "swatch": {
+            "ground": "oxblood",
+            "ink": "coral"
+          }
+        },
+        {
+          "value": "deepMoss/chartreuse",
+          "label": "Chartreuse on deep moss",
+          "swatch": {
+            "ground": "deepMoss",
+            "ink": "chartreuse"
+          }
+        },
+        {
+          "value": "deepMoss/mint",
+          "label": "Mint on deep moss",
+          "swatch": {
+            "ground": "deepMoss",
+            "ink": "mint"
+          }
+        },
+        {
+          "value": "plum/pink",
+          "label": "Pink on plum",
+          "swatch": {
+            "ground": "plum",
+            "ink": "pink"
+          }
+        },
+        {
+          "value": "night/sky",
+          "label": "Sky on night",
+          "swatch": {
+            "ground": "night",
+            "ink": "sky"
+          }
+        }
+      ]
+    },
+    {
+      "key": "ground",
+      "type": "choice",
+      "label": "Cover block",
+      "group": "Ground",
+      "options": [
+        {
+          "value": "flat",
+          "label": "Flat"
+        },
+        {
+          "value": "textured",
+          "label": "Painted"
+        }
+      ]
+    },
+    {
+      "key": "textureSeed",
+      "type": "number",
+      "label": "Brushwork",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "group": "Ground",
+      "showWhen": {
+        "key": "ground",
+        "equals": "textured"
+      }
+    },
+    {
+      "key": "format",
+      "type": "format",
+      "label": "Format",
+      "group": "Export"
+    }
+  ],
+  "defaults": {
+    "photo": "getaways",
+    "title": "Before I land",
+    "sub": "What to sort before you fly home for December",
+    "requestsTitle": "Before you fly",
+    "requests": [
+      {
+        "_key": "r1",
+        "credit": "Dayo, Toronto · Travel & Holidays",
+        "ask": "“A driver when I land. I’ve got three cases”"
+      },
+      {
+        "_key": "r2",
+        "credit": "Funmi, London · Home & Lifestyle",
+        "ask": "“The flat ready before I land. Nothing fussy”"
+      },
+      {
+        "_key": "r3",
+        "credit": "Adaeze, Lagos · Shopping & Sourcing",
+        "ask": "“Aso-ebi for twelve, in the bride’s green”"
+      },
+      {
+        "_key": "r4",
+        "credit": "Ngozi, Lagos · Home & Lifestyle",
+        "ask": "“A leak at the family house. Dad’s home”"
+      }
+    ],
+    "note": "How far ahead to ask: [owner to fill]",
+    "placesTitle": "Where we’d send visiting family",
+    "places": [
+      {
+        "_key": "p1",
+        "occasion": "A quiet lunch with Grandma",
+        "place": "[Place, area]"
+      },
+      {
+        "_key": "p2",
+        "occasion": "A hotel for parents visiting from Abuja",
+        "place": "[Place, area]"
+      },
+      {
+        "_key": "p3",
+        "occasion": "Somewhere to work before a night flight",
+        "place": "[Place, area]"
+      },
+      {
+        "_key": "p4",
+        "occasion": "A gallery for a visiting cousin",
+        "place": "[Place, area]"
+      }
+    ],
+    "descriptor": "Your personal concierge in Nigeria, for people living here and abroad.",
+    "contact": "[web address] · [WhatsApp number]",
+    "ground": "textured",
+    "textureSeed": 36,
+    "format": "pocket",
+    "pair": "espresso/amber"
+  }
+}

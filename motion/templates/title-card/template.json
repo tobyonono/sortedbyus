@@ -2,6 +2,9 @@
   "id": "title-card",
   "name": "Title card",
   "description": "One to three lines of type on a brand colour or a photo: an intro, a chapter or an end line.",
+  "group": "Type",
+  "summary": "One to three lines of type.",
+  "nameFrom": ["lines.text"],
   "engine": "code",
   "controls": [
     {

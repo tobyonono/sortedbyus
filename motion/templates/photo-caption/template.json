@@ -2,6 +2,9 @@
   "id": "photo-caption",
   "name": "Photo + caption",
   "description": "One full-frame photo with a slow push-in, and a caption that comes in over it.",
+  "group": "Photos",
+  "summary": "One photo with a caption.",
+  "nameFrom": ["caption"],
   "engine": "code",
   "controls": [
     { "key": "photo", "type": "image", "label": "Photo", "group": "Photo" },

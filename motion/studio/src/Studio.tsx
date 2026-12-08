@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import type { SanityClient } from "@sanity/client";
 import { useToast } from "@sanity/ui/toast";
 import { aspectLabel, compositionSource, FORMAT_KEYS, normalise, templateField, type BaseData, type FormatKey } from "../../engine";
@@ -6,7 +6,9 @@ import { download, exportVideo } from "./exporter";
 import { applyPhoto, Controls, type PhotoTarget } from "./Controls";
 import { ExportDialog, type ExportMeta } from "./ExportDialog";
 import { Exports, reviewPatch, type SavedExport } from "./Exports";
-import { NewComposition } from "./NewComposition";
+import { NewComposition, TemplateGrid } from "./NewComposition";
+import { autoTitle } from "./naming";
+import { PlayablePreview } from "./PlayablePreview";
 import { MediaPicker } from "./MediaPicker";
 import { Stage } from "./Stage";
 import { templateById, TEMPLATES } from "./templates";
@@ -22,7 +24,7 @@ import { uploadAsset } from "./uploadAsset";
 const TYPE = "motionComposition";
 
 /** One composition in the list. `_id` is what opens: the draft if there is one. */
-type Row = { _id: string; title: string; template: string; _updatedAt: string; screens?: number; draft: boolean; published: boolean };
+type Row = { _id: string; title: string; template: string; _updatedAt: string; screens?: number; draft: boolean; published: boolean } & Record<string, unknown>;
 type ReelRow = { _id: string; title: string; _updatedAt?: string; screens: number; draft: boolean };
 
 // Links: ?c=<id> opens a composition; &export=story,portrait renders those formats
@@ -81,8 +83,8 @@ export function Studio({ client }: { client: SanityClient }) {
   const refresh = useCallback(
     () =>
       client
-        .fetch<Omit<Row, "draft" | "published">[]>(
-          `*[_type == $t] | order(_updatedAt desc){_id, title, template, _updatedAt, "screens": coalesce(count(sortFlash.beats), count(cardJourney.stops), count(titleCard.lines), count(photoMosaic.tiles), count(wordRoll.words), count(data.beats), count(data.stops))}`,
+        .fetch<Row[]>(
+          `*[_type == $t] | order(_updatedAt desc){..., "screens": coalesce(count(sortFlash.beats), count(cardJourney.stops), count(titleCard.lines), count(photoMosaic.tiles), count(wordRoll.words), count(data.beats), count(data.stops))}`,
           { t: TYPE },
         )
         .then((all) => {
@@ -135,11 +137,11 @@ export function Studio({ client }: { client: SanityClient }) {
           const d = pending.current;
           await client
             .patch(d._id)
-            .set({ title: d.title, [templateField(d.template)]: d.data, ...compositionLinks(d.template, d.data) })
+            .set({ title: d.title, named: d.named, [templateField(d.template)]: d.data, ...compositionLinks(d.template, d.data) })
             .unset(["data"])
             .commit();
           if (pending.current === d) pending.current = null;
-          setRows((r) => r?.map((x) => (x._id === d._id ? { ...x, title: d.title } : x)) ?? r);
+          setRows((r) => r?.map((x) => (x._id === d._id ? { ...x, title: d.title, named: d.named, [templateField(d.template)]: d.data, _updatedAt: new Date().toISOString() } : x)) ?? r);
         }
         setSave("saved");
         setSavedTick((n) => n + 1);
@@ -407,12 +409,17 @@ export function Studio({ client }: { client: SanityClient }) {
     if (!current || publishingRef.current) return;
     setPast((p) => [...p.slice(-80), current.data]);
     setFuture([]);
-    update({ ...current, data });
+    update(follow({ ...current, data }));
+  };
+  /** Until someone names a composition, its name follows its copy. */
+  const follow = (d: Doc): Doc => {
+    const t = templateById(d.template);
+    return d.named || !t ? d : { ...d, title: autoTitle(t.name, t.nameFrom, d.data) };
   };
   const rename = (title: string) => {
     const current = latest.current;
     if (!current || publishingRef.current) return;
-    update({ ...current, title });
+    update({ ...current, title, named: true });
   };
   const undo = () => {
     if (!doc || !past.length || publishingRef.current) return;
@@ -446,7 +453,9 @@ export function Studio({ client }: { client: SanityClient }) {
     const created = await client
       .create({
         _type: TYPE,
-        title: uniqueName(from ? `${from.title} copy` : t.name, (rows ?? []).map((r) => r.title)),
+        // a copy is named after its original; a new one is named from its own words until someone names it
+        title: from ? uniqueName(`${from.title} copy`, (rows ?? []).map((r) => r.title)) : autoTitle(t.name, t.nameFrom, t.defaults),
+        named: !!from,
         template: t.id,
         [templateField(t.id)]: from ? from.data : t.defaults,
         ...compositionLinks(t.id, from ? from.data : t.defaults),
@@ -454,7 +463,6 @@ export function Studio({ client }: { client: SanityClient }) {
       .catch((e) => (fail("Couldn’t create the composition", e), null));
     if (!created) return;
     await refresh();
-    setNameFocus(created._id);
     open(created._id);
   };
 
@@ -529,6 +537,11 @@ export function Studio({ client }: { client: SanityClient }) {
   const reelItem = (r: ReelRow) => (
     <li key={r._id} className={!library && reelId && baseId(reelId) === baseId(r._id) ? "is-on" : ""}>
                     <button className="comp" onClick={() => void openReel(r._id)}>
+                      <span className="comp-thumb reel" aria-hidden>
+                        <i />
+                        <i />
+                        <i />
+                      </span>
                       <span className="comp-text">
                         <strong>
                           <span className="comp-title">{r.title}</span>
@@ -539,6 +552,15 @@ export function Studio({ client }: { client: SanityClient }) {
                     <details className="comp-menu">
                       <summary aria-label="More">⋯</summary>
                       <div>
+                        <button
+                          onClick={(e) => {
+                            closeMenu(e.currentTarget);
+                            setNameFocus(r._id);
+                            void openReel(r._id);
+                          }}
+                        >
+                          Rename
+                        </button>
                         <button
                           onClick={(e) => {
                             closeMenu(e.currentTarget);
@@ -566,9 +588,10 @@ export function Studio({ client }: { client: SanityClient }) {
     return (
       <li key={r._id} className={!library && doc && baseId(doc._id) === baseId(r._id) ? "is-on" : ""}>
                       <button className="comp" onClick={() => open(r._id)}>
+                        <RowThumb key={r._updatedAt} row={r} />
                         <span className="comp-text">
                           <strong>
-                            <span className="comp-title">{r.title}</span>
+                            <span className="comp-title">{(!library && doc && baseId(doc._id) === baseId(r._id) ? doc.title : docOf(r).title) || "Untitled"}</span>
                           </strong>
                           <RowMeta
                             parts={r.screens ? [countLabel(t.id, r.screens)] : []}
@@ -580,6 +603,15 @@ export function Studio({ client }: { client: SanityClient }) {
                       <details className="comp-menu">
                         <summary aria-label="More">⋯</summary>
                         <div>
+                          <button
+                            onClick={(e) => {
+                              closeMenu(e.currentTarget);
+                              setNameFocus(r._id);
+                              open(r._id);
+                            }}
+                          >
+                            Rename
+                          </button>
                           <button
                             onClick={async (e) => {
                               closeMenu(e.currentTarget);
@@ -669,21 +701,30 @@ export function Studio({ client }: { client: SanityClient }) {
             <span>Motion</span>
           </div>
           {doc ? (
-            <input
-              key={doc._id}
-              className="title-input"
-              value={doc.title}
-              onChange={(e) => rename(e.target.value)}
-              aria-label="Composition name"
-              disabled={publishing}
-              ref={(el) => {
-                if (el && nameFocus && baseId(nameFocus) === baseId(doc._id)) {
-                  el.focus();
-                  el.select();
-                  setNameFocus(null);
-                }
-              }}
-            />
+            <span className="title-wrap">
+              <input
+                key={doc._id}
+                className="title-input"
+                value={doc.title}
+                placeholder="Untitled"
+                onChange={(e) => rename(e.target.value)}
+                // cleared: the name goes back to following the copy
+                onBlur={() => !doc.title.trim() && !publishing && update(follow({ ...doc, named: false }))}
+                onKeyDown={(e) => (e.key === "Enter" || e.key === "Escape") && e.currentTarget.blur()}
+                aria-label="Composition name"
+                disabled={publishing}
+                ref={(el) => {
+                  if (el && nameFocus && baseId(nameFocus) === baseId(doc._id)) {
+                    el.focus();
+                    el.select();
+                    setNameFocus(null);
+                  }
+                }}
+              />
+              <button className="title-edit" aria-label="Rename" title="Rename" disabled={publishing} onClick={() => setNameFocus(doc._id)}>
+                <svg viewBox="0 0 16 16" aria-hidden><path d="m10.5 3 2.5 2.5L6 12.5l-3 .5.5-3z" /></svg>
+              </button>
+            </span>
           ) : (
             <span className="title-input" />
           )}
@@ -722,7 +763,7 @@ export function Studio({ client }: { client: SanityClient }) {
           <button className="icon-btn" onClick={redo} disabled={publishing || !future.length} aria-label="Redo">
             <svg viewBox="0 0 16 16"><path d="m10 4 3 3-3 3m3-3H6.5a3.5 3.5 0 0 0 0 7H8" /></svg>
           </button>
-          <button className="btn primary" disabled={!template || publishing} onClick={() => setExporting(true)}>
+          <button className="btn ghost" disabled={!template || publishing} onClick={() => setExporting(true)}>
             <svg viewBox="0 0 16 16" aria-hidden><path d="M8 2v8m-3.5-3.5L8 10l3.5-3.5M3 13h10" /></svg>
             Export
           </button>
@@ -733,7 +774,7 @@ export function Studio({ client }: { client: SanityClient }) {
       <nav className="sidebar" inert={publishing}>
         <div className="sidebar-head">
           <h2>Library</h2>
-          <button className="btn ghost small" onClick={() => setChoosing(true)}>
+          <button className="btn primary small" onClick={() => setChoosing(true)}>
             <svg viewBox="0 0 16 16" aria-hidden><path d="M8 3v10M3 8h10" /></svg>
             New
           </button>
@@ -811,12 +852,12 @@ export function Studio({ client }: { client: SanityClient }) {
         {doc && template ? (
           <Stage key={doc._id} playable={compositionSource(template, doc.data)(doc.data.format, doc.data.fps)} frameRef={frameRef} />
         ) : rows && !rows.length ? (
-          <div className="empty">
-            <h2>No compositions yet</h2>
-            <p>Start from a template. Everything you make is saved to Sanity.</p>
-            <button className="btn primary" onClick={() => setChoosing(true)}>
-              New composition
-            </button>
+          <div className="first-run">
+            <header>
+              <h2>Make your first video</h2>
+              <p>Pick a template to start. It opens with real words from the site, and saves to Sanity as you go.</p>
+            </header>
+            <TemplateGrid onPick={(id) => void create(id)} />
           </div>
         ) : doc && !template ? (
           <div className="empty">
@@ -961,12 +1002,30 @@ function ago(iso?: string) {
 }
 
 /** The second line of a library row: what it holds, its draft status, when it was last edited. */
+// a stored row read once, so the library's pictures only redraw when their own composition changes
+const readRows = new WeakMap<Row, Doc>();
+const docOf = (row: Row) => readRows.get(row) ?? (readRows.set(row, readComposition(row as unknown as StoredDoc)), readRows.get(row)!);
+
+/** A composition's picture in the library: one still, a second in, where the type has usually landed. */
+const RowThumb = memo(function RowThumb({ row }: { row: Row }) {
+  const d = docOf(row);
+  const t = templateById(d.template);
+  if (!t) return <span className="comp-thumb" />;
+  const playable = compositionSource(t, d.data)(d.data.format, d.data.fps);
+  return (
+    <span className="comp-thumb">
+      <PlayablePreview playable={playable} width={44} still={Math.min(Math.round(playable.fps * 1.2), Math.max(0, playable.frames() - 1))} fluid />
+    </span>
+  );
+});
+
 function RowMeta({ parts, status, updatedAt }: { parts: string[]; status: string | null; updatedAt?: string }) {
   const when = ago(updatedAt);
   return (
     <small className="comp-meta">
       {status && <em className="badge">{status}</em>}
-      {[...parts, when].filter(Boolean).join(" · ")}
+      {parts.some(Boolean) && <span className="comp-where">{parts.filter(Boolean).join(" · ")}</span>}
+      {when && <span className={parts.some(Boolean) ? "comp-when" : "comp-when alone"}>{when.replace(" ago", "")}</span>}
     </small>
   );
 }

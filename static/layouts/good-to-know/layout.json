@@ -1,0 +1,209 @@
+{
+  "id": "good-to-know",
+  "name": "Good to know",
+  "description": "A carousel about one topic: a photo cover in the sawtooth, then slides that are all words, one loud pair each. Open on a moment, say what to tell us and when to ask, and close on what happens next.",
+  "group": "Guides",
+  "summary": "A carousel about one topic.",
+  "nameFrom": [
+    "title1",
+    "title2"
+  ],
+  "formats": [
+    "portrait"
+  ],
+  "controls": [
+    {
+      "key": "photo",
+      "type": "image",
+      "label": "Cover photo",
+      "group": "Cover"
+    },
+    {
+      "key": "series",
+      "type": "text",
+      "label": "Series",
+      "group": "Cover"
+    },
+    {
+      "key": "number",
+      "type": "text",
+      "label": "Number",
+      "group": "Cover"
+    },
+    {
+      "key": "topic",
+      "type": "text",
+      "label": "Topic",
+      "group": "Cover"
+    },
+    {
+      "key": "title1",
+      "type": "text",
+      "label": "Title, line 1",
+      "group": "Cover"
+    },
+    {
+      "key": "title2",
+      "type": "text",
+      "label": "Title, line 2",
+      "group": "Cover"
+    },
+    {
+      "key": "slides",
+      "type": "list",
+      "label": "Slides",
+      "group": "Slides",
+      "max": 8,
+      "item": [
+        {
+          "key": "pair",
+          "type": "pair",
+          "label": "Colours",
+          "options": [
+            {
+              "value": "amber/espresso",
+              "label": "Espresso on amber",
+              "swatch": {
+                "ground": "amber",
+                "ink": "espresso"
+              }
+            },
+            {
+              "value": "mint/deepMoss",
+              "label": "Deep moss on mint",
+              "swatch": {
+                "ground": "mint",
+                "ink": "deepMoss"
+              }
+            },
+            {
+              "value": "night/sky",
+              "label": "Sky on night",
+              "swatch": {
+                "ground": "night",
+                "ink": "sky"
+              }
+            },
+            {
+              "value": "plum/pink",
+              "label": "Pink on plum",
+              "swatch": {
+                "ground": "plum",
+                "ink": "pink"
+              }
+            },
+            {
+              "value": "oxblood/coral",
+              "label": "Coral on oxblood",
+              "swatch": {
+                "ground": "oxblood",
+                "ink": "coral"
+              }
+            },
+            {
+              "value": "deepMoss/chartreuse",
+              "label": "Chartreuse on deep moss",
+              "swatch": {
+                "ground": "deepMoss",
+                "ink": "chartreuse"
+              }
+            },
+            {
+              "value": "espresso/amber",
+              "label": "Amber on espresso",
+              "swatch": {
+                "ground": "espresso",
+                "ink": "amber"
+              }
+            }
+          ],
+          "turns": 6,
+          "last": "espresso/amber"
+        },
+        {
+          "key": "text",
+          "type": "text",
+          "label": "One paragraph"
+        }
+      ]
+    },
+    {
+      "key": "signoff",
+      "type": "text",
+      "label": "Sign-off",
+      "group": "Last slide"
+    },
+    {
+      "key": "action",
+      "type": "text",
+      "label": "What to do next",
+      "group": "Last slide"
+    },
+    {
+      "key": "ground",
+      "type": "choice",
+      "label": "Cover block",
+      "group": "Ground",
+      "options": [
+        {
+          "value": "flat",
+          "label": "Flat"
+        },
+        {
+          "value": "textured",
+          "label": "Painted"
+        }
+      ]
+    },
+    {
+      "key": "textureSeed",
+      "type": "number",
+      "label": "Brushwork",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "group": "Ground",
+      "showWhen": {
+        "key": "ground",
+        "equals": "textured"
+      }
+    },
+    {
+      "key": "format",
+      "type": "format",
+      "label": "Format",
+      "group": "Export"
+    }
+  ],
+  "defaults": {
+    "photo": "sourcing",
+    "series": "Good to know",
+    "number": "1",
+    "topic": "Aso-ebi",
+    "title1": "Aso-ebi",
+    "title2": "for a wedding",
+    "slides": [
+      {
+        "_key": "s1",
+        "text": "“Aso-ebi for twelve, in the bride’s green.” Adaeze sent us that from Lagos, three weeks before the wedding."
+      },
+      {
+        "_key": "s2",
+        "text": "To find the right one, we need the colour, how many people it’s for, the date and your budget. A photo of the shade helps more than a description."
+      },
+      {
+        "_key": "s3",
+        "text": "Tailors get booked up before big weddings, and imported fabric takes longer to arrive. Ask [how many weeks ahead] if you can."
+      },
+      {
+        "_key": "s4",
+        "text": "For Adaeze, we found three fabrics in that green and a tailor who could fit all twelve in time. Send the colour and the date, and we’ll come back with fabrics to choose from. Coral beads, a gele or a gift for the couple can go in the same request."
+      }
+    ],
+    "signoff": "Consider it sorted.",
+    "action": "Make a request: link in bio.",
+    "ground": "textured",
+    "textureSeed": 35,
+    "format": "portrait"
+  }
+}

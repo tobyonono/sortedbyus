@@ -13,6 +13,10 @@ import { createClient } from "@sanity/client";
 import { applyPhoto, Controls } from "./Controls";
 import { MediaPicker } from "./MediaPicker";
 import { Studio } from "./Studio";
+import { Studio as StaticStudio } from "../../../static/studio/src/Studio";
+import { NewPiece } from "../../../static/studio/src/NewPiece";
+import { LAYOUT_SPECS } from "../../../static/layouts/specs";
+import "../../../static/studio/src/static.css";
 import { fakeSanity } from "./fakeSanity";
 import { NewComposition } from "./NewComposition";
 import { SpringEditor } from "./SpringEditor";
@@ -159,6 +163,16 @@ createRoot(document.getElementById("root")!).render(
             (window.__fake ??= fakeSanity(harnessSeed())) as never
           }
         />
+      ) : q.get("view") === "static" ? (
+        // ?view=static: the Static studio against an in-memory Sanity, one piece per layout (&p=static-good-to-know opens one; &new=1 shows the layout picker)
+        <>
+          <StaticStudio client={(window.__fake ??= fakeSanity(staticSeed())) as never} />
+          {q.get("new") && (
+            <div className="studio" style={{ display: "contents" }}>
+              <NewPiece onPick={(id) => (document.title = `NEW ${id}`)} onClose={() => {}} />
+            </div>
+          )}
+        </>
       ) : q.get("view") === "home" ? (
         <ThemeProvider theme={studioTheme}>
           <div style={{ flex: 1 }}>
@@ -200,8 +214,23 @@ function ReelFrames() {
   );
 }
 
+/** One piece per Static layout, with its starting content (&format=story etc. sets the opened piece's format). */
+function staticSeed() {
+  // &empty=1: an empty library
+  if (q.get("empty")) return [] as Parameters<typeof fakeSanity>[0];
+  return LAYOUT_SPECS.map((l, i) => ({
+    _id: `static-${l.id}`,
+    _type: "staticPiece",
+    title: l.name,
+    layout: l.id,
+    _updatedAt: new Date(Date.now() - i * 60_000).toISOString(),
+    [l.id.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())]: q.get("format") && q.get("p") === `static-${l.id}` ? { ...l.defaults, format: q.get("format"), ...(q.get("ground") ? { ground: q.get("ground") } : {}) } : {},
+  })) as Parameters<typeof fakeSanity>[0];
+}
+
 /** Compositions and a reel for the fake Sanity (studio + reel views). ?many=1 adds 90 more, to see a big library. */
 function harnessSeed() {
+  if (q.get("empty")) return [] as ReturnType<typeof harnessSeedBase>;
   const base = harnessSeedBase();
   if (!q.get("many")) return base;
   const words = ["Lagos", "Abuja", "Christmas", "Spring", "Gifts", "Dinners", "Getaways", "Errands", "Hosting", "Weddings"];

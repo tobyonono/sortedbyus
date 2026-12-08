@@ -1,0 +1,105 @@
+{
+  "id": "brand-line",
+  "name": "Brand line",
+  "description": "The hero’s pointed block on a photo, with a short brand line. For launch posts and the grid’s anchors.",
+  "group": "Brand",
+  "summary": "A short brand line on a photo.",
+  "nameFrom": ["line1", "line2"],
+  "formats": [
+    "portrait",
+    "square",
+    "story"
+  ],
+  "controls": [
+    {
+      "key": "photo",
+      "type": "image",
+      "label": "Photo",
+      "group": "Photo",
+      "hint": "Keep the subject on the side the block leaves open."
+    },
+    {
+      "key": "side",
+      "type": "choice",
+      "label": "Block on the",
+      "group": "Photo",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "key": "tint",
+      "type": "number",
+      "label": "Photo darken",
+      "unit": "%",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "group": "Photo"
+    },
+    {
+      "key": "line1",
+      "type": "text",
+      "label": "Line 1",
+      "group": "Copy"
+    },
+    {
+      "key": "line2",
+      "type": "text",
+      "label": "Line 2",
+      "group": "Copy"
+    },
+    {
+      "key": "ground",
+      "type": "choice",
+      "label": "Block",
+      "group": "Ground",
+      "options": [
+        {
+          "value": "flat",
+          "label": "Flat"
+        },
+        {
+          "value": "textured",
+          "label": "Painted"
+        }
+      ]
+    },
+    {
+      "key": "textureSeed",
+      "type": "number",
+      "label": "Brushwork",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "group": "Ground",
+      "showWhen": {
+        "key": "ground",
+        "equals": "textured"
+      }
+    },
+    {
+      "key": "format",
+      "type": "format",
+      "label": "Format",
+      "group": "Export"
+    }
+  ],
+  "defaults": {
+    "photo": "sourcing",
+    "side": "left",
+    "tint": 15,
+    "line1": "Consider",
+    "line2": "it sorted.",
+    "ground": "textured",
+    "textureSeed": 31,
+    "format": "portrait"
+  }
+}

@@ -2,6 +2,9 @@
   "id": "word-roll",
   "name": "Word roll",
   "description": "A list of words rolls past one line at a time, next to a fixed lead word. Loops.",
+  "group": "Type",
+  "summary": "Words roll past a fixed lead word.",
+  "nameFrom": ["lead", "words.text"],
   "engine": "code",
   "controls": [
     {

@@ -12,7 +12,7 @@ export interface HomeSection {
 
 export const HOME_SECTIONS: HomeSection[] = [
   { title: "Motion", tool: "motion" },
-  { title: "Static" },
+  { title: "Static", tool: "static" },
   { title: "Web", tool: "structure" },
   { title: "Insights" },
 ];

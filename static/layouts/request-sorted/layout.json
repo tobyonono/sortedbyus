@@ -1,0 +1,125 @@
+{
+  "id": "request-sorted",
+  "name": "A request, sorted",
+  "description": "The map’s request card: who, where, the ask, and our reply on the sawtooth. One real request per post, with permission.",
+  "group": "Requests",
+  "summary": "A real request and our reply.",
+  "nameFrom": ["ask"],
+  "formats": [
+    "portrait"
+  ],
+  "controls": [
+    {
+      "key": "label",
+      "type": "text",
+      "label": "Label",
+      "group": "Copy"
+    },
+    {
+      "key": "from",
+      "type": "text",
+      "label": "Who",
+      "group": "Copy"
+    },
+    {
+      "key": "where",
+      "type": "text",
+      "label": "Where",
+      "group": "Copy"
+    },
+    {
+      "key": "ask",
+      "type": "text",
+      "label": "The ask",
+      "group": "Copy"
+    },
+    {
+      "key": "reply",
+      "type": "text",
+      "label": "Our reply",
+      "group": "Copy"
+    },
+    {
+      "type": "choice",
+      "group": "Colour",
+      "options": [
+        {
+          "value": "caramel",
+          "label": "Caramel",
+          "swatch": {
+            "ground": "caramel"
+          }
+        },
+        {
+          "value": "olive",
+          "label": "Olive",
+          "swatch": {
+            "ground": "olive"
+          }
+        },
+        {
+          "value": "terracotta",
+          "label": "Terracotta",
+          "swatch": {
+            "ground": "terracotta"
+          }
+        },
+        {
+          "value": "taupe",
+          "label": "Taupe",
+          "swatch": {
+            "ground": "taupe"
+          }
+        }
+      ],
+      "key": "colour",
+      "label": "Reply colour"
+    },
+    {
+      "key": "ground",
+      "type": "choice",
+      "label": "Reply block",
+      "group": "Ground",
+      "options": [
+        {
+          "value": "flat",
+          "label": "Flat"
+        },
+        {
+          "value": "textured",
+          "label": "Painted"
+        }
+      ]
+    },
+    {
+      "key": "textureSeed",
+      "type": "number",
+      "label": "Brushwork",
+      "min": 1,
+      "max": 40,
+      "step": 1,
+      "group": "Ground",
+      "showWhen": {
+        "key": "ground",
+        "equals": "textured"
+      }
+    },
+    {
+      "key": "format",
+      "type": "format",
+      "label": "Format",
+      "group": "Export"
+    }
+  ],
+  "defaults": {
+    "label": "Things people ask us for",
+    "from": "Tolu",
+    "where": "London",
+    "ask": "Flowers for Mum in Lekki. She loves yellow.",
+    "reply": "Sunflowers and yellow roses, with her at 10am. We’ll send a photo once she has them.",
+    "colour": "caramel",
+    "ground": "flat",
+    "textureSeed": 32,
+    "format": "portrait"
+  }
+}

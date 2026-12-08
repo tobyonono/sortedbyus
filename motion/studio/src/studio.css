@@ -653,6 +653,31 @@
   transition: box-shadow 120ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+/* a level for each word: the word, where it sits, and down / up */
+.studio .list.levels .list-row {
+  padding-left: 8px;
+}
+
+.studio .level-word {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* swatches for a choice of colours or pairs: four to a row, a pair showing "Aa" in its ink */
+.studio .swatches.pairs {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.studio .swatches.pairs .swatch {
+  aspect-ratio: 3 / 2;
+  font-family: "Herbik", Georgia, serif;
+  font-size: 17px;
+  line-height: 1;
+}
+
 .studio .swatch:hover {
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1), 0 0 0 2px var(--bg), 0 0 0 3px var(--soft);
 }
@@ -1404,19 +1429,95 @@
 /* ---------- single photo field ---------- */
 
 .studio .photo-field {
+  position: relative;
+}
+
+/* the photo itself is the control: a wide tile you click to replace, with remove tucked in its corner */
+.studio .photo-tile {
   display: flex;
-  gap: 10px;
+  align-items: flex-end;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--field) center / cover;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.studio .photo-tile:active {
+  transform: scale(0.99);
+}
+
+.studio .photo-tile.is-empty {
   align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 6;
+  box-shadow: none;
+  border: 1px dashed var(--soft);
+  background: transparent;
 }
 
-.studio .thumb.large {
-  width: 56px;
-  height: 56px;
-}
-
-.studio .photo-field-actions {
-  display: flex;
+.studio .photo-tile-action {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.94);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.studio .photo-tile.is-empty .photo-tile-action {
+  background: none;
+  color: var(--muted);
+}
+
+.studio .photo-tile-action svg,
+.studio .photo-remove svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.studio .photo-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.94);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.studio .photo-remove:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .studio .photo-tile.is-empty:hover {
+    border-color: var(--ink);
+  }
+  .studio .photo-tile.is-empty:hover .photo-tile-action {
+    color: var(--ink);
+  }
+  .studio .photo-remove:hover {
+    background: #fff;
+  }
 }
 
 /* ---------- reels ---------- */
@@ -1701,7 +1802,7 @@
   transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.studio :is(.btn, .icon-btn, .play-btn, .seg button, .reel-transition, .reel-add, .add-tile, .template-card, .tile, .thumb):active:not(:disabled) {
+.studio :is(.btn, .icon-btn, .play-btn, .seg button, .reel-transition, .reel-add, .add-tile, .template-card, .tile, .thumb, .page-thumb):active:not(:disabled) {
   transform: scale(0.97);
 }
 
@@ -2129,4 +2230,225 @@
   display: flex;
   justify-content: flex-end;
   gap: 6px;
+}
+
+/* ---------- shared with the Static studio: chips, row pictures, rename, picker cards, first run ---------- */
+
+/* ---------- filter chips (the library and the layout picker) ---------- */
+.studio .fchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.studio .fchip {
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.studio .fchip.is-on {
+  background: var(--field-hover);
+  color: var(--ink);
+}
+.studio .fchip:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .studio .fchip:not(.is-on):hover {
+    background: var(--field);
+    color: var(--ink);
+  }
+}
+.studio .side-filters {
+  margin: 0 12px 6px;
+}
+.studio .side-filters .fchips {
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+.studio .side-filters .fchip {
+  padding: 3px 7px;
+}
+
+/* ---------- the library: one list, newest first, each piece with its own picture ---------- */
+.studio .comp-list.flat {
+  flex: none;
+  overflow: visible;
+}
+.studio .comp-thumb {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--field);
+}
+.studio li.is-on .comp-thumb {
+  background: var(--bg);
+}
+.studio .comp-thumb canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 2px;
+}
+.studio .comp-where {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.studio .comp-when {
+  flex: none;
+  margin-left: -3px;
+}
+.studio .comp-when::before {
+  content: "· ";
+}
+
+/* ---------- the name: a pencil shows it can be changed ---------- */
+.studio .title-wrap {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+.studio .title-edit {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.studio .title-edit svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.studio .title-edit:focus-visible,
+.studio .title-wrap:focus-within .title-edit {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .studio .title-wrap:hover .title-edit {
+    opacity: 1;
+  }
+  .studio .title-edit:hover {
+    background: var(--field);
+    color: var(--ink);
+  }
+}
+@media (hover: none) {
+  .studio .title-edit {
+    opacity: 1;
+  }
+}
+
+/* ---------- layout cards: name and what it's for on one line, one sentence, then the shapes ---------- */
+.studio .template-filter {
+  padding: 0 18px 8px;
+}
+.studio .template-title {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.studio .template-title .template-name {
+  margin-top: 0;
+}
+.studio .tag {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--field);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+.studio .template-meta {
+  color: var(--soft);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- an empty library opens on the layouts themselves ---------- */
+.studio .first-run {
+  flex: 1;
+  align-self: stretch;
+  width: 100%;
+  min-height: 0;
+  padding: 40px 0;
+  overflow: auto;
+  background: var(--bg);
+}
+.studio .first-run header {
+  padding: 0 18px 20px;
+}
+.studio .first-run h2 {
+  font-size: 18px;
+}
+.studio .first-run header p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+.studio .first-run .template-grid {
+  overflow: visible;
+}
+
+/* a reel's row: three frames in a stack where a composition has its picture */
+.studio .comp-thumb.reel {
+  position: relative;
+}
+.studio .comp-thumb.reel i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 42%;
+  aspect-ratio: 4 / 5;
+  border-radius: 2px;
+  background: var(--soft);
+  transform: translate(-50%, -50%);
+}
+.studio .comp-thumb.reel i:nth-child(1) {
+  opacity: 0.45;
+  transform: translate(-95%, -50%) rotate(-6deg);
+}
+.studio .comp-thumb.reel i:nth-child(2) {
+  opacity: 0.7;
+  transform: translate(-5%, -50%) rotate(6deg);
+}
+
+.studio .comp-when.alone::before {
+  content: none;
+}
+.studio .comp-when.alone {
+  margin-left: 0;
+}
+
+/* a list row's colour pair: the ground with "Aa" in its ink */
+.studio .pair-pick .chip {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 22px;
+  font: 500 11px/1 "Herbik", Georgia, serif;
+  font-style: normal;
 }

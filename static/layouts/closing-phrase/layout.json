@@ -1,0 +1,96 @@
+{
+  "id": "closing-phrase",
+  "name": "Photo with a closing phrase",
+  "description": "A full photo under the closing banner’s espresso overlay, with one of the pages’ closing phrases. A breather between framed posts and word slides: use it rarely.",
+  "group": "Brand",
+  "summary": "A closing phrase over a full photo.",
+  "nameFrom": ["line1", "line2"],
+  "formats": [
+    "portrait",
+    "square",
+    "story"
+  ],
+  "controls": [
+    {
+      "key": "photo",
+      "type": "image",
+      "label": "Photo",
+      "group": "Photo"
+    },
+    {
+      "key": "overlay",
+      "type": "number",
+      "label": "Overlay",
+      "unit": "%",
+      "min": 36,
+      "max": 70,
+      "step": 1,
+      "group": "Photo"
+    },
+    {
+      "key": "line1",
+      "type": "text",
+      "label": "Line 1",
+      "group": "Copy"
+    },
+    {
+      "key": "line2",
+      "type": "text",
+      "label": "Line 2",
+      "group": "Copy"
+    },
+    {
+      "key": "setting",
+      "type": "choice",
+      "label": "Set",
+      "group": "Copy",
+      "options": [
+        {
+          "value": "plain",
+          "label": "Plain"
+        },
+        {
+          "value": "levels",
+          "label": "On levels"
+        }
+      ]
+    },
+    {
+      "key": "levels",
+      "type": "levels",
+      "label": "Word levels",
+      "group": "Copy",
+      "words": [
+        "line1",
+        "line2"
+      ],
+      "min": -2,
+      "max": 2,
+      "hint": "Each word starts where the last one ends. Move it up or down a level.",
+      "showWhen": {
+        "key": "setting",
+        "equals": "levels"
+      }
+    },
+    {
+      "key": "format",
+      "type": "format",
+      "label": "Format",
+      "group": "Export"
+    }
+  ],
+  "defaults": {
+    "photo": "family-home",
+    "overlay": 52,
+    "line1": "More life,",
+    "line2": "less admin",
+    "setting": "levels",
+    "format": "portrait",
+    "levels": [
+      0,
+      1,
+      0,
+      -1
+    ]
+  }
+}

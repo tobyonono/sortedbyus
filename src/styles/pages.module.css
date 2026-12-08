@@ -783,10 +783,10 @@
   }
 }
 
-/* Trial: the hero's colour block painted with a brushed texture instead of flat --muted (service pages).
-   Each service has its own image, all in the same browns: muted paint with soft darker patches and one or two
-   broad, dry brush strokes of espresso laid thinly over it, different on each. Made by scripts/texture-study
-   (stroke mode, accent 2f2116, strength 0.6, seeds 31 to 36). --muted stays underneath as the colour while it loads. */
+/* Service heroes: the colour block is painted, not flat. Each service has its own image in the two browns:
+   muted paint on the left, where the words sit, meeting espresso along a grainy diagonal edge, different on
+   each. Made by scripts/texture-study (light 4f3622, dark 2f2116, shift 0.1, 1400 by 1000, seeds 31 to 36).
+   --muted stays underneath as the colour while it loads. */
 .hero .heroTextured {
   background: var(--muted) var(--hero-texture) center / cover no-repeat;
 }

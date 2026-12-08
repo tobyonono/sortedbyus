@@ -13,7 +13,9 @@ export default function PageHero({ label, title, intro, image, focus, flip, text
   texture?: string;
   /** mirror the photo, to put a subject on the left clear of the colour block */
   flip?: boolean;
-  focus?: string; label: string; title: ReactNode; intro?: string; image: Pic; children?: ReactNode;
+  /** the small line above the heading; service pages leave it out */
+  label?: string;
+  focus?: string; title: ReactNode; intro?: string; image: Pic; children?: ReactNode;
 }) {
   return (
     <div className={h.top}>
@@ -29,7 +31,7 @@ export default function PageHero({ label, title, intro, image, focus, flip, text
               aria-hidden="true"
             />
             <div className={`${h.heroCopy} ${d.heroCopy}`}>
-              <p className={d.heroLabel}>{label}</p>
+              {label && <p className={d.heroLabel}>{label}</p>}
               <h1 id="page-heading">{title}</h1>
               {intro && <p className={d.heroIntro}>{intro}</p>}
               {children}

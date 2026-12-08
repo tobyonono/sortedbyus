@@ -43,7 +43,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
   return (
     <>
-      <PageHero label={s.title} title={s.heroHeading} intro={s.intro} image={must(s.heroImage)} texture={HERO_TEXTURED.has(s.slug) ? `/textures/hero-${s.slug}.webp` : undefined}>
+      <PageHero title={s.heroHeading} intro={s.intro} image={must(s.heroImage)} texture={HERO_TEXTURED.has(s.slug) ? `/textures/hero-${s.slug}.webp` : undefined}>
         <ButtonLink href="/contact" variant="primary" arrow>Request {s.short}</ButtonLink>
       </PageHero>
       <JsonLd

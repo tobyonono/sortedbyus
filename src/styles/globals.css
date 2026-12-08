@@ -31,6 +31,12 @@
   --terracotta: #b28067; /* lifted from #a5745b (Nov 2026) so espresso text on it passes 4.5:1 (now 4.6) */
   --taupe: #9e8f7f;
   --apricot-rgb: 255 235 208; /* for rgb(var(--apricot-rgb) / alpha) on dark backgrounds */
+  /* Secondary (loud) palette, from motion/brand.json. On the site only as request-ticker cards, and only
+     in these pairs: amber on espresso, amber on umber, coral on oxblood. */
+  --amber: #f59a45;
+  --umber: #5a321a;
+  --coral: #ff9b7a;
+  --oxblood: #4a1912;
 
   /* Type */
   --display: var(--font-display), Georgia, serif;

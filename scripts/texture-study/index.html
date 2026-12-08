@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texture study</title>
+<style>
+  body { margin: 0; background: #111; color: #ddd; font: 14px/1.4 system-ui, sans-serif; }
+  canvas { display: block; max-width: 100vw; height: auto; }
+  p { margin: 12px 16px; }
+  form { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 12px 16px; }
+  input[type=number] { width: 70px; font: inherit; padding: 6px; }
+  button { font: inherit; padding: 7px 12px; min-height: 36px; cursor: pointer; }
+  code { background: #222; padding: 1px 5px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<form id="f">
+  <label>Seed <input id="seed" type="number" value="7" min="1"></label>
+  <label>Light paint <input id="light" type="color" value="#2f3f40"></label>
+  <label>Dark paint <input id="dark" type="color" value="#0d1110"></label>
+  <label><input id="useAccent" type="checkbox"> Stroke mode, accent <input id="accent" type="color" value="#3b1f33"></label>
+  <button type="submit">Redraw</button>
+  <button type="button" id="next">Next seed</button>
+  <button type="button" data-l="#4f3622" data-d="#2f2116">Muted on espresso</button>
+  <button type="button" data-l="#b89562" data-d="#2f2116">Caramel on espresso</button>
+  <button type="button" data-l="#2f3f40" data-d="#0d1110">Reference teal</button>
+</form>
+<p>To keep a picture, right-click it and save the image. Opened as a local file, settings can also go in the address:
+<code>?seed=7&amp;light=2f3f40&amp;dark=0d1110&amp;w=1080&amp;h=1030</code></p>
+<script>
+/*
+ * Painterly texture study. Two paints (a lighter one and a dark one) meet along a soft diagonal edge.
+ *
+ * How it is built, in order:
+ *  1. Each paint is brushed onto its own hidden canvas. A brush stroke follows a path steered by smooth noise
+ *     (so neighbouring strokes lean the same way), and is drawn as many thin bristle lines that start at
+ *     slightly different points, each at 8-20% opacity and a slightly different tone. Several layers build up.
+ *  2. A shape decides where the light paint sits. Its edge is broken up with grain, so the light paint thins
+ *     out into specks instead of ending on a clean line (a dry brush).
+ *  3. Canvas weave (fine threads both ways), loose specks and film grain go on top.
+ *
+ * Everything random comes from one seed, so the same address always gives the same picture.
+ */
+const Q = new URLSearchParams(location.search);
+const W = +Q.get("w") || 1080;
+const H = +Q.get("h") || 1030;
+const hexToRgb = (h) => [0, 2, 4].map((i) => parseInt(h.replace("#", "").slice(i, i + 2), 16));
+
+function render(SEED, LIGHT, DARK, ACCENT, STRENGTH = 0.38) {
+// ---- seeded random + smooth noise -------------------------------------------------------------
+function mulberry32(a) {
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rnd = mulberry32(SEED);
+const range = (a, b) => a + (b - a) * rnd();
+
+// a random value fixed to each grid corner
+function corner(ix, iy, s) {
+  let h = Math.imul(ix, 374761393) ^ Math.imul(iy, 668265263) ^ Math.imul(s + SEED, 1274126177);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+// smooth noise: random, but each value is close to its neighbours
+function noise(x, y, s = 0) {
+  const ix = Math.floor(x), iy = Math.floor(y);
+  const fx = x - ix, fy = y - iy;
+  const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+  const a = corner(ix, iy, s), b = corner(ix + 1, iy, s), c = corner(ix, iy + 1, s), d = corner(ix + 1, iy + 1, s);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+// several sizes of noise added together, for a more natural look
+function fbm(x, y, s = 0, oct = 4) {
+  let sum = 0, amp = 0.5, norm = 0;
+  for (let i = 0; i < oct; i++) { sum += amp * noise(x, y, s + i * 17); norm += amp; x *= 2; y *= 2; amp *= 0.5; }
+  return sum / norm;
+}
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+// ---- 1. brush one paint onto a hidden canvas ---------------------------------------------------
+function brush(rgb, { layers, strokes, lean, wander, tone, noiseSeed }) {
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = `rgb(${rgb.join(",")})`;
+  ctx.fillRect(0, 0, W, H);
+  ctx.lineCap = "round";
+  for (let layer = 0; layer < layers; layer++) {
+    for (let s = 0; s < strokes; s++) {
+      let x = range(-60, W + 60), y = range(-60, H + 60);
+      const brushWidth = range(10, 34);
+      const bristles = Math.round(range(7, 16));
+      const steps = Math.round(range(10, 44));
+      // the brush's path: at each step, turn to the direction the noise gives at that spot
+      const path = [];
+      for (let i = 0; i < steps; i++) {
+        const a = lean + (fbm(x / 420, y / 420, noiseSeed, 3) - 0.5) * wander;
+        path.push([x, y, a]);
+        x += Math.cos(a) * 7; y += Math.sin(a) * 7;
+      }
+      // more or less paint on the brush: lighter or darker than the base
+      const load = range(-tone, tone);
+      for (let b = 0; b < bristles; b++) {
+        const off = range(-brushWidth / 2, brushWidth / 2); // where this bristle sits across the brush
+        const from = Math.floor(range(0, steps * 0.3));      // bristles touch down at different points
+        const to = steps - Math.floor(range(0, steps * 0.3));
+        if (to - from < 2) continue;
+        const k = load + range(-tone * 0.5, tone * 0.5);
+        const c = rgb.map((v) => Math.max(0, Math.min(255, Math.round(v + k))));
+        ctx.strokeStyle = `rgba(${c.join(",")},${range(0.08, 0.2).toFixed(3)})`;
+        ctx.lineWidth = range(0.6, 2.4);
+        ctx.beginPath();
+        for (let i = from; i < to; i++) {
+          const [px, py, a] = path[i];
+          const bx = px + Math.cos(a + Math.PI / 2) * off, by = py + Math.sin(a + Math.PI / 2) * off;
+          if (i === from) ctx.moveTo(bx, by); else ctx.lineTo(bx, by);
+        }
+        ctx.stroke();
+      }
+    }
+  }
+  return ctx.getImageData(0, 0, W, H).data;
+}
+
+const lean = range(0.95, 1.2); // the way the strokes run, in radians (about 60 degrees, down and to the right)
+const lightPaint = brush(LIGHT, { layers: 4, strokes: 1500, lean, wander: 2.2, tone: 4, noiseSeed: 3 });
+const darkPaint = brush(DARK, { layers: 4, strokes: 1500, lean: lean + range(-0.5, 0.5), wander: 2.6, tone: 3.5, noiseSeed: 9 });
+
+// Stroke mode (when an accent colour is given): the picture stays in the light paint, with soft darker patches,
+// and one or two broad brush strokes of the accent colour laid across it. Each stroke runs along its own
+// line, bows a little, loads heavy at the start and dries out into bristle streaks towards the end.
+const marks = [];
+let accentPaint = null;
+if (ACCENT) {
+  const n = rnd() < 0.55 ? 2 : 1;
+  for (let k = 0; k < n; k++) {
+    const a = range(-0.5, 1.25);
+    marks.push({
+      x: W * range(0.45, 0.85), y: H * range(0.2, 0.8), c: Math.cos(a), s: Math.sin(a),
+      len: (k ? range(0.35, 0.6) : range(0.6, 1.0)) * W,
+      half: (k ? range(60, 100) : range(120, 190)) * (W / 1400),
+      bow: range(-70, 70), ph: range(0, 3), k: k * 7 + 1,
+    });
+  }
+  accentPaint = brush(ACCENT, { layers: 4, strokes: 1500, lean: Math.atan2(marks[0].s, marks[0].c), wander: 1.0, tone: 5, noiseSeed: 13 });
+}
+
+// ---- 2 and 3. put the two paints together, pixel by pixel ----------------------------------------
+const canvas = document.getElementById("c");
+canvas.width = W; canvas.height = H;
+const out = canvas.getContext("2d");
+const img = out.createImageData(W, H);
+const px = img.data;
+
+// where the light paint ends: a diagonal from the top (about a quarter in) to the bottom (about two thirds in)
+const topX = range(0.2, 0.34), botX = range(0.56, 0.7), bend = range(1.1, 1.6);
+const SHIFT = +Q.get("shift") || 0; // moves the edge right (as a share of the width), for more light paint
+const edgeAt = (y) => W * (SHIFT + topX + (botX - topX) * Math.pow(y / H, bend));
+const EDGE = 64; // how wide the dry-brush break-up is, in pixels
+const ca = Math.cos(lean), sa = Math.sin(lean);
+
+for (let y = 0; y < H; y++) {
+  for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4;
+    // distance inside the light shape (positive = inside), with the edge pushed around by noise
+    const d = edgeAt(y) - x + (fbm(x / 260, y / 260, 21, 3) - 0.5) * 150;
+    const cover = smooth(-EDGE, EDGE, d);
+    // grain that breaks the edge: fine speckle, plus streaks stretched along the brush direction
+    const along = x * ca + y * sa, across = -x * sa + y * ca;
+    const streak = fbm(along / 60, across / 5, 31, 2);
+    const speck = rnd();
+    const grain = 0.72 * speck + 0.28 * streak; // mostly speckle, a little streak
+    let light = cover * cover * (3 - 2 * cover) > grain * 0.94 + 0.03 ? 1 : 0;
+    // loose specks of the dark showing through the light paint
+    if (light && rnd() < 0.012) light = 0;
+
+    // inside the dark paint: large soft patches a little lighter, with a broken edge too
+    // (two crossed bands of low noise, so the patches come out blocky like overlapping brush passes)
+    const band = 0.5 * noise(x / 380 + 4, y / 2400, 41) + 0.5 * noise(x / 2400, y / 300 + 9, 43);
+    const patch = (band + (speck - 0.5) * 0.16 + (streak - 0.5) * 0.1 > 0.52 ? 1 : 0) * smooth(0.46, 0.6, band);
+
+    // canvas weave: fine threads across and down, slightly irregular
+    const wob = noise(x / 37, y / 37, 51) * 2;
+    const weave = 0.5 * Math.sin((x + wob) * 2.1) + 0.5 * Math.sin((y + wob) * 2.1);
+    const fine = (rnd() - 0.5) * 7; // film grain
+
+    if (ACCENT) {
+      let on = 0;
+      for (const m of marks) {
+        const dx = x - m.x, dy = y - m.y;
+        const u = dx * m.c + dy * m.s, w = -dx * m.s + dy * m.c; // along and across the stroke
+        const t = u / m.len + 0.5; // 0 at the start of the stroke, 1 at the end
+        if (t < -0.02 || t > 1.02) continue;
+        const centre = m.bow * Math.sin(t * Math.PI + m.ph) + (fbm(u / 300, m.k, 61, 2) - 0.5) * 60;
+        const half = m.half * (0.75 + 0.5 * fbm(u / 220, m.k + 5, 63, 2));
+        const side = smooth(-EDGE * 1.1, EDGE * 1.1, half - Math.abs(w - centre));
+        const ends = smooth(0, 0.18, t) * (1 - smooth(0.35, 1, t) * 0.97); // paint runs out along the stroke
+        const bristle = fbm(u / 170, (w - centre) / 3.2, 65 + m.k, 2);
+        if (side * ends > (0.55 * speck + 0.45 * bristle) * 0.9 + 0.05) { on = 1; break; }
+      }
+      const soft = smooth(0.48, 0.66, band + (speck - 0.5) * 0.12) * 0.5; // darker brown patches
+      for (let c = 0; c < 3; c++) {
+        // the accent goes on thin (STRENGTH), so it reads as a tint in the brown, not a separate mark
+        const ground = lightPaint[i + c] + (DARK[c] - LIGHT[c]) * soft;
+        const v = (on ? ground + (accentPaint[i + c] - ground) * STRENGTH : ground) + weave * 2.4;
+        px[i + c] = Math.max(0, Math.min(255, v + fine));
+      }
+      px[i + 3] = 255;
+      continue;
+    }
+    for (let c = 0; c < 3; c++) {
+      let v;
+      if (light) v = lightPaint[i + c] + weave * 2.2;
+      else v = darkPaint[i + c] + (LIGHT[c] - DARK[c]) * patch * 0.34 + weave * (2.2 + 4 * patch);
+      px[i + c] = Math.max(0, Math.min(255, v + fine));
+    }
+    px[i + 3] = 255;
+  }
+}
+out.putImageData(img, 0, 0);
+
+}
+
+const $ = (id) => document.getElementById(id);
+if (Q.get("seed")) $("seed").value = Q.get("seed");
+if (Q.get("light")) $("light").value = "#" + Q.get("light");
+if (Q.get("dark")) $("dark").value = "#" + Q.get("dark");
+if (Q.get("accent")) { $("accent").value = "#" + Q.get("accent"); $("useAccent").checked = true; }
+const go = () => { render(+$("seed").value || 7, hexToRgb($("light").value), hexToRgb($("dark").value), $("useAccent").checked ? hexToRgb($("accent").value) : null, +Q.get("strength") || undefined); document.documentElement.dataset.done = "1"; };
+$("f").addEventListener("submit", (e) => { e.preventDefault(); go(); });
+$("next").addEventListener("click", () => { $("seed").value = (+$("seed").value || 7) + 1; go(); });
+for (const b of document.querySelectorAll("button[data-l]")) b.addEventListener("click", () => { $("light").value = b.dataset.l; $("dark").value = b.dataset.d; go(); });
+go();
+</script>
+</body>
+</html>

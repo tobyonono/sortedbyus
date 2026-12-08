@@ -2,7 +2,7 @@
   /* Shared slide clock — keep in sync with DURATION / EASE in ProcessCarousel.tsx */
   --slide-dur: 0.9s;
   background: var(--espresso);
-  color: var(--cream);
+  color: var(--apricot);
 }
 
 .heading {
@@ -69,12 +69,12 @@
   bottom: 0;
   left: 0;
   width: 1.5px;
-  background: rgb(var(--cream-rgb) / 0.2);
+  background: rgb(var(--apricot-rgb) / 0.2);
 }
 .divider span {
   position: absolute;
   inset: 0;
-  background: var(--cream);
+  background: var(--apricot);
   transform-origin: top;
   transform: scaleY(0);
 }
@@ -172,10 +172,10 @@
   place-items: center;
   width: 52px;
   height: 52px;
-  border: 1.5px solid rgb(var(--cream-rgb) / 0.4);
+  border: 1.5px solid rgb(var(--apricot-rgb) / 0.4);
   border-radius: 2px;
   background: transparent;
-  color: var(--cream);
+  color: var(--apricot);
   cursor: pointer;
   transition: background-color 0s, border-color var(--dur) var(--ease), color 0s, opacity var(--dur) var(--ease), transform var(--dur-press) var(--ease-out);
 }
@@ -207,36 +207,53 @@
   cursor: default;
 }
 
-/* ---------- Mobile: stacked ---------- */
-.stack {
+/* ---------- Phones and tablets: swipe through the steps ---------- */
+.swipe {
   display: none;
-  padding: 80px var(--gutter);
+  padding: 80px 0;
 }
-.stack ol {
+.swipe .heading {
+  padding: 0 var(--gutter);
+}
+/* a row that scrolls sideways under the finger; each card stops with its left edge on the page margin */
+.swipe ol {
   list-style: none;
   margin: 40px 0 0;
-  padding: 0;
+  padding: 0 var(--gutter);
   display: flex;
-  flex-direction: column;
-  gap: 56px;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  outline-offset: 4px;
 }
-.stackImg {
+.swipe ol::-webkit-scrollbar {
+  display: none;
+}
+.swipe li {
+  flex: 0 0 min(84%, 420px);
+  scroll-snap-align: start;
+}
+.swipeImg {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
+  border-radius: 4px;
   margin-bottom: 20px;
 }
-.stackImg img {
+.swipeImg img {
   object-fit: cover;
 }
-.stackTitle {
+.swipeTitle {
   margin-top: 14px;
   font-family: var(--display);
   font-weight: 400;
   font-size: var(--fs-h3);
   line-height: 1.05;
 }
-.stackBody {
+.swipeBody {
   margin-top: 12px;
   font-size: var(--fs-body);
   line-height: 1.55;
@@ -246,7 +263,7 @@
   .desktop {
     display: none;
   }
-  .stack {
+  .swipe {
     display: block;
   }
 }

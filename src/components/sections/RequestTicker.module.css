@@ -56,6 +56,10 @@
 .card[data-tone="caramel"] { background: var(--caramel); color: var(--ink); }
 .card[data-tone="terracotta"] { background: var(--terracotta); color: var(--ink); }
 .card[data-tone="taupe"] { background: var(--taupe); color: var(--ink); }
+/* Secondary palette pairs: the ink is the loud colour, the ground stays dark */
+.card[data-tone="amber-espresso"] { background: var(--espresso); color: var(--amber); }
+.card[data-tone="amber-umber"] { background: var(--umber); color: var(--amber); }
+.card[data-tone="coral-oxblood"] { background: var(--oxblood); color: var(--coral); }
 
 .quote {
   font-family: var(--display);

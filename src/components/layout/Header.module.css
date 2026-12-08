@@ -195,7 +195,7 @@
 .photo {
   grid-column: 1 / 5;
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   border-radius: 6px;
   overflow: hidden;
   background: color-mix(in srgb, var(--espresso), var(--apricot) 6%);
@@ -218,11 +218,11 @@
 }
 /* the page heroes' pointed block (home.module.css .heroBlock) on the photo's left, 30% of it to the point, so the
    menu echoes the intro banner under it: the same colour (--muted), the right edge slanting out to a point at
-   mid-height and back at the hero's slope (depth 12% of the photo's height: 9% of its width at 4:3), the point
+   mid-height and back at the hero's slope (depth 12% of the photo's height: 8% of its width at 3:2), the point
    rounded the same way (6px in, the curve starting 25px up and down each edge). */
 .photo::after {
   --base: 21%;
-  --tri-d: 9%;
+  --tri-d: 8%;
   content: "";
   position: absolute;
   inset: -1px;
@@ -279,6 +279,16 @@
   font-size: var(--fs-ui);
   line-height: 1.35;
   color: var(--apricot);
+}
+/* Make a request: phones only (shown in the max-width block below). Fades in after the links. */
+.menuCta {
+  display: none;
+  opacity: 0;
+  transition: opacity 0s linear var(--fold-close);
+}
+.panel[data-open="true"] .menuCta {
+  opacity: 1;
+  transition: opacity var(--dur) var(--ease-out) 300ms;
 }
 /* Menu links: no underline; the one you point at fades back a little. */
 .mainList {
@@ -371,6 +381,10 @@
   }
   .side {
     padding-top: 0;
+  }
+  .menuCta {
+    display: block;
+    grid-column: 1;
   }
 }
 

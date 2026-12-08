@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FocusEvent } from "react";
 import Wordmark from "@/components/ui/Wordmark";
+import { ButtonLink } from "@/components/ui/Button";
 import { nav, serviceNav, site, whatsappHref } from "@/lib/site";
 import imageLoader from "@/lib/image-loader";
 import styles from "./Header.module.css";
@@ -236,6 +237,12 @@ export default function Header({
                     ))}
                   </ul>
                 </nav>
+              </div>
+              {/* phones only: opens the request form (RequestPanel listens for links to #request) */}
+              <div className={styles.menuCta}>
+                <ButtonLink href="#request" variant="primary" arrow full onClick={close}>
+                  Make a request
+                </ButtonLink>
               </div>
             </div>
           </div>

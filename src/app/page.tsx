@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import RequestCard from "@/components/sections/RequestCard";
-import RequestPanel from "@/components/sections/RequestPanel";
 import { ButtonLink, Arrow } from "@/components/ui/Button";
 import ProcessCarousel, { type ProcessStep } from "@/components/sections/ProcessCarousel";
 import RequestTicker from "@/components/sections/RequestTicker";
@@ -15,7 +14,7 @@ import { getHome } from "@/lib/sanity/queries";
 import { getSite } from "@/lib/sanity/site";
 import { must } from "@/lib/sanity/image";
 import { picProps } from "@/components/ui/picProps";
-import { tickerItems } from "@/components/sections/tickerItems";
+import { tickerItems, HOME_TONES } from "@/components/sections/tickerItems";
 import { Lines } from "@/lib/text";
 import s from "@/styles/home.module.css";
 import type { Metadata } from "next";
@@ -147,7 +146,7 @@ export default async function Home() {
               {c.examplesHeading}
             </h2>
           </div>
-          <RequestTicker items={tickerItems(c.examples, ["terracotta", "espresso", "caramel", "taupe", "olive", "apricot", "muted"])} />
+          <RequestTicker items={tickerItems(c.examples, HOME_TONES)} />
         </section>
 
         {/* ---------- Process (Thirdway carousel) ---------- */}
@@ -259,7 +258,6 @@ export default async function Home() {
         </CutBanner>
       </main>
 
-      <RequestPanel services={[...services.map((x) => x.title), "Corporate", "Something else"]} />
 
       {/* ---------- Footer (shared with the inner pages) ---------- */}
       <Footer />

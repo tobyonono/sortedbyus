@@ -8,7 +8,9 @@ import h from "@/styles/home.module.css";
 import d from "@/styles/pages.module.css";
 
 /** Inner-page hero: the homepage's espresso band and pointed colour block on a photo, shorter, no request card. */
-export default function PageHero({ label, title, intro, image, focus, flip, children }: {
+export default function PageHero({ label, title, intro, image, focus, flip, texture, children }: {
+  /** a brushed texture to paint the colour block with: a file in public/textures, made by scripts/texture-study */
+  texture?: string;
   /** mirror the photo, to put a subject on the left clear of the colour block */
   flip?: boolean;
   focus?: string; label: string; title: ReactNode; intro?: string; image: Pic; children?: ReactNode;
@@ -21,7 +23,11 @@ export default function PageHero({ label, title, intro, image, focus, flip, chil
           <Reveal className={h.heroPhoto} variant="hero">
             <span className={h.heroImg}><Image {...picProps(image)} alt={image.alt} fill loading="eager" fetchPriority="high" sizes="(min-width: 901px) 122vw, 100vw" style={{ objectPosition: focus ?? image.focus, scale: flip ? "-1 1" : undefined }} /></span>
             <div className={h.heroShade} />
-            <div className={h.heroBlock} aria-hidden="true" />
+            <div
+              className={`${h.heroBlock} ${texture ? d.heroTextured : ""}`}
+              style={texture ? ({ "--hero-texture": `url("${texture}")` } as React.CSSProperties) : undefined}
+              aria-hidden="true"
+            />
             <div className={`${h.heroCopy} ${d.heroCopy}`}>
               <p className={d.heroLabel}>{label}</p>
               <h1 id="page-heading">{title}</h1>

@@ -4,12 +4,12 @@ import { site } from "@/lib/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { earth, SERVICE_PILL } from "@/lib/palette";
+import { earth, HERO_TEXTURED, SERVICE_ORDER } from "@/lib/palette";
 import { notFound } from "next/navigation";
 import { ButtonLink, Arrow } from "@/components/ui/Button";
 import Accordion from "@/components/ui/Accordion";
 import RequestTicker from "@/components/sections/RequestTicker";
-import { tickerItems } from "@/components/sections/tickerItems";
+import { tickerItems, SERVICE_TONES } from "@/components/sections/tickerItems";
 import { picProps } from "@/components/ui/picProps";
 import { getService, getServiceSlugs } from "@/lib/sanity/queries";
 import { getSite } from "@/lib/sanity/site";
@@ -43,7 +43,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
   return (
     <>
-      <PageHero label={s.title} title={s.heroHeading} intro={s.intro} image={must(s.heroImage)}>
+      <PageHero label={s.title} title={s.heroHeading} intro={s.intro} image={must(s.heroImage)} texture={HERO_TEXTURED.has(s.slug) ? `/textures/hero-${s.slug}.webp` : undefined}>
         <ButtonLink href="/contact" variant="primary" arrow>Request {s.short}</ButtonLink>
       </PageHero>
       <JsonLd
@@ -65,7 +65,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       />
       <main>
         <section className={d.section} aria-labelledby="offer-heading">
-          <SectionIntro id="offer-heading" label={s.title} pill={SERVICE_PILL[s.slug]} title="What we can sort" intro="A few of the things we’re asked for most. If yours isn’t here, ask anyway." />
+          <SectionIntro id="offer-heading" label={s.title} title="What we can sort" intro="A few of the things we’re asked for most. If yours isn’t here, ask anyway." />
           <ul className={d.cards}>
             {(s.offers ?? []).map((o, i) => (
               <li key={o.title}>
@@ -89,7 +89,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <p className={h.label}>Just ask</p>
             <h2 id="asks-heading" className={`${h.splitHeading} ${h.subHeading}`}>Things people ask us for</h2>
           </div>
-          <RequestTicker items={tickerItems(s.examples, ["terracotta", "espresso", "caramel", "taupe", "olive", "muted"])} />
+          <RequestTicker items={tickerItems(s.examples, SERVICE_TONES, Math.max(0, SERVICE_ORDER.indexOf(s.slug)) * 2)} />
         </section>
 
         <section className={`${d.section} ${d.tinted}`} aria-labelledby="how-heading">

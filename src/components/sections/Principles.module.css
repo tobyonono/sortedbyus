@@ -99,17 +99,26 @@
     transition-delay: 80ms;
   }
 }
-/* touch: no hover, so show the description, title above it */
+/* touch: no hover, so the description is always shown. Title and description sit together in the space above
+   the cut, which is a fixed, taller block here (its teeth are 40% of it) and has room kept clear above it, so
+   the words never touch it however long they run. */
 @media (hover: none) {
+  .tile {
+    --cut-h: 84px;
+    gap: 14px;
+    padding-bottom: calc(var(--cut-h) + 36px);
+  }
   .cut {
+    height: var(--cut-h);
     transform: none;
   }
   .title {
-    transform: translateY(-48px);
+    transform: none;
   }
   .body {
+    position: static;
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 @media (max-width: 1200px) {
@@ -123,7 +132,13 @@
   }
   .tile {
     aspect-ratio: auto;
-    min-height: 300px;
+    min-height: 420px;
+  }
+}
+@media (max-width: 560px) and (hover: none) {
+  .tile {
+    --cut-h: 104px;
+    padding-top: 56px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

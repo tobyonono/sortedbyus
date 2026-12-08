@@ -35,8 +35,7 @@
    Sentence case, never uppercase. Colour comes from two variables, so a band or a page can re-tone it:
    --pill is the fill and --pill-ink the words. On cream it's caramel with espresso words; the caramel and taupe
    bands turn it espresso with apricot words (pages.module.css .tinted), the espresso band back to caramel.
-   Service pages give each service its own pair from the extended palette, dark fill and bright words
-   (palette.ts SERVICE_PILL). */
+   Service pages use the same colours as every other page. */
 .pill {
   display: inline-block;
   padding: 7px 14px 6px;

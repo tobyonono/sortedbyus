@@ -5,7 +5,6 @@ import Image from "next/image";
 import type { Pic } from "@/lib/sanity/image";
 import { picProps } from "@/components/ui/picProps";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
-import Reveal from "@/components/ui/Reveal";
 import styles from "./ProcessCarousel.module.css";
 
 export type ProcessStep = {
@@ -251,22 +250,23 @@ export default function ProcessCarousel({ heading, steps }: { heading: string; s
         </div>
       </div>
 
-      {/* Mobile: stacked */}
-      <div className={styles.stack}>
+      {/* Phones and tablets: one step per card in a row you swipe through (the browser's own scrolling, with
+          each card snapping into place). The next card shows at the edge so it's clear there is more. */}
+      <div className={styles.swipe}>
         <h2 className={styles.heading}>{heading}</h2>
-        <ol>
+        <ol tabIndex={0} aria-label={`${heading}: ${n} steps, swipe to see each`}>
           {steps.map((s, i) => (
             <li key={i}>
-              <Reveal className={styles.stackImg}>
-                <Image {...picProps(s.image)} alt={s.image.alt} fill sizes="100vw" style={{ objectPosition: s.focus ?? s.image.focus }} />
-              </Reveal>
+              <div className={styles.swipeImg}>
+                <Image {...picProps(s.image)} alt={s.image.alt} fill sizes="(min-width: 600px) 420px, 84vw" style={{ objectPosition: s.focus ?? s.image.focus }} />
+              </div>
               <p className={styles.counter}>
                 <span className={styles.pill}>{pad(i + 1)}</span>
                 <span aria-hidden="true">/</span>
                 <span className={styles.pill}>{pad(n)}</span>
               </p>
-              <h3 className={styles.stackTitle}>{s.title}</h3>
-              <p className={styles.stackBody}>{s.body}</p>
+              <h3 className={styles.swipeTitle}>{s.title}</h3>
+              <p className={styles.swipeBody}>{s.body}</p>
             </li>
           ))}
         </ol>

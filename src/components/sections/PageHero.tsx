@@ -13,7 +13,7 @@ export default function PageHero({ label, title, intro, image, focus, flip, text
   texture?: string;
   /** mirror the photo, to put a subject on the left clear of the colour block */
   flip?: boolean;
-  /** the small line above the heading; service pages leave it out */
+  /** the small line above the heading; on service pages it's the category name */
   label?: string;
   focus?: string; title: ReactNode; intro?: string; image: Pic; children?: ReactNode;
 }) {

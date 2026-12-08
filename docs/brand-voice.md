@@ -1,7 +1,7 @@
 # Brand voice: Sorted by Us
 
 Source: copy the owner approved or rejected on the live site, the positioning work against the How&How
-branding handbook, and the copy research in `docs/copy-research.md`. Last updated: 1 December 2026. Used by the `site-copy` skill: every line of site copy
+branding handbook, and the copy research in `docs/copy-research.md`. Last updated: 8 December 2026. Used by the `site-copy` skill: every line of site copy
 should trace back to this file.
 
 ## Audience
@@ -99,7 +99,7 @@ aso-ebi · owambe · Detty December · back home · Mum / Mummy and Daddy · the
 |---|---|
 | Hero heading | Life is busy. Let us get it sorted. |
 | Section headings | What we can take on for you (label: For the business) · What you can count on · While you get on with your day · What happens after you message us · Lagos, Abuja and wherever you are · What we can sort · We're your personal concierge · Your time, back · Your person at home · Big or small, we'll sort it · Good to know |
-| Service headings | The exact thing, found for you · Surprises, planned and delivered · Booked, arranged and met at arrivals · The queues and paperwork, handled · The right people, at the door |
+| Service hero headings (chosen 8 Dec 2026; the category name sits above as a label) | We’ll find the exact one. · Show them you remembered. · Tell us where you’re going. · Get your day back. · Yes, they’ll turn up. · From a table for two to the whole event |
 | Intros and body | Tell us what you need and what matters about it. We find the right options, recommend the one we'd choose and see it through to done. You get one quote, our fee included, before anything goes ahead. |
 | | You know what needs doing, you just don't have the hours. Hand us the dinner booking, the part no one seems to stock or the morning lost in a queue, and get on with your day. Most Lagos requests are sorted the same day. |
 | | You can't pop round to check on Mum or wait in for the plumber. We can. We'll be your eyes and hands at home, and send photos so you know it's done. |

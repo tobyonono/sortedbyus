@@ -10,6 +10,10 @@
   --copy-gap: 0;
   max-width: 520px;
 }
+/* even line lengths, so a heading never leaves one word alone on its last line */
+.heroCopy h1 {
+  text-wrap: balance;
+}
 .heroLabel {
   margin-bottom: 16px;
   font-size: var(--fs-ui);

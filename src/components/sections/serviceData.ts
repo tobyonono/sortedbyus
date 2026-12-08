@@ -34,7 +34,7 @@ export type Service = {
 
 export const serviceList: Service[] = [
   {
-    slug: "shopping-sourcing", title: "Shopping & Sourcing", short: "shopping", heroTitle: "The exact thing, found for you",
+    slug: "shopping-sourcing", title: "Shopping & Sourcing", short: "shopping", heroTitle: "We’ll find the exact one.",
     intro: "Tell us what you’re after. We’ll track it down here or abroad, check it’s genuine and get it to your door.",
     hero: printedShirt, heroAlt: "Close-up of a printed shirt with embroidered trim", side: clothesRack, sideAlt: "A clothes rail in a boutique",
     offer: [
@@ -53,7 +53,7 @@ export const serviceList: Service[] = [
     ],
   },
   {
-    slug: "gifts-celebrations", title: "Gifts & Celebrations", short: "a gift", heroTitle: "Surprises, planned and delivered",
+    slug: "gifts-celebrations", title: "Gifts & Celebrations", short: "a gift", heroTitle: "Show them you remembered.",
     intro: "Birthdays, anniversaries and thank-yous. Tell us who it’s for and your budget, and we’ll handle the rest.",
     hero: dinnerFlowers, heroAlt: "A celebration table laid with flowers", closing: couchPopcorn, side: birthdayGirl, sideAlt: "A girl smiling at her birthday cake",
     offer: [
@@ -72,7 +72,7 @@ export const serviceList: Service[] = [
     ],
   },
   {
-    slug: "travel-holidays", title: "Travel & Holidays", short: "travel", heroTitle: "Booked, arranged and met at arrivals",
+    slug: "travel-holidays", title: "Travel & Holidays", short: "travel", heroTitle: "Tell us where you’re going.",
     intro: "Flights, hotels and the transfers in between, arranged around you, with someone on the ground when you land.",
     hero: airportPickup, heroAlt: "Travellers being met at arrivals", side: airportDesk, sideAlt: "Travellers at an airport check-in desk",
     offer: [
@@ -91,7 +91,7 @@ export const serviceList: Service[] = [
     ],
   },
   {
-    slug: "errands-admin", title: "Errands & Admin", short: "an errand", heroTitle: "The queues and paperwork, handled",
+    slug: "errands-admin", title: "Errands & Admin", short: "an errand", heroTitle: "Get your day back.",
     intro: "The errands that eat a whole day. We collect, drop off, pay and renew, and send you proof when it’s done.",
     hero: scooter, heroAlt: "A rider on a scooter at night", side: office, sideAlt: "A bright, quiet office",
     offer: [
@@ -110,7 +110,7 @@ export const serviceList: Service[] = [
     ],
   },
   {
-    slug: "home-lifestyle", title: "Home & Lifestyle", short: "home help", heroTitle: "The right people, at the door",
+    slug: "home-lifestyle", title: "Home & Lifestyle", short: "home help", heroTitle: "Yes, they’ll turn up.",
     intro: "Help for the house, booked and followed up, so you’re not chasing anyone for a quote or a time.",
     hero: homeLiving, heroAlt: "A bright living room with a cream sofa", side: tomatoes, sideAlt: "Fresh tomatoes being rinsed at a kitchen sink",
     offer: [

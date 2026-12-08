@@ -1,0 +1,158 @@
+src/styles/home.module.css
+  s_a1880813f97fff::t_b338e30d90b9cf 38
+scripts/texture-study/index.html
+  s_a1880813f97fff::t_e6c7ba15fb607a 1-242
+src/components/sections/ProcessCarousel.module.css
+  s_a1880813f97fff::t_d178c4e959071f 210-211,213,215-219,222,224-233,235-239,241,243,246,249,256,266
+  s_a1880813f97fff::t_5ada5793f556c8 5,72,77,175,178
+src/components/sections/RequestTicker.tsx
+  s_a1880813f97fff::t_6d94a14a8e9783 16-18
+src/components/layout/SiteHeader.tsx
+  s_a1880813f97fff::t_d178c4e959071f 2,6-10,12,14-19
+src/components/layout/Header.tsx
+  s_a1880813f97fff::t_d178c4e959071f 7,241-245
+  s_a1880813f97fff::t_184538c59b3cda 246
+src/styles/globals.css
+  s_a1880813f97fff::t_6d94a14a8e9783 34-39
+src/components/layout/Header.module.css
+  s_a1880813f97fff::t_d178c4e959071f 283-292,385-387
+  s_a1880813f97fff::t_ea7a986803a843 198,221,225,388
+src/lib/palette.ts
+  s_a1880813f97fff::t_b338e30d90b9cf 19
+  s_a1880813f97fff::t_f7af1776338832 16-18,20
+src/components/ui/wordmarkPaths.ts
+  s_a1880813f97fff::t_301451e829c661 1-20
+src/components/sections/Principles.module.css
+  s_a1880813f97fff::t_d178c4e959071f 102-104,106-110,112,116,119,121,135-141
+src/components/ui/Wordmark.tsx
+  s_a1880813f97fff::t_301451e829c661 1-2,42
+src/app/(site)/services/[slug]/page.tsx
+  s_a1880813f97fff::t_b338e30d90b9cf 46,68
+  s_a1880813f97fff::t_e5fa595c3ab19e 7,12,92
+src/components/sections/ProcessCarousel.tsx
+  s_a1880813f97fff::t_d178c4e959071f 253-255,257,260-262,268-269
+src/components/sections/RequestTicker.module.css
+  s_a1880813f97fff::t_6d94a14a8e9783 59-62
+public/icons/arrow-down.svg
+  s_3256a77fbf02a1::t_c2435d49c291dd 1-3
+public/icons/arrow-left.svg
+  s_3256a77fbf02a1::t_a3cc8e98a4af5d 1-3
+public/icons/arrow-right.svg
+  s_3256a77fbf02a1::t_505f21591a9472 1-3
+public/icons/arrow-up-right.svg
+  s_3256a77fbf02a1::t_50304d310fe4a8 1-3
+public/icons/arrow-up.svg
+  s_3256a77fbf02a1::t_947bacc27ffc7b 1-3
+public/icons/calendar.svg
+  s_3256a77fbf02a1::t_78749df1a1c4d7 1-3
+public/icons/check.svg
+  s_3256a77fbf02a1::t_235da030260796 1-3
+public/icons/chevron-down.svg
+  s_3256a77fbf02a1::t_f20229c0156c9c 1-3
+public/icons/chevron-left.svg
+  s_3256a77fbf02a1::t_4809a3bdf95e3f 1-3
+public/icons/chevron-right.svg
+  s_3256a77fbf02a1::t_d7d58f96b5aa44 1-3
+public/icons/chevron-up.svg
+  s_3256a77fbf02a1::t_1b10d1777baaa1 1-3
+public/icons/clock.svg
+  s_3256a77fbf02a1::t_0bd09263c17e55 1-3
+public/icons/close.svg
+  s_3256a77fbf02a1::t_89cf0e7694b6a9 1-3
+public/icons/download.svg
+  s_3256a77fbf02a1::t_fec2a69547aa2b 1-4
+public/icons/duplicate.svg
+  s_3256a77fbf02a1::t_616ea84e9e9c6e 1-3
+public/icons/edit.svg
+  s_3256a77fbf02a1::t_761c7e62cc427d 1-3
+public/icons/external-link.svg
+  s_3256a77fbf02a1::t_31d049d9820f8b 1-4
+public/icons/forward.svg
+  s_3256a77fbf02a1::t_62ac03c1f18a02 1-3
+public/icons/globe.svg
+  s_3256a77fbf02a1::t_b830fe2597558b 1-3
+public/icons/grid.svg
+  s_3256a77fbf02a1::t_679019bde3716c 1-3
+public/icons/image.svg
+  s_3256a77fbf02a1::t_e710f4aec1e6cb 1-4
+public/icons/inbox.svg
+  s_3256a77fbf02a1::t_7870002d487801 1-3
+public/icons/link.svg
+  s_3256a77fbf02a1::t_10cfa1ce93a105 1-3
+public/icons/list.svg
+  s_3256a77fbf02a1::t_8843fdd99b45c5 1-4
+public/icons/loop.svg
+  s_3256a77fbf02a1::t_cacafbe2e3c986 1-4
+public/icons/mail-open.svg
+  s_3256a77fbf02a1::t_699f2f2b29b8fb 1-3
+public/icons/mail.svg
+  s_3256a77fbf02a1::t_3f69b43ba9bb6f 1-3
+public/icons/map-pin.svg
+  s_3256a77fbf02a1::t_2039243a857bfb 1-4
+public/icons/megaphone.svg
+  s_3256a77fbf02a1::t_e1ed1fbb598648 1-3
+public/icons/minus.svg
+  s_3256a77fbf02a1::t_6b2e9f303af851 1-3
+public/icons/paperclip.svg
+  s_3256a77fbf02a1::t_4769433a704563 1-3
+public/icons/pause.svg
+  s_3256a77fbf02a1::t_19a803884d1a18 1-3
+public/icons/play.svg
+  s_3256a77fbf02a1::t_5aff2b36a4cd53 1-3
+public/icons/plus.svg
+  s_3256a77fbf02a1::t_5a62a6a5cb7255 1-3
+public/icons/reply.svg
+  s_3256a77fbf02a1::t_1f3e44968311dc 1-3
+public/icons/search.svg
+  s_3256a77fbf02a1::t_d68d30a6d80fc8 1-3
+public/icons/send.svg
+  s_3256a77fbf02a1::t_2f7bee1aa78d76 1-3
+public/icons/skip-back.svg
+  s_3256a77fbf02a1::t_56a1ca696dd9ee 1-3
+public/icons/skip-forward.svg
+  s_3256a77fbf02a1::t_8fb9fe83f4fe8c 1-3
+public/icons/stop.svg
+  s_3256a77fbf02a1::t_9028ba34e21b83 1-3
+public/icons/tag.svg
+  s_3256a77fbf02a1::t_14ed4b2c6524c6 1-4
+public/icons/trim.svg
+  s_3256a77fbf02a1::t_c02420e8e7d492 1-3
+public/icons/upload.svg
+  s_3256a77fbf02a1::t_b6d884421b214b 1-4
+public/icons/users.svg
+  s_3256a77fbf02a1::t_cde9bf034defd8 1-3
+src/app/page.tsx
+  s_a1880813f97fff::t_fdaefb19fd9b4f 17,149
+src/components/sections/PageHero.tsx
+  s_a1880813f97fff::t_dd2bcf479b5bd0 11-13,26-30
+src/components/sections/SectionIntro.tsx
+  s_a1880813f97fff::t_8a552d5bcc30d1 23
+src/components/sections/tickerItems.ts
+  s_a1880813f97fff::t_61f9d7c4bc3582 11-22
+src/styles/pages.module.css
+  s_a1880813f97fff::t_c9189500c370b6 785-792
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "61ac715aee4b44a91bac6c01e7b19d4ed5ee7ba7",
+  "prompts": {},
+  "sessions": {
+    "s_3256a77fbf02a1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a202d6-0138-7e20-86b9-345cd2e37538",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Toby Onono <ononop@tcd.ie>"
+    },
+    "s_a1880813f97fff": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "16ffe681-ddc2-484d-8ff6-683ccd1cf41c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Toby Onono <ononop@tcd.ie>"
+    }
+  }
+}

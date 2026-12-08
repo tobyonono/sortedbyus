@@ -1,0 +1,6 @@
+{
+  "enabledMcpjsonServers": ["cavalry"],
+  "permissions": {
+    "allow": ["mcp__cavalry"]
+  }
+}

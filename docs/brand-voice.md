@@ -1,7 +1,7 @@
 # Brand voice: Sorted by Us
 
 Source: copy the owner approved or rejected on the live site, the positioning work against the How&How
-branding handbook, and the copy research in `docs/copy-research.md`. Last updated: 28 November 2026. Used by the `site-copy` skill: every line of site copy
+branding handbook, and the copy research in `docs/copy-research.md`. Last updated: 1 December 2026. Used by the `site-copy` skill: every line of site copy
 should trace back to this file.
 
 ## Audience
@@ -87,6 +87,10 @@ aso-ebi · owambe · Detty December · back home · Mum / Mummy and Daddy · the
 - "We don't do anything by half": a stock idiom that doesn't name the section, and "by half" isn't widely understood.
 - "One team for the jobs no one owns": clever but vague, and it repeated the intro under it.
 - Exclusive, VIP, members-only, luxury tones: not who we are.
+- Explaining a local term ("Aso-ebi is the fabric a couple chooses for family and friends to wear…"): the owner
+  never wants local words explained. Our readers know them.
+- Ending a section on a question for the next one to answer: the owner doesn't want sections handing off with
+  questions. Each section says its piece and stops.
 - App-interface voice (notifications, quote bubbles, "Your request has been submitted!").
 
 ## Approved copy, by element
@@ -114,8 +118,11 @@ aso-ebi · owambe · Detty December · back home · Mum / Mummy and Daddy · the
 
 ## Hard constraints
 - British spelling (colour, organise, realise).
-- Curly apostrophes and quotes (’ “ ”). No exclamation marks, no emoji. Em dashes rarely; a comma or full stop
-  usually reads better.
+- Curly apostrophes and quotes (’ “ ”). No exclamation marks, no emoji. No em dashes: a comma or full stop
+  usually reads better, and if an aside really needs a dash, use a spaced en dash ( – ).
+- No Oxford comma unless it's needed for clarity.
+- Numbers can be written as words (twelve, three cases) or figures (40 clients, the 14th); pick what reads
+  naturally. Times as 10am, 4pm.
 - Sentence case everywhere, buttons included. Contractions always.
 - Headings: say what the section is, in 7 words or fewer. Short brand lines: 5 words or fewer, and rare. Only
   "More life, less admin" is set on staggered levels; keep it that way unless the owner chooses another.
@@ -151,6 +158,27 @@ aso-ebi · owambe · Detty December · back home · Mum / Mummy and Daddy · the
 - urgent (in the interface; "same day" reads calmer)
 - simply
 - to the minute (an unbacked precision promise)
+- we believe (a hedge; say the thing, or don't)
+- we feel (a hedge)
+- passionate (empty praise; show the detail instead)
+- innovative (empty praise)
+- world-class (empty praise)
+
+## Longer pieces (Good to know posts, guides, captions)
+Adapted from the Pith voice guide's insight structure (itself drawn from Collins, Fia Townshend and Abby Worth).
+For anything longer than a page section: a "Good to know" topic post, the December guide, a caption that runs
+past two lines.
+- **Open on a moment, not a definition or a question.** A scene the reader recognises, ideally a real request
+  from the map stories ("Aso-ebi for twelve, in the bride’s green"), before any explaining.
+- **Standfirst in two sentences:** the situation, then what we do about it.
+- **Paragraphs of two to four sentences.** One longer sentence that sets the context, then a short one that
+  lands it. Never a run of short ones.
+- **Name the limit honestly** ("Imported fabric takes longer.") instead of only claiming what goes well. It's
+  the friend being honest about what's possible.
+- **Never explain a local term** (aso-ebi, owambe, gele, Detty December). Our readers know them, and explaining
+  reads as writing for outsiders. Use the word as they would.
+- **Close on what happens next, or by returning to the opening moment,** then one plain sentence. No summary
+  of the summary. A closing phrase from the approved list can sign it off on social.
 
 ## Writing with the design
 Copy is written alongside the request cards, photos, quote format and client messages, not added at the end.

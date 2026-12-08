@@ -50,7 +50,8 @@ next-env.d.ts
 /src/lib/image-manifest.json
 
 # local editor tooling
-/.claude/
+/.claude/*
+!/.claude/settings.json
 /public/studio
 /.sanity/
 /public/motion

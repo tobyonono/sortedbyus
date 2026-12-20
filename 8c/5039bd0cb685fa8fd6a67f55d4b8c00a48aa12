@@ -1,0 +1,25 @@
+agent-desk/core/desk.ts
+  s_4961e1430d7cba::t_ce955e0852b2cf 13-15,87-89,123
+agent-desk/test/core.test.ts
+  s_4961e1430d7cba::t_38c96b75a54990 88-93
+src/app/layout.tsx
+  s_4961e1430d7cba::t_7c2a1917f2c710 42-43
+src/app/sitemap.ts
+  s_4961e1430d7cba::t_9472a68d8c0269 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8c5039bd0cb685fa8fd6a67f55d4b8c00a48aa12",
+  "prompts": {},
+  "sessions": {
+    "s_4961e1430d7cba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e12df23b-4e6e-4727-8b0d-c94b2851c69f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Toby Onono <ononop@tcd.ie>"
+    }
+  }
+}

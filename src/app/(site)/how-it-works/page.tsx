@@ -1,6 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import { earth } from "@/lib/palette";
 import { ButtonLink } from "@/components/ui/Button";
+import AskLine from "@/components/sections/AskLine";
 import Accordion from "@/components/ui/Accordion";
 import PageHero from "@/components/sections/PageHero";
 import SectionIntro from "@/components/sections/SectionIntro";
@@ -88,6 +89,7 @@ export default async function HowItWorksPage() {
         <section className={h.faq} aria-labelledby="faq-heading">
           <h2 id="faq-heading" className={`${h.h2} ${h.subHeading}`}>Good to know</h2>
           <Accordion items={c.faqs ?? []} defaultOpen={0} />
+          <AskLine />
         </section>
 
         <Closing image={must(c.closingImage)} title={c.closingHeading} words={c.breakText} levels={c.breakLevels} />

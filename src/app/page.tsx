@@ -4,6 +4,7 @@ import RequestCard from "@/components/sections/RequestCard";
 import { ButtonLink, Arrow } from "@/components/ui/Button";
 import ProcessCarousel, { type ProcessStep } from "@/components/sections/ProcessCarousel";
 import RequestTicker from "@/components/sections/RequestTicker";
+import AskLine from "@/components/sections/AskLine";
 import Accordion from "@/components/ui/Accordion";
 import Reveal from "@/components/ui/Reveal";
 import Stagger, { parseLevels } from "@/components/ui/Stagger";
@@ -243,6 +244,7 @@ export default async function Home() {
             {c.faqHeading}
           </h2>
           <Accordion items={c.faqs ?? []} defaultOpen={0} />
+          <AskLine />
         </section>
 
         {/* ---------- Closing banner: photo + angled photo cut + colour block (Narai-style) ---------- */}

@@ -19,11 +19,12 @@
   "images": {
     "binding": "IMAGES"
   },
-  // Questions asked at /ask (agent-desk/README.md). Create it and add its "database_id" here before the first deploy.
+  // Questions asked at /ask (agent-desk/README.md)
   "d1_databases": [
     {
       "binding": "DESK_DB",
       "database_name": "sortedbyus-desk",
+      "database_id": "b179b0ea-c0f7-46d0-bbc8-e8ca3a521c79",
       "migrations_dir": "agent-desk/migrations"
     }
   ],

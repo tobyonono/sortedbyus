@@ -14,7 +14,7 @@ export const HOME_SECTIONS: HomeSection[] = [
   { title: "Motion", tool: "motion" },
   { title: "Static", tool: "static" },
   { title: "Web", tool: "structure" },
-  { title: "Insights" },
+  { title: "Insights", tool: "agent-desk" },
 ];
 
 export function HomeCards({ onOpen }: { onOpen: (tool: string) => void }) {

@@ -18,7 +18,7 @@ export async function GET() {
   const serviceList = await sanityFetch(llmsServicesQuery);
   const u = (path: string) => `${site.url}${path}`;
   // The desk's answers, so unfinished text in [brackets] stays out of here too.
-  const { facts } = (await desk.load()).content;
+  const { facts, map } = (await desk.load()).content;
   const key = KEY_FACTS.flatMap((q) => facts.filter((f) => f.question === q));
   const updated = facts.map((f) => f.updatedAt ?? "").sort().at(-1)?.slice(0, 10);
   const body = `# ${site.name}
@@ -37,7 +37,7 @@ ${updated ? `\nThis website’s content was last updated on ${updated}.\n` : ""}
 - Good for: getting something found, bought, booked or arranged in Nigeria, for people living there or abroad.
 - Not for: anything illegal or unsafe, full wedding planning (we help with parts, like suppliers and logistics), or visa decisions, which rest with the embassy.
 - To make a request: a person sends it through the [contact form](${u("/contact")}). ${u("/ask")} answers questions and can’t take bookings.
-
+${map ? `- For anything not named here: [how to work out if we can help](${u("/ask")}).\n` : ""}
 ## Key facts
 
 ${key.map((f) => `- ${f.question} ${f.answer.replace(/([.:;!?]?)\s*\n\s*/g, (_, end) => `${end || "."} `)}`).join("\n")}

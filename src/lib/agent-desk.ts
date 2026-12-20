@@ -1,7 +1,7 @@
 import { createClient } from "@sanity/client";
 import { defineQuery } from "groq";
 import { createDesk } from "../../agent-desk/core/desk.ts";
-import { collect } from "../../agent-desk/core/content.ts";
+import { collect, hasPlaceholder } from "../../agent-desk/core/content.ts";
 import { keywordSearch } from "../../agent-desk/core/search.ts";
 import type { DeskContent } from "../../agent-desk/core/types.ts";
 import { projectId, dataset, apiVersion } from "./sanity/env.ts";
@@ -239,7 +239,43 @@ export function factsFrom(d: DeskQueryResult): DeskContent {
     const path = l._id === "legal-terms" ? "/terms" : "/privacy";
     pairs(l.sections, from(l, "legalPage"), "sections", l.title ?? "Legal", path, (t) => `${t} (${(l.title ?? "legal").toLowerCase()})`);
   }
-  return done([...reach, "Contact form: {site}/contact"]);
+  return done([...reach, "Contact form: {site}/contact"], brandMap(d));
+}
+
+/**
+ * Enough for an assistant to judge a request we've never named, from what the site already says. It may reason about
+ * what we'd take on, never about prices or policies. Anything missing or unfinished in the content is left out.
+ */
+function brandMap(d: DeskQueryResult) {
+  const said = (s?: string | null) => (s && !hasPlaceholder(s) ? s.trim() : "");
+  const answerTo = (q: string) => said([...d.services.flatMap((s) => s.faqs ?? []).map((f) => ({ q: f.q, a: f.a })), ...(d.how?.wrong ?? []).map((w) => ({ q: w.title, a: w.body }))].find((f) => f.q === q)?.a);
+  const rule = said(d.about?.values?.find((v) => /found, booked, bought or arranged/i.test(v.body ?? ""))?.body);
+  const where = (d.about?.whereList ?? []).map(said).filter(Boolean);
+  const limits = (
+    [
+      ["Not taken on", "What we won’t take on"],
+      ["Weddings", "Do you plan weddings?"],
+      ["Visas", "Can you help with visas?"],
+    ] as const
+  ).flatMap(([label, q]) => (answerTo(q) ? [`${label}: ${answerTo(q)}`] : []));
+  const block = (title: string, lines: string[]) => (lines.length ? [`### ${title}`, "", ...lines.map((l) => `- ${l}`), ""] : []);
+  return [
+    "The services and requests on this website are examples, so a request doesn’t have to be named here. Work out what it involves (an occasion, an item, a trip, a job at home, someone to look after) and match each part to what we do.",
+    "",
+    ...(rule ? [`Our rule: ${rule}`, ""] : []),
+    ...block("What we do", [
+      ...d.services.map((s) => `${s.title}: ${[said(s.tileSummary), `Such as ${(s.offers ?? []).map((o) => o.title?.toLowerCase()).filter(Boolean).join(", ")}`].filter(Boolean).join(". ")}.`),
+      ...(said(d.corporate?.heroIntro) ? [`For companies: ${said(d.corporate?.heroIntro)}`] : []),
+    ]),
+    ...block("Where", where),
+    ...block("Limits", limits),
+    ...block("What to tell the person", [
+      "If it fits, say it’s the kind of thing we take on, which of our services it uses, and that we’ll confirm once they send a request at {site}/contact.",
+      "Only give prices, timings, refunds and other policies if they’re written on this website. Every request gets its own quote.",
+    ]),
+  ]
+    .join("\n")
+    .trim();
 }
 
 // The CDN copy is quick and at most a minute behind; the desk keeps what it reads for a minute too.

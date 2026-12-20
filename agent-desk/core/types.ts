@@ -33,6 +33,11 @@ export type Held = Fact & { reason: string };
 export type DeskContent = {
   facts: Fact[];
   held: Held[];
+  /**
+   * The brand map: what the business does, where, for whom and its limits, for an AI model to reason from when no
+   * passage answers the question. Markdown without a heading. {site} becomes the site's address.
+   */
+  map?: string;
   /** Lines telling the reader how to reach a person. {site} becomes the site's address. */
   contact: string[];
 };

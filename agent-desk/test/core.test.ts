@@ -60,6 +60,18 @@ test("says so when it doesn't know, gives contact details and logs the gap", asy
   assert.equal(db.rows()[0].result, "none");
 });
 
+test("gives an assistant the brand map to reason from, only when there's no direct answer", async () => {
+  const desk = make({ load: async () => ({ ...content, map: "We groom any pet. Form: {site}/contact" }) });
+  const read = async (path: string) => (await desk.handle(get(path), { db })).text();
+  assert.match(await read("/ask/can-you-wash-a-llama"), /Working out if we can help[\s\S]*We groom any pet\. Form: https:\/\/acme\.test\/contact/);
+  assert.doesNotMatch(await read("/ask/do-you-groom-dogs"), /We groom any pet/);
+  assert.match(await read("/ask"), /We groom any pet/);
+});
+
+test("an unfinished brand map is left out whole", () => {
+  assert.equal(collect().done([], "We cover [areas].").map, undefined);
+});
+
 test("holds back text with a [placeholder], everywhere it could appear", async () => {
   assert.deepEqual(content.held.map((f) => f.id), ["refunds"]);
   for (const path of ["/ask", "/ask/all", "/ask/can-i-get-a-refund"]) assert.doesNotMatch(await (await make().handle(get(path), { db })).text(), /\[number\]/);

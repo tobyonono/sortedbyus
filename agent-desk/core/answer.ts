@@ -36,6 +36,9 @@ function passage(page: Page, f: Fact, level: string) {
 
 const contact = ({ content, origin }: Page) => ["## Talk to a person", "", ...content.contact.map((l) => `- ${l.replace("{site}", origin)}`)].join("\n");
 
+/** What an assistant can reason from when nothing here answers the question word for word. */
+const brandMap = ({ content, origin }: Page) => (content.map ? ["## Working out if we can help", "", content.map.replaceAll("{site}", origin), ""] : []);
+
 /** Topics in the order the content lists them. */
 function byTopic(facts: Fact[]) {
   const topics = new Map<string, Fact[]>();
@@ -66,6 +69,7 @@ export function indexPage(page: Page) {
     "",
     "We save the questions we’re asked so we can improve the answers. Please leave out names, phone numbers and other personal details.",
     "",
+    ...brandMap(page),
     "## What you can ask",
     ...byTopic(content.facts).flatMap(([topic, facts]) => ["", `### ${topic}`, "", ...facts.map((f) => link(page, f))]),
     "",
@@ -79,6 +83,8 @@ export function allPage(page: Page) {
     `# Everything ${page.config.name} can answer`,
     "",
     page.config.about,
+    "",
+    ...brandMap(page),
     ...byTopic(page.content.facts).flatMap(([topic, facts]) => ["", `## ${topic}`, ...facts.flatMap((f) => ["", passage(page, f, "###")])]),
     "",
     contact(page),
@@ -110,7 +116,9 @@ export function answerPage(page: Page, q: { question: string; conversation: stri
       ? []
       : answer.result === "close"
         ? ["This is the closest we have to that. If it doesn’t answer the question, please ask us directly.", ""]
-        : ["We don’t have an answer to that here, so it’s best to ask us directly.", ""];
+        : page.content.map
+          ? ["We don’t have a written answer to that. Use the guide below to work out if it’s something we do, or ask us directly.", ""]
+          : ["We don’t have an answer to that here, so it’s best to ask us directly.", ""];
   return [
     `# ${page.config.name}`,
     "",
@@ -119,7 +127,7 @@ export function answerPage(page: Page, q: { question: string; conversation: stri
     ...opening,
     ...(answer.main ? [passage(page, answer.main.fact, "##"), ""] : []),
     ...answer.also.flatMap((h) => [passage(page, h.fact, "##"), ""]),
-    ...(answer.result === "answered" ? [] : [contact(page), ""]),
+    ...(answer.result === "answered" ? [] : [...brandMap(page), contact(page), ""]),
     "## Ask something else",
     "",
     ...next.map((f) => link(page, f, thread)),

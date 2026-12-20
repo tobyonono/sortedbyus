@@ -24,7 +24,9 @@ they asked. Answers come from the site's Sanity content. No AI model writes anyt
 
 - A passage with a note in `[square brackets]` is held back whole, and listed in the Studio.
 - **Answered:** the passage covers most of the question. **Nearest given:** it covers some, so up to three
-  passages are shown and described as the closest we have. **No answer:** contact details only.
+  passages are shown and described as the closest we have. **No answer:** no passage fits.
+- The last two also carry the **brand map**: what the business does, where, its limits and how to judge a request
+  that isn't named. The visitor's AI does the interpreting. It's built from Sanity content in `src/lib/agent-desk.ts`.
 - The last two appear under "To answer" in the Studio. "Write an answer" starts a draft; it reaches the desk once
   it's published with "Use this on the desk" on.
 

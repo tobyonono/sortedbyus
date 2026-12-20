@@ -27,5 +27,5 @@ export function collect() {
     taken.add(key);
     facts.push(f);
   };
-  return { add, done: (contact: string[]): DeskContent => ({ facts, held, contact }) };
+  return { add, done: (contact: string[], map?: string): DeskContent => ({ facts, held, contact, map: map && !hasPlaceholder(map) ? map : undefined }) };
 }

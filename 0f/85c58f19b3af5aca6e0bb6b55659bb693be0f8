@@ -1,0 +1,31 @@
+agent-desk/README.md
+  s_4961e1430d7cba::t_7bf1a55cf5a9a8 27-29
+agent-desk/core/answer.ts
+  s_4961e1430d7cba::t_6fd85162afcbe5 39-41,72,86-87,119-121,130
+agent-desk/core/content.ts
+  s_4961e1430d7cba::t_56c78198c53e9c 30
+agent-desk/core/types.ts
+  s_4961e1430d7cba::t_c6f1f297ba8402 36-40
+agent-desk/test/core.test.ts
+  s_4961e1430d7cba::t_dc8f5971abb67e 63-74
+src/app/llms.txt/route.ts
+  s_4961e1430d7cba::t_38a7511c06696d 21,40
+src/lib/agent-desk.ts
+  s_4961e1430d7cba::t_224367d4600c6e 4,242-278
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0f85c58f19b3af5aca6e0bb6b55659bb693be0f8",
+  "prompts": {},
+  "sessions": {
+    "s_4961e1430d7cba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e12df23b-4e6e-4727-8b0d-c94b2851c69f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Toby Onono <ononop@tcd.ie>"
+    }
+  }
+}

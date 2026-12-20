@@ -12,8 +12,9 @@ import { motionComposition } from "./motionComposition";
 import { motionReel } from "./motionReel";
 import { campaign } from "./campaign";
 import { staticPiece } from "./staticPiece";
+import { deskFact } from "../../../../agent-desk/sanity/deskFact";
 
-export const schemaTypes = [request, homePage, service, howItWorksPage, corporatePage, aboutPage, contactPage, legalPage, siteSettings, motionComposition, motionReel, campaign, staticPiece];
+export const schemaTypes = [request, homePage, service, howItWorksPage, corporatePage, aboutPage, contactPage, legalPage, siteSettings, motionComposition, motionReel, campaign, staticPiece, deskFact];
 
 /**
  * One-of-a-kind documents, registered with the Studio's singletons API (sanity.config.ts): Sanity keeps

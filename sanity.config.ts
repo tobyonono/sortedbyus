@@ -7,6 +7,7 @@ import { homeTool } from "./src/lib/sanity/tools/home";
 import { StudioIcon } from "./src/lib/sanity/StudioIcon";
 import { motionTool } from "./motion/studio/src/tool";
 import { staticTool } from "./static/studio/src/tool";
+import { agentDeskTool } from "./agent-desk/sanity/tool";
 
 /** Studio at /studio: built to static files in public/studio by `npm run build:studio`; the /studio base path is set in sanity.cli.ts. */
 export default defineConfig({
@@ -34,6 +35,6 @@ export default defineConfig({
   },
   plugins: [structureTool({ structure, title: "Content" })],
   // Home is first, so /studio opens the landing page; Content stays at /studio/structure.
-  tools: (prev) => [homeTool, ...prev, motionTool, staticTool],
+  tools: (prev) => [homeTool, ...prev, motionTool, staticTool, agentDeskTool()],
   apiVersion,
 });

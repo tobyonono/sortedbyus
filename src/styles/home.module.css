@@ -737,7 +737,11 @@
 }
 .footBottom ul {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.footBottom li {
+  white-space: nowrap;
 }
 
 /* ---------- Responsive ---------- */

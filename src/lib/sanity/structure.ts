@@ -5,6 +5,7 @@ import { InboxIcon } from "@sanity/icons/Inbox";
 import { TagIcon } from "@sanity/icons/Tag";
 import { DocumentsIcon } from "@sanity/icons/Documents";
 import { RocketIcon } from "@sanity/icons/Rocket";
+import { HelpCircleIcon } from "@sanity/icons/HelpCircle";
 
 /** The Studio sidebar, in the order a marketer thinks about the site. */
 export const structure: StructureResolver = (S) =>
@@ -49,6 +50,10 @@ export const structure: StructureResolver = (S) =>
               S.listItem().singleton("contactPage"),
             ]),
         ),
+      S.listItem()
+        .title("Desk answers")
+        .icon(HelpCircleIcon)
+        .child(S.documentTypeList("deskFact").title("Desk answers")),
       S.listItem()
         .title("Legal")
         .icon(DocumentTextIcon)

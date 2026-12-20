@@ -1,0 +1,790 @@
+{
+ "about": {
+  "_id": "aboutPage",
+  "_updatedAt": "2026-12-01T22:49:07Z",
+  "story": "Every family has one person who knows who to call. The one who finds the part, books the table, gets the papers renewed and checks on the house when everyone else is away.\n\nSorted by Us turns that person into a service. We take on the calls, the suppliers and the chasing for people in Lagos, Abuja and abroad, so the things on your list actually get done.\n\nWe started in Nigeria because that’s where we know how things work, who to trust and how to get it done properly. Over time, we want to sort things for our clients wherever they are.",
+  "values": [
+   {
+    "body": "If it can be found, booked, bought or arranged, we’ll find a way, or tell you honestly that we can’t. We know the markets, the suppliers and who to call.",
+    "title": "Resourceful"
+   },
+   {
+    "body": "Tell us what you need and we’ll come back with the options and a recommendation. One quote, our fee included, before anything goes ahead.",
+    "title": "Transparent"
+   },
+   {
+    "body": "One person handles your request from start to finish, and knows you, your family and your preferences the next time you ask.",
+    "title": "Personal"
+   },
+   {
+    "body": "We keep you posted on WhatsApp until it’s done, with photos and receipts, whether you’re in Lagos or on the other side of the world.",
+    "title": "Reliable"
+   }
+  ],
+  "whereHeading": "Lagos, Abuja and wherever you are",
+  "whereList": [
+   "Lagos: Island, Mainland and Lekki, with same-day help for most requests",
+   "Abuja: across the city",
+   "Elsewhere in Nigeria by arrangement",
+   "From abroad: we sort things at home for you and your family"
+  ]
+ },
+ "contact": {
+  "_id": "contactPage",
+  "_updatedAt": "2026-11-16T12:07:13Z",
+  "heroIntro": "Message us on WhatsApp, send an email or use the form. We usually reply within the hour during the day."
+ },
+ "corporate": {
+  "_id": "corporatePage",
+  "_updatedAt": "2026-12-01T22:49:07Z",
+  "faqs": [
+   {
+    "a": "We invoice your company for each request, or monthly on a retainer, and you pay by bank transfer. We can work with your purchase order process.",
+    "q": "How do you invoice companies?"
+   },
+   {
+    "a": "Yes. On a retainer, named staff can message us directly and we bill the company within the limits you set.",
+    "q": "Can staff make requests directly?"
+   },
+   {
+    "a": "We’re based in Lagos and on the ground in Abuja, and can arrange things elsewhere in Nigeria.",
+    "q": "Do you work outside Lagos?"
+   }
+  ],
+  "heroIntro": "Travel, sourcing, client gifts, events and staff concierge, all handled by one team.",
+  "models": [
+   {
+    "bestFor": "Best for occasional needs",
+    "body": "Use us when you need us. Each request gets its own quote, with our fee included.",
+    "title": "Per request"
+   },
+   {
+    "bestFor": "Best for one-off projects",
+    "body": "A fixed quote for something bigger, like an offsite, a relocation or a gifting campaign.",
+    "title": "Per project"
+   },
+   {
+    "bestFor": "Best for ongoing support",
+    "body": "A monthly concierge desk for your team, with an agreed number of requests and a named contact.",
+    "title": "Retainer"
+   }
+  ],
+  "offers": [
+   {
+    "body": "Flights, hotels, drivers and airport meet-and-greet for staff and visiting clients, booked to your travel policy.",
+    "items": [
+     "Flights, hotels and transfers",
+     "Visitor and client arrivals",
+     "Changes handled on the day"
+    ],
+    "title": "Travel & accommodation"
+   },
+   {
+    "body": "Office equipment, one-off purchases and hard-to-find items, sourced, compared and delivered with a clear paper trail.",
+    "items": [
+     "Quotes from checked suppliers",
+     "One invoice per request",
+     "Delivery to any office"
+    ],
+    "title": "Procurement & sourcing"
+   },
+   {
+    "body": "Festive hampers, thank-you gifts and milestone celebrations, branded if you like and delivered across Nigeria.",
+    "items": [
+     "Seasonal and bulk orders",
+     "Branded packaging",
+     "Delivered to every address"
+    ],
+    "title": "Gifts & hampers"
+   },
+   {
+    "body": "Venues, catering, suppliers and on-the-day coordination for meetings and company events of any size.",
+    "items": [
+     "Venues and catering",
+     "Supplier coordination",
+     "Someone on site on the day"
+    ],
+    "title": "Events & meetings"
+   }
+  ],
+  "offersIntro": "The offsite needs a venue, a visiting client needs a driver, and it isn’t anyone’s job. We’ll find the right option, send one quote and arrange it once you’ve approved.",
+  "people": [
+   {
+    "body": "Give your team help with errands, bookings and home admin, so there’s less to fit around the working day.",
+    "title": "Employee concierge"
+   },
+   {
+    "body": "Help for executives with the personal admin that eats into their week, from renewals and repairs to school runs and reservations.",
+    "title": "Admin & lifestyle support"
+   },
+   {
+    "body": "The unusual ones. If it can be found, booked or arranged, ask, and we’ll tell you honestly what’s possible.",
+    "title": "Special requests"
+   },
+   {
+    "body": "One person who knows your account, on WhatsApp and email, with every request tracked and invoiced in one place.",
+    "title": "One point of contact"
+   }
+  ]
+ },
+ "desk": [],
+ "home": {
+  "_id": "homePage",
+  "_updatedAt": "2026-12-01T22:49:07Z",
+  "audiences": [
+   {
+    "body": "You know what needs doing, you just don’t have the hours. Hand us the dinner booking, the part no one seems to stock or the morning lost in a queue, and get on with your day. Most Lagos requests are sorted the same day.",
+    "label": "In Nigeria"
+   },
+   {
+    "body": "You can’t pop round to check on Mum or wait in for the plumber. We can. We’ll be your eyes and hands at home, and send photos so you know it’s done.",
+    "label": "From abroad"
+   }
+  ],
+  "catchallBody": "Tell us what you have in mind and we’ll look into it. If it isn’t possible, we’ll say so.",
+  "faqs": [
+   {
+    "a": "Every request gets its own quote: the cost of the item or service, plus our fee on its own line. Nothing goes ahead until you’ve approved it.",
+    "q": "How much does it cost?"
+   },
+   {
+    "a": "You pay by bank transfer, once you’ve approved the quote. We send the invoice, and we’ll never ask for card details online.",
+    "q": "How do I pay?"
+   },
+   {
+    "a": "Most everyday requests in Lagos are handled the same or next day. Bigger or imported items take longer, and we’ll give you a realistic timeline with your quote.",
+    "q": "How quickly can you help?"
+   },
+   {
+    "a": "We’re based in Lagos (Island, Mainland and Lekki), with same-day help for most everyday requests. We’re also on the ground across Abuja, and can help elsewhere in Nigeria by arrangement. If you’re abroad, we’ll sort things at home for you and your family.",
+    "q": "Where do you work?"
+   },
+   {
+    "a": "Yes. Many of our clients live outside Nigeria and use us to sort things for family at home. We’ll keep you updated on WhatsApp, whatever your time zone.",
+    "q": "Can I make a request from abroad?"
+   },
+   {
+    "a": "Yes. Attach photos to your request or send them on WhatsApp. It’s often the quickest way to show us exactly what you’re after.",
+    "q": "Can I send photos of what I need?"
+   }
+  ],
+  "offerHeading": "We’re your personal concierge",
+  "offerIntro": "Tell us what you need and what matters about it, and we’ll find the right options, recommend the one we’d choose and see it through. One quote, our fee included, before anything goes ahead.",
+  "processSteps": [
+   {
+    "body": "Send us a request on the website or WhatsApp. Tell us what you need, where and when, and your budget. Add photos if they help.",
+    "title": "Ask"
+   },
+   {
+    "body": "We find the right supplier, product or place, and come back with a few options and the one we’d recommend.",
+    "title": "Find"
+   },
+   {
+    "body": "You get one quote with every cost and our fee. Once you approve it and pay by bank transfer, we book, buy and arrange it.",
+    "title": "Arrange"
+   },
+   {
+    "body": "We keep you posted on WhatsApp as it happens, and send photos and receipts when it’s done.",
+    "title": "Sorted"
+   }
+  ]
+ },
+ "how": {
+  "_id": "howItWorksPage",
+  "_updatedAt": "2026-12-01T22:49:07Z",
+  "behindPoints": [
+   {
+    "body": "We check more than one supplier for price, quality and availability.",
+    "title": "Compare"
+   },
+   {
+    "body": "We use people we’ve worked with before, and vet new ones before we do.",
+    "title": "Check"
+   },
+   {
+    "body": "We agree the price, pay the supplier and handle the paperwork.",
+    "title": "Buy"
+   },
+   {
+    "body": "We collect it, check it and get it to you or wherever it needs to go.",
+    "title": "Deliver"
+   }
+  ],
+  "costs": [
+   {
+    "body": "[Fee model: e.g. a flat fee per request, or a percentage of the cost.] It’s always its own line on your quote, never hidden in the price.",
+    "title": "How our fee works"
+   },
+   {
+    "body": "[Payment timing: e.g. in full before we buy, or a deposit for larger orders.] Nothing is bought or booked until you’ve approved the quote.",
+    "title": "When you pay"
+   },
+   {
+    "body": "[How clients outside Nigeria pay: currencies accepted and account details.]",
+    "title": "Paying from abroad"
+   },
+   {
+    "body": "You get the supplier’s receipt and photos of what we bought on your behalf. We never ask for card details on the website.",
+    "title": "Receipts for everything"
+   }
+  ],
+  "faqs": [
+   {
+    "a": "Most everyday requests in Lagos are handled the same or next day. Bigger or imported items take longer, and we’ll always give you a realistic timeline with your quote. [Confirm timings.]",
+    "q": "How quickly can you help?"
+   },
+   {
+    "a": "Yes. Many of our clients live outside Nigeria and use us to sort things for family at home. We’ll keep you updated on WhatsApp, whatever your time zone.",
+    "q": "Can I make a request from abroad?"
+   },
+   {
+    "a": "We only use them to sort your request, and only share what a supplier needs, like a delivery address. Our privacy policy has the full details.",
+    "q": "What do you do with my details?"
+   },
+   {
+    "a": "No. Just send a message on WhatsApp or through the website.",
+    "q": "Do I need an account?"
+   }
+  ],
+  "wrong": [
+   {
+    "body": "Before you approve the quote, there’s nothing to cancel. After that, we’ll tell you what can still be stopped and what it would cost. [Confirm cancellation policy.]",
+    "title": "You change your mind"
+   },
+   {
+    "body": "Tell us within [time window] and we’ll arrange a return, replacement or refund with the supplier. [Confirm returns approach.]",
+    "title": "Something arrives wrong or damaged"
+   },
+   {
+    "body": "We find another option at no extra fee, or refund what you’ve paid for that part of the request. [Confirm.]",
+    "title": "A supplier lets us down"
+   },
+   {
+    "body": "Anything illegal or unsafe. If we can’t help, we’ll say so straight away rather than leave you waiting.",
+    "title": "What we won’t take on"
+   }
+  ]
+ },
+ "legal": [
+  {
+   "_id": "legal-privacy",
+   "_updatedAt": "2026-11-19T20:46:16Z",
+   "sections": [
+    {
+     "body": "Sorted by Us is a personal concierge based in Lagos, Nigeria. This policy explains what we collect when you use our website or contact us, and how we use it.",
+     "heading": "Who we are"
+    },
+    {
+     "body": "Your name, phone or WhatsApp number and email; the details of your request, including any photos you send; and where you’d like things delivered or arranged.",
+     "heading": "What we collect"
+    },
+    {
+     "body": "Only to handle your request: to contact you, prepare a quote, arrange the work with suppliers and keep you updated. We don’t sell your details.",
+     "heading": "How we use it"
+    },
+    {
+     "body": "The suppliers needed to complete your request, and only what they need. We never ask for card details on the website.",
+     "heading": "Who we share it with"
+    },
+    {
+     "body": "For as long as we need to complete your request and meet our legal and accounting obligations.",
+     "heading": "How long we keep it"
+    },
+    {
+     "body": "You can ask to see, correct or delete the information we hold about you by emailing hello@sortedbyus.com.",
+     "heading": "Your rights"
+    }
+   ],
+   "title": "Privacy policy"
+  },
+  {
+   "_id": "legal-terms",
+   "_updatedAt": "2026-11-19T20:46:16Z",
+   "sections": [
+    {
+     "body": "We find, arrange and coordinate products and services on your behalf. Many are provided by third-party suppliers, and we’ll always tell you who.",
+     "heading": "Our service"
+    },
+    {
+     "body": "Every request is quoted individually: the cost of the item or service plus our fee. Nothing goes ahead until you approve the quote.",
+     "heading": "Quotes and fees"
+    },
+    {
+     "body": "Payments are made offline. We send an invoice and you pay by bank transfer before we buy or book anything.",
+     "heading": "Payment"
+    },
+    {
+     "body": "Until you approve a quote there’s nothing to cancel. After that, we’ll tell you what can still be stopped and any costs that can’t be recovered.",
+     "heading": "Changes and cancellations"
+    },
+    {
+     "body": "We can act for you in Nigeria while you’re overseas. Some requests may need extra checks or documents.",
+     "heading": "Requests from abroad"
+    },
+    {
+     "body": "Questions about these terms: hello@sortedbyus.com.",
+     "heading": "Contact"
+    }
+   ],
+   "title": "Terms of service"
+  }
+ ],
+ "services": [
+  {
+   "_id": "service-shopping-sourcing",
+   "_updatedAt": "2026-12-08T14:29:05Z",
+   "examples": [
+    {
+     "text": "A replacement charger for a 2019 MacBook"
+    },
+    {
+     "text": "A standing desk shipped from the UK"
+    },
+    {
+     "text": "Six yards of navy lace for a wedding in March"
+    },
+    {
+     "text": "A dining set for eight, delivered and assembled"
+    },
+    {
+     "text": "Fresh produce for the week, delivered to Lekki"
+    },
+    {
+     "text": "A side mirror for a 2015 Corolla"
+    },
+    {
+     "text": "The same shirt a size up, before Friday"
+    },
+    {
+     "text": "A car seat and pram we can trust"
+    }
+   ],
+   "faqs": [
+    {
+     "a": "Yes. We buy from trusted sellers overseas, handle shipping and clearing, and quote the full landed cost before you pay.",
+     "q": "Can you buy from abroad?"
+    },
+    {
+     "a": "We check items before buying and send you photos. If it isn’t right, we don’t buy it.",
+     "q": "How do I know it’s genuine?"
+    },
+    {
+     "a": "Please do. A photo or link is the quickest way to show us exactly what you’re after.",
+     "q": "Can I send a photo of what I want?"
+    }
+   ],
+   "intro": "Tell us what you’re after and what it’s for. We’ll find it, check it’s genuine and bring it to your door.",
+   "offers": [
+    {
+     "body": "The right model, part or charger, checked before it’s bought.",
+     "title": "Phones and electronics"
+    },
+    {
+     "body": "Aso-ebi, lace and tailoring sourced to your spec and colour.",
+     "title": "Fabric and fashion"
+    },
+    {
+     "body": "Pieces for the home or office, found, delivered and assembled.",
+     "title": "Furniture and fittings"
+    },
+    {
+     "body": "Weekly shops and market runs, delivered fresh.",
+     "title": "Groceries and essentials"
+    },
+    {
+     "body": "Bought abroad, shipped and cleared, with one price up front.",
+     "title": "Imported items"
+    },
+    {
+     "body": "The discontinued, the specific, the ‘I’ve looked everywhere’.",
+     "title": "Hard-to-find things"
+    }
+   ],
+   "slug": "shopping-sourcing",
+   "tileSummary": "The exact phone, part, fabric or furniture, found here or abroad",
+   "title": "Shopping & Sourcing"
+  },
+  {
+   "_id": "service-gifts-celebrations",
+   "_updatedAt": "2026-12-08T14:29:05Z",
+   "examples": [
+    {
+     "text": "Balloons and a cake for a fifth birthday"
+    },
+    {
+     "text": "Flowers for my mum in Abuja on Sunday"
+    },
+    {
+     "text": "A surprise hamper delivered to Ikoyi by 6pm"
+    },
+    {
+     "text": "Dinner and flowers for our tenth anniversary"
+    },
+    {
+     "text": "A birthday gift for my sister in Lagos, sent from London"
+    },
+    {
+     "text": "Gifts and décor for a baby shower"
+    },
+    {
+     "text": "Thank-you gifts for 40 clients in December"
+    },
+    {
+     "text": "A cake and a photographer for a graduation"
+    },
+    {
+     "text": "Colourful bunting for a birthday party at home"
+    }
+   ],
+   "faqs": [
+    {
+     "a": "For most Lagos deliveries, message us by noon. We’ll tell you straight away if it’s possible.",
+     "q": "How late can I order for the same day?"
+    },
+    {
+     "a": "Yes. Send us the message and we’ll include a handwritten card.",
+     "q": "Can you add a personal note?"
+    },
+    {
+     "a": "Always, so you can see it arrived as planned.",
+     "q": "Will you send a photo when it’s delivered?"
+    }
+   ],
+   "intro": "Tell us who it’s for, what they like and what you’d like to spend. We’ll help you choose a gift and arrange delivery.",
+   "offers": [
+    {
+     "body": "Fresh bouquets and custom cakes from bakers and florists we trust.",
+     "title": "Flowers and cakes"
+    },
+    {
+     "body": "Curated or made to order, for families, friends and clients.",
+     "title": "Hampers"
+    },
+    {
+     "body": "Most Lagos requests are sorted the same day.",
+     "title": "Same-day delivery"
+    },
+    {
+     "body": "Balloons, décor and a cake, set up before the guest of honour arrives.",
+     "title": "Party set-ups"
+    },
+    {
+     "body": "Living overseas? We’ll deliver to your family at home, with photos so you know it’s done.",
+     "title": "Gifts from abroad"
+    },
+    {
+     "body": "Branded gifts for clients and staff, delivered across Nigeria.",
+     "title": "Corporate gifting"
+    }
+   ],
+   "slug": "gifts-celebrations",
+   "tileSummary": "Flowers, cakes and hampers chosen for the person, delivered on the day",
+   "title": "Gifts & Celebrations"
+  },
+  {
+   "_id": "service-travel-holidays",
+   "_updatedAt": "2026-12-08T14:29:05Z",
+   "examples": [
+    {
+     "text": "Airport pickup for my parents landing Friday"
+    },
+    {
+     "text": "A driver for the week while I’m in Lagos"
+    },
+    {
+     "text": "A quiet hotel in Abuja for three nights"
+    },
+    {
+     "text": "Help booking a visa appointment"
+    },
+    {
+     "text": "Flights and a hotel for six at Christmas"
+    },
+    {
+     "text": "Return flights to London in August"
+    },
+    {
+     "text": "A boat day trip for two"
+    },
+    {
+     "text": "A room near the airport tonight"
+    }
+   ],
+   "faqs": [
+    {
+     "a": "You pay the fare plus our fee, shown clearly in the quote, and we’ll show you how it compares with booking it yourself.",
+     "q": "Do you charge more than booking myself?"
+    },
+    {
+     "a": "We track it and update your driver, so they’re there when you land.",
+     "q": "What if my flight is delayed?"
+    },
+    {
+     "a": "We organise appointments and paperwork. The decision rests with the embassy.",
+     "q": "Can you help with visas?"
+    }
+   ],
+   "intro": "Flights, hotels and transfers, with someone waiting when you land.",
+   "offers": [
+    {
+     "body": "Routes and fares that suit you, booked and changed when plans change.",
+     "title": "Flights"
+    },
+    {
+     "body": "Hotels, short lets and serviced apartments that match the photos.",
+     "title": "Hotels and stays"
+    },
+    {
+     "body": "A driver waiting at arrivals, tracking your flight.",
+     "title": "Airport pickups"
+    },
+    {
+     "body": "Weekend breaks and holidays, planned door to door.",
+     "title": "Getaways"
+    },
+    {
+     "body": "Forms, bookings and documents organised, so nothing’s missed.",
+     "title": "Visa appointments"
+    },
+    {
+     "body": "Parents flying in? We’ll meet them and get them home.",
+     "title": "Family travel"
+    }
+   ],
+   "slug": "travel-holidays",
+   "tileSummary": "Flights, hotels and a driver waiting when you land",
+   "title": "Travel & Holidays"
+  },
+  {
+   "_id": "service-errands-admin",
+   "_updatedAt": "2026-12-08T14:32:18Z",
+   "examples": [
+    {
+     "text": "Pick up a parcel from the courier in Ikeja"
+    },
+    {
+     "text": "Collect my mum’s prescription in Surulere today"
+    },
+    {
+     "text": "Pay the estate service charge and send the receipt"
+    },
+    {
+     "text": "Renew my car papers while I’m abroad"
+    },
+    {
+     "text": "Drop signed documents at my lawyer’s office"
+    },
+    {
+     "text": "Stand in line at the passport office for me"
+    },
+    {
+     "text": "A weekly market run for my parents"
+    },
+    {
+     "text": "Collect a new card from my bank branch"
+    }
+   ],
+   "faqs": [
+    {
+     "a": "We send photos, receipts or a signed copy, whatever proves it.",
+     "q": "How do I know it’s done?"
+    },
+    {
+     "a": "Yes, with your written authorisation where an office needs it.",
+     "q": "Can you handle official documents?"
+    },
+    {
+     "a": "Yes. Weekly or monthly errands can be booked once and handled on repeat.",
+     "q": "Can I set up regular errands?"
+    }
+   ],
+   "intro": "The errands that eat a whole day. We do them, and send proof when they’re done.",
+   "offers": [
+    {
+     "body": "Documents, parcels and keys, picked up and delivered across the city.",
+     "title": "Collections and drop-offs"
+    },
+    {
+     "body": "Utility bills, school fees and levies paid, with receipts sent.",
+     "title": "Bills and payments"
+    },
+    {
+     "body": "Licences, insurance and roadworthiness renewed before they lapse.",
+     "title": "Car papers"
+    },
+    {
+     "body": "Collected from the pharmacy and brought to the door.",
+     "title": "Prescriptions"
+    },
+    {
+     "body": "We stand in line so you don’t have to.",
+     "title": "Queues and offices"
+    },
+    {
+     "body": "Paperwork at home, sorted while you’re away.",
+     "title": "Admin from abroad"
+    }
+   ],
+   "slug": "errands-admin",
+   "tileSummary": "The queues, payments and paperwork, done with proof",
+   "title": "Errands & Admin"
+  },
+  {
+   "_id": "service-home-lifestyle",
+   "_updatedAt": "2026-12-08T14:33:09Z",
+   "examples": [
+    {
+     "text": "A deep clean before guests arrive"
+    },
+    {
+     "text": "A plumber who can come today"
+    },
+    {
+     "text": "Someone to check on Dad’s house in Abuja"
+    },
+    {
+     "text": "Movers for a two-bed flat next Saturday"
+    },
+    {
+     "text": "A reliable cook three days a week"
+    },
+    {
+     "text": "An electrician to fix the inverter"
+    },
+    {
+     "text": "Someone to sort out the overgrown compound"
+    },
+    {
+     "text": "Curtains measured and hung in the new flat"
+    }
+   ],
+   "faqs": [
+    {
+     "a": "We use people we’ve worked with before and check every job is finished properly.",
+     "q": "Are your contractors vetted?"
+    },
+    {
+     "a": "You pay us. We pay the contractor once the job is done.",
+     "q": "Who do I pay?"
+    },
+    {
+     "a": "Tell us and we’ll get it put right. That’s the point of having us in the middle.",
+     "q": "What if something goes wrong?"
+    }
+   ],
+   "intro": "Help for the house, booked and followed up, so you’re not the one chasing.",
+   "offers": [
+    {
+     "body": "Plumbers, electricians and handymen who turn up when they say.",
+     "title": "Repairs"
+    },
+    {
+     "body": "Packing, movers and set-up at the other end.",
+     "title": "Moves"
+    },
+    {
+     "body": "One-off deep cleans or regular help, arranged and checked.",
+     "title": "Cleaning"
+    },
+    {
+     "body": "Help finding drivers, cooks and housekeepers.",
+     "title": "Household staff"
+    },
+    {
+     "body": "Someone to check on a family house while you’re away.",
+     "title": "Home checks"
+    },
+    {
+     "body": "Servicing, fuel and installers, booked and followed up.",
+     "title": "Generators and solar"
+    }
+   ],
+   "slug": "home-lifestyle",
+   "tileSummary": "The right people for repairs, moves, cleaning and household help",
+   "title": "Home & Lifestyle"
+  },
+  {
+   "_id": "service-events-experiences",
+   "_updatedAt": "2026-12-08T14:25:22Z",
+   "examples": [
+    {
+     "text": "A beach day for the family in Ilashe"
+    },
+    {
+     "text": "A table at a rooftop spot tonight"
+    },
+    {
+     "text": "A street party for Mum’s 80th"
+    },
+    {
+     "text": "A private dinner for 12, next Saturday"
+    },
+    {
+     "text": "Suya for 40 at Saturday’s party"
+    },
+    {
+     "text": "A meeting hall for 120 guests next month"
+    },
+    {
+     "text": "An engagement surprise with flowers and a photographer"
+    },
+    {
+     "text": "Flowers and lighting for an outdoor dinner"
+    }
+   ],
+   "faqs": [
+    {
+     "a": "For reservations, a few hours can be enough. Bigger events are best with a few weeks.",
+     "q": "How much notice do you need?"
+    },
+    {
+     "a": "We help with parts of a wedding, like suppliers and logistics, rather than full planning.",
+     "q": "Do you plan weddings?"
+    },
+    {
+     "a": "Yes. Tell us the budget and we’ll plan to it, showing every cost in the quote.",
+     "q": "Can you stay within a budget?"
+    }
+   ],
+   "intro": "Reservations, private dinners and celebrations, booked and run, so you can be with your guests instead of the suppliers.",
+   "offers": [
+    {
+     "body": "The table you want, including the last-minute ones.",
+     "title": "Reservations"
+    },
+    {
+     "body": "A chef at home for an evening, menu and all.",
+     "title": "Private dinners"
+    },
+    {
+     "body": "Birthdays, anniversaries and engagements, planned around you.",
+     "title": "Celebrations"
+    },
+    {
+     "body": "Venues, décor, catering and music, sourced and coordinated.",
+     "title": "Venues and suppliers"
+    },
+    {
+     "body": "Someone on site so it runs on time and you can enjoy it.",
+     "title": "On the day"
+    },
+    {
+     "body": "Concerts, shows and days out, booked for you.",
+     "title": "Tickets and experiences"
+    }
+   ],
+   "slug": "events-experiences",
+   "tileSummary": "From a last-minute table to a whole event, booked and run",
+   "title": "Events & Experiences"
+  }
+ ],
+ "settings": {
+  "_id": "siteSettings",
+  "_updatedAt": "2026-11-19T20:06:23Z",
+  "description": "Your person on the ground in Nigeria. Whether you live in Lagos or abroad, tell us what needs doing and we’ll get it sorted.",
+  "email": "hello@sortedbyus.com",
+  "hours": "Monday to Saturday, 8am to 8pm (WAT)",
+  "whatsappDisplay": "+234 800 000 0000",
+  "whatsappNumber": "2348000000000"
+ }
+}

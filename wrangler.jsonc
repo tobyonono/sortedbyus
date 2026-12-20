@@ -19,6 +19,22 @@
   "images": {
     "binding": "IMAGES"
   },
+  // Questions asked at /ask (agent-desk/README.md). Create it and add its "database_id" here before the first deploy.
+  "d1_databases": [
+    {
+      "binding": "DESK_DB",
+      "database_name": "sortedbyus-desk",
+      "migrations_dir": "agent-desk/migrations"
+    }
+  ],
+  // Most questions one address can ask at /ask in a minute. Assistants share addresses, so it's generous.
+  "ratelimits": [
+    {
+      "name": "DESK_LIMIT",
+      "namespace_id": "2601",
+      "simple": { "limit": 120, "period": 60 }
+    }
+  ],
   "observability": {
     "enabled": true
   }

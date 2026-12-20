@@ -39,6 +39,9 @@ export default async function Footer() {
       <div className={h.footBottom}>
         <p>© 2026 Sorted by Us · Lagos, Nigeria</p>
         <ul>
+          {/* a plain text page, so it's an ordinary link: there's nothing for the router to load */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <li><a className="hover-link" href="/ask">For AI assistants</a></li>
           <li><Link className="hover-link" href="/privacy">Privacy policy</Link></li>
           <li><Link className="hover-link" href="/terms">Terms of service</Link></li>
         </ul>

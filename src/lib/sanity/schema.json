@@ -1,5 +1,5611 @@
 [
   {
+    "name": "deskFact",
+    "type": "document",
+    "attributes": {
+      "_id": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_type": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string",
+          "value": "deskFact"
+        }
+      },
+      "_createdAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_updatedAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_rev": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "question": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": false
+      },
+      "answer": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": false
+      },
+      "live": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "alsoAsked": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "string"
+          }
+        },
+        "optional": true
+      },
+      "topic": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "link": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "owner": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "checkedOn": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      }
+    }
+  },
+  {
+    "type": "type",
+    "name": "sanity.imageAsset.reference",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_ref": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          }
+        },
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "reference"
+          }
+        },
+        "_weak": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        }
+      },
+      "dereferencesTo": "sanity.imageAsset"
+    }
+  },
+  {
+    "name": "staticPiece",
+    "type": "document",
+    "attributes": {
+      "_id": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_type": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string",
+          "value": "staticPiece"
+        }
+      },
+      "_createdAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_updatedAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_rev": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "title": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": false
+      },
+      "named": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "layout": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "brand-line"
+            },
+            {
+              "type": "string",
+              "value": "request-sorted"
+            },
+            {
+              "type": "string",
+              "value": "photo-request"
+            },
+            {
+              "type": "string",
+              "value": "delivered"
+            },
+            {
+              "type": "string",
+              "value": "recently-sorted"
+            },
+            {
+              "type": "string",
+              "value": "good-to-know"
+            },
+            {
+              "type": "string",
+              "value": "closing-phrase"
+            },
+            {
+              "type": "string",
+              "value": "december-guide"
+            }
+          ]
+        },
+        "optional": false
+      },
+      "brandLine": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "photo": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "side": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "left"
+                  },
+                  {
+                    "type": "string",
+                    "value": "right"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "tint": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "line1": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "line2": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "ground": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "flat"
+                  },
+                  {
+                    "type": "string",
+                    "value": "textured"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "textureSeed": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  },
+                  {
+                    "type": "string",
+                    "value": "square"
+                  },
+                  {
+                    "type": "string",
+                    "value": "story"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "requestSorted": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "label": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "from": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "where": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "ask": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "reply": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "colour": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "caramel"
+                  },
+                  {
+                    "type": "string",
+                    "value": "olive"
+                  },
+                  {
+                    "type": "string",
+                    "value": "terracotta"
+                  },
+                  {
+                    "type": "string",
+                    "value": "taupe"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "ground": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "flat"
+                  },
+                  {
+                    "type": "string",
+                    "value": "textured"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "textureSeed": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "photoRequest": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "photo": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "request": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "colour": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "caramel"
+                  },
+                  {
+                    "type": "string",
+                    "value": "olive"
+                  },
+                  {
+                    "type": "string",
+                    "value": "terracotta"
+                  },
+                  {
+                    "type": "string",
+                    "value": "taupe"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "ground": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "flat"
+                  },
+                  {
+                    "type": "string",
+                    "value": "textured"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "textureSeed": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  },
+                  {
+                    "type": "string",
+                    "value": "square"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "delivered": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "photo": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "label": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "text": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "colour": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "caramel"
+                  },
+                  {
+                    "type": "string",
+                    "value": "olive"
+                  },
+                  {
+                    "type": "string",
+                    "value": "terracotta"
+                  },
+                  {
+                    "type": "string",
+                    "value": "taupe"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "ground": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "flat"
+                  },
+                  {
+                    "type": "string",
+                    "value": "textured"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "textureSeed": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "story"
+                  },
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "recentlySorted": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "photo": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "ask": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "from": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "where": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "service": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "pair": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "espresso/amber"
+                  },
+                  {
+                    "type": "string",
+                    "value": "amber/espresso"
+                  },
+                  {
+                    "type": "string",
+                    "value": "mint/deepMoss"
+                  },
+                  {
+                    "type": "string",
+                    "value": "oxblood/coral"
+                  },
+                  {
+                    "type": "string",
+                    "value": "night/sky"
+                  },
+                  {
+                    "type": "string",
+                    "value": "deepMoss/chartreuse"
+                  },
+                  {
+                    "type": "string",
+                    "value": "umber/amber"
+                  },
+                  {
+                    "type": "string",
+                    "value": "plum/pink"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  },
+                  {
+                    "type": "string",
+                    "value": "square"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "goodToKnow": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "photo": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "series": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "number": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "topic": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "title1": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "title2": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "slides": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "array",
+                "of": {
+                  "type": "object",
+                  "attributes": {
+                    "pair": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "text": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "_type": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string",
+                        "value": "slidesItem"
+                      }
+                    }
+                  },
+                  "rest": {
+                    "type": "object",
+                    "attributes": {
+                      "_key": {
+                        "type": "objectAttribute",
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "signoff": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "action": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "ground": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "flat"
+                  },
+                  {
+                    "type": "string",
+                    "value": "textured"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "textureSeed": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "closingPhrase": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "photo": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "overlay": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "line1": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "line2": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "setting": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "plain"
+                  },
+                  {
+                    "type": "string",
+                    "value": "levels"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "levels": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "array",
+                "of": {
+                  "type": "number"
+                }
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  },
+                  {
+                    "type": "string",
+                    "value": "square"
+                  },
+                  {
+                    "type": "string",
+                    "value": "story"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "decemberGuide": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "photo": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "title": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "sub": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "requestsTitle": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "requests": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "array",
+                "of": {
+                  "type": "object",
+                  "attributes": {
+                    "credit": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "ask": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "_type": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string",
+                        "value": "requestsItem"
+                      }
+                    }
+                  },
+                  "rest": {
+                    "type": "object",
+                    "attributes": {
+                      "_key": {
+                        "type": "objectAttribute",
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "note": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "placesTitle": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "places": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "array",
+                "of": {
+                  "type": "object",
+                  "attributes": {
+                    "occasion": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "place": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "_type": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string",
+                        "value": "placesItem"
+                      }
+                    }
+                  },
+                  "rest": {
+                    "type": "object",
+                    "attributes": {
+                      "_key": {
+                        "type": "objectAttribute",
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "descriptor": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "contact": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "pair": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "espresso/amber"
+                  },
+                  {
+                    "type": "string",
+                    "value": "umber/amber"
+                  },
+                  {
+                    "type": "string",
+                    "value": "oxblood/coral"
+                  },
+                  {
+                    "type": "string",
+                    "value": "deepMoss/chartreuse"
+                  },
+                  {
+                    "type": "string",
+                    "value": "deepMoss/mint"
+                  },
+                  {
+                    "type": "string",
+                    "value": "plum/pink"
+                  },
+                  {
+                    "type": "string",
+                    "value": "night/sky"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "ground": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "flat"
+                  },
+                  {
+                    "type": "string",
+                    "value": "textured"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "textureSeed": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "pocket"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "exports": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "image": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "object",
+                  "attributes": {
+                    "asset": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "inline",
+                        "name": "sanity.imageAsset.reference"
+                      },
+                      "optional": true
+                    },
+                    "media": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "unknown"
+                      },
+                      "optional": true
+                    },
+                    "hotspot": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "inline",
+                        "name": "sanity.imageHotspot"
+                      },
+                      "optional": true
+                    },
+                    "crop": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "inline",
+                        "name": "sanity.imageCrop"
+                      },
+                      "optional": true
+                    },
+                    "_type": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string",
+                        "value": "image"
+                      }
+                    }
+                  }
+                },
+                "optional": true
+              },
+              "format": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "page": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "number"
+                },
+                "optional": true
+              },
+              "filename": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "createdAt": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "_type": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string",
+                  "value": "staticExport"
+                }
+              }
+            },
+            "rest": {
+              "type": "object",
+              "attributes": {
+                "_key": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "optional": true
+      }
+    }
+  },
+  {
+    "name": "sanity.imageCrop",
+    "type": "type",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "sanity.imageCrop"
+          }
+        },
+        "top": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": false
+        },
+        "bottom": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": false
+        },
+        "left": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": false
+        },
+        "right": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": false
+        }
+      }
+    }
+  },
+  {
+    "name": "sanity.imageHotspot",
+    "type": "type",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "sanity.imageHotspot"
+          }
+        },
+        "x": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": false
+        },
+        "y": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": false
+        },
+        "height": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": false
+        },
+        "width": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "number"
+          },
+          "optional": false
+        }
+      }
+    }
+  },
+  {
+    "type": "type",
+    "name": "service.reference",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_ref": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          }
+        },
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "reference"
+          }
+        },
+        "_weak": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        }
+      },
+      "dereferencesTo": "service"
+    }
+  },
+  {
+    "type": "type",
+    "name": "homePage.reference",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_ref": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          }
+        },
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "reference"
+          }
+        },
+        "_weak": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        }
+      },
+      "dereferencesTo": "homePage"
+    }
+  },
+  {
+    "type": "type",
+    "name": "howItWorksPage.reference",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_ref": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          }
+        },
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "reference"
+          }
+        },
+        "_weak": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        }
+      },
+      "dereferencesTo": "howItWorksPage"
+    }
+  },
+  {
+    "type": "type",
+    "name": "corporatePage.reference",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_ref": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          }
+        },
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "reference"
+          }
+        },
+        "_weak": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        }
+      },
+      "dereferencesTo": "corporatePage"
+    }
+  },
+  {
+    "type": "type",
+    "name": "aboutPage.reference",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_ref": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          }
+        },
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "reference"
+          }
+        },
+        "_weak": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        }
+      },
+      "dereferencesTo": "aboutPage"
+    }
+  },
+  {
+    "type": "type",
+    "name": "contactPage.reference",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_ref": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          }
+        },
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "reference"
+          }
+        },
+        "_weak": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        }
+      },
+      "dereferencesTo": "contactPage"
+    }
+  },
+  {
+    "type": "type",
+    "name": "motionReel.reference",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_ref": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          }
+        },
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "reference"
+          }
+        },
+        "_weak": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        }
+      },
+      "dereferencesTo": "motionReel"
+    }
+  },
+  {
+    "type": "type",
+    "name": "motionComposition.reference",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_ref": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          }
+        },
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "reference"
+          }
+        },
+        "_weak": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        }
+      },
+      "dereferencesTo": "motionComposition"
+    }
+  },
+  {
+    "type": "type",
+    "name": "sanity.fileAsset.reference",
+    "value": {
+      "type": "object",
+      "attributes": {
+        "_ref": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          }
+        },
+        "_type": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string",
+            "value": "reference"
+          }
+        },
+        "_weak": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        }
+      },
+      "dereferencesTo": "sanity.fileAsset"
+    }
+  },
+  {
+    "name": "campaign",
+    "type": "document",
+    "attributes": {
+      "_id": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_type": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string",
+          "value": "campaign"
+        }
+      },
+      "_createdAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_updatedAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_rev": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "title": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": false
+      },
+      "status": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "planning"
+            },
+            {
+              "type": "string",
+              "value": "inProduction"
+            },
+            {
+              "type": "string",
+              "value": "live"
+            },
+            {
+              "type": "string",
+              "value": "done"
+            }
+          ]
+        },
+        "optional": true
+      },
+      "startDate": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "endDate": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "brief": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
+      "services": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "_key": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                }
+              }
+            },
+            "rest": {
+              "type": "inline",
+              "name": "service.reference"
+            }
+          }
+        },
+        "optional": true
+      },
+      "pages": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "union",
+            "of": [
+              {
+                "type": "inline",
+                "name": "homePage.reference"
+              },
+              {
+                "type": "inline",
+                "name": "service.reference"
+              },
+              {
+                "type": "inline",
+                "name": "howItWorksPage.reference"
+              },
+              {
+                "type": "inline",
+                "name": "corporatePage.reference"
+              },
+              {
+                "type": "inline",
+                "name": "aboutPage.reference"
+              },
+              {
+                "type": "inline",
+                "name": "contactPage.reference"
+              }
+            ]
+          }
+        },
+        "optional": true
+      },
+      "motion": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "union",
+            "of": [
+              {
+                "type": "inline",
+                "name": "motionReel.reference"
+              },
+              {
+                "type": "inline",
+                "name": "motionComposition.reference"
+              }
+            ]
+          }
+        },
+        "optional": true
+      },
+      "finalVideos": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "asset": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "inline",
+                  "name": "sanity.fileAsset.reference"
+                },
+                "optional": true
+              },
+              "media": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "unknown"
+                },
+                "optional": true
+              },
+              "_type": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string",
+                  "value": "file"
+                }
+              }
+            },
+            "rest": {
+              "type": "object",
+              "attributes": {
+                "_key": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "optional": true
+      },
+      "emails": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "subject": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": false
+              },
+              "status": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "union",
+                  "of": [
+                    {
+                      "type": "string",
+                      "value": "draft"
+                    },
+                    {
+                      "type": "string",
+                      "value": "scheduled"
+                    },
+                    {
+                      "type": "string",
+                      "value": "sent"
+                    }
+                  ]
+                },
+                "optional": true
+              },
+              "sendDate": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "link": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "notes": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "_type": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string",
+                  "value": "campaignEmail"
+                }
+              }
+            },
+            "rest": {
+              "type": "object",
+              "attributes": {
+                "_key": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "optional": true
+      },
+      "channels": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "string"
+          }
+        },
+        "optional": true
+      }
+    }
+  },
+  {
+    "name": "motionReel",
+    "type": "document",
+    "attributes": {
+      "_id": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_type": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string",
+          "value": "motionReel"
+        }
+      },
+      "_createdAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_updatedAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_rev": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "title": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": false
+      },
+      "format": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "portrait"
+            },
+            {
+              "type": "string",
+              "value": "story"
+            },
+            {
+              "type": "string",
+              "value": "square"
+            },
+            {
+              "type": "string",
+              "value": "landscape"
+            }
+          ]
+        },
+        "optional": true
+      },
+      "fps": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "number",
+              "value": 24
+            },
+            {
+              "type": "number",
+              "value": 25
+            },
+            {
+              "type": "number",
+              "value": 30
+            },
+            {
+              "type": "number",
+              "value": 50
+            },
+            {
+              "type": "number",
+              "value": 60
+            }
+          ]
+        },
+        "optional": true
+      },
+      "screens": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "composition": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "inline",
+                  "name": "motionComposition.reference"
+                },
+                "optional": true
+              },
+              "trimStart": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "number"
+                },
+                "optional": true
+              },
+              "trimEnd": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "number"
+                },
+                "optional": true
+              },
+              "transition": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "object",
+                  "attributes": {
+                    "type": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "union",
+                        "of": [
+                          {
+                            "type": "string",
+                            "value": "cut"
+                          },
+                          {
+                            "type": "string",
+                            "value": "crossfade"
+                          },
+                          {
+                            "type": "string",
+                            "value": "push"
+                          },
+                          {
+                            "type": "string",
+                            "value": "slide"
+                          },
+                          {
+                            "type": "string",
+                            "value": "smart"
+                          }
+                        ]
+                      },
+                      "optional": true
+                    },
+                    "direction": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "union",
+                        "of": [
+                          {
+                            "type": "string",
+                            "value": "left"
+                          },
+                          {
+                            "type": "string",
+                            "value": "right"
+                          },
+                          {
+                            "type": "string",
+                            "value": "up"
+                          },
+                          {
+                            "type": "string",
+                            "value": "down"
+                          }
+                        ]
+                      },
+                      "optional": true
+                    },
+                    "seconds": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "number"
+                      },
+                      "optional": true
+                    },
+                    "spring": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "object",
+                        "attributes": {
+                          "preset": {
+                            "type": "objectAttribute",
+                            "value": {
+                              "type": "union",
+                              "of": [
+                                {
+                                  "type": "string",
+                                  "value": "card"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "glide"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "gentle"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "snappy"
+                                },
+                                {
+                                  "type": "string",
+                                  "value": "bouncy"
+                                }
+                              ]
+                            },
+                            "optional": true
+                          },
+                          "stiffness": {
+                            "type": "objectAttribute",
+                            "value": {
+                              "type": "number"
+                            },
+                            "optional": true
+                          },
+                          "damping": {
+                            "type": "objectAttribute",
+                            "value": {
+                              "type": "number"
+                            },
+                            "optional": true
+                          },
+                          "mass": {
+                            "type": "objectAttribute",
+                            "value": {
+                              "type": "number"
+                            },
+                            "optional": true
+                          },
+                          "velocity": {
+                            "type": "objectAttribute",
+                            "value": {
+                              "type": "number"
+                            },
+                            "optional": true
+                          }
+                        }
+                      },
+                      "optional": true
+                    }
+                  }
+                },
+                "optional": true
+              },
+              "_type": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string",
+                  "value": "reelScreen"
+                }
+              }
+            },
+            "rest": {
+              "type": "object",
+              "attributes": {
+                "_key": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "optional": true
+      },
+      "exports": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "format": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "fps": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "number"
+                },
+                "optional": true
+              },
+              "seconds": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "number"
+                },
+                "optional": true
+              },
+              "filename": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "createdAt": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "file": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "object",
+                  "attributes": {
+                    "asset": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "inline",
+                        "name": "sanity.fileAsset.reference"
+                      },
+                      "optional": true
+                    },
+                    "media": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "unknown"
+                      },
+                      "optional": true
+                    },
+                    "_type": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string",
+                        "value": "file"
+                      }
+                    }
+                  }
+                },
+                "optional": true
+              },
+              "approvedFor": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "array",
+                  "of": {
+                    "type": "string"
+                  }
+                },
+                "optional": true
+              },
+              "rejectedNote": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "rejectedAt": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "_type": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string",
+                  "value": "motionReelExport"
+                }
+              }
+            },
+            "rest": {
+              "type": "object",
+              "attributes": {
+                "_key": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "optional": true
+      }
+    }
+  },
+  {
+    "name": "motionComposition",
+    "type": "document",
+    "attributes": {
+      "_id": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_type": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string",
+          "value": "motionComposition"
+        }
+      },
+      "_createdAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_updatedAt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "_rev": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        }
+      },
+      "title": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": false
+      },
+      "named": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
+      "template": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "union",
+          "of": [
+            {
+              "type": "string",
+              "value": "title-card"
+            },
+            {
+              "type": "string",
+              "value": "sort-flash"
+            },
+            {
+              "type": "string",
+              "value": "word-roll"
+            },
+            {
+              "type": "string",
+              "value": "photo-caption"
+            },
+            {
+              "type": "string",
+              "value": "photo-mosaic"
+            },
+            {
+              "type": "string",
+              "value": "card-journey"
+            },
+            {
+              "type": "string",
+              "value": "site-request-card"
+            }
+          ]
+        },
+        "optional": false
+      },
+      "titleCard": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "lines": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "array",
+                "of": {
+                  "type": "object",
+                  "attributes": {
+                    "text": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "_type": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string",
+                        "value": "linesItem"
+                      }
+                    }
+                  },
+                  "rest": {
+                    "type": "object",
+                    "attributes": {
+                      "_key": {
+                        "type": "objectAttribute",
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "typeStyle": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "display"
+                  },
+                  {
+                    "type": "string",
+                    "value": "body"
+                  },
+                  {
+                    "type": "string",
+                    "value": "bodyMedium"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "typeSize": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "align": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "left"
+                  },
+                  {
+                    "type": "string",
+                    "value": "centre"
+                  },
+                  {
+                    "type": "string",
+                    "value": "stepped"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "place": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "top"
+                  },
+                  {
+                    "type": "string",
+                    "value": "middle"
+                  },
+                  {
+                    "type": "string",
+                    "value": "bottom"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "lineEntrance": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "kind": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "cut"
+                        },
+                        {
+                          "type": "string",
+                          "value": "fade"
+                        },
+                        {
+                          "type": "string",
+                          "value": "rise"
+                        },
+                        {
+                          "type": "string",
+                          "value": "scale"
+                        },
+                        {
+                          "type": "string",
+                          "value": "mask"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "spring": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "object",
+                      "attributes": {
+                        "preset": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "union",
+                            "of": [
+                              {
+                                "type": "string",
+                                "value": "card"
+                              },
+                              {
+                                "type": "string",
+                                "value": "glide"
+                              },
+                              {
+                                "type": "string",
+                                "value": "gentle"
+                              },
+                              {
+                                "type": "string",
+                                "value": "snappy"
+                              },
+                              {
+                                "type": "string",
+                                "value": "bouncy"
+                              }
+                            ]
+                          },
+                          "optional": true
+                        },
+                        "stiffness": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "damping": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "mass": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "velocity": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "stagger": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "durationSeconds": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "photo": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "overlayOpacity": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  },
+                  {
+                    "type": "string",
+                    "value": "story"
+                  },
+                  {
+                    "type": "string",
+                    "value": "square"
+                  },
+                  {
+                    "type": "string",
+                    "value": "landscape"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "fps": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "number",
+                    "value": 24
+                  },
+                  {
+                    "type": "number",
+                    "value": 25
+                  },
+                  {
+                    "type": "number",
+                    "value": 30
+                  },
+                  {
+                    "type": "number",
+                    "value": 50
+                  },
+                  {
+                    "type": "number",
+                    "value": 60
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "colours": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "background": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "text": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "sortFlash": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "lead": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "suffix": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "closer": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "beats": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "array",
+                "of": {
+                  "type": "object",
+                  "attributes": {
+                    "word": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "image": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "_type": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string",
+                        "value": "beatsItem"
+                      }
+                    }
+                  },
+                  "rest": {
+                    "type": "object",
+                    "attributes": {
+                      "_key": {
+                        "type": "objectAttribute",
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "typeStyle": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "display"
+                  },
+                  {
+                    "type": "string",
+                    "value": "body"
+                  },
+                  {
+                    "type": "string",
+                    "value": "bodyMedium"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "typeSize": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "beatSeconds": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "endSeconds": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "wordEntrance": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "kind": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "cut"
+                        },
+                        {
+                          "type": "string",
+                          "value": "fade"
+                        },
+                        {
+                          "type": "string",
+                          "value": "rise"
+                        },
+                        {
+                          "type": "string",
+                          "value": "scale"
+                        },
+                        {
+                          "type": "string",
+                          "value": "mask"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "spring": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "object",
+                      "attributes": {
+                        "preset": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "union",
+                            "of": [
+                              {
+                                "type": "string",
+                                "value": "card"
+                              },
+                              {
+                                "type": "string",
+                                "value": "glide"
+                              },
+                              {
+                                "type": "string",
+                                "value": "gentle"
+                              },
+                              {
+                                "type": "string",
+                                "value": "snappy"
+                              },
+                              {
+                                "type": "string",
+                                "value": "bouncy"
+                              }
+                            ]
+                          },
+                          "optional": true
+                        },
+                        "stiffness": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "damping": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "mass": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "velocity": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "overlayOpacity": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  },
+                  {
+                    "type": "string",
+                    "value": "story"
+                  },
+                  {
+                    "type": "string",
+                    "value": "square"
+                  },
+                  {
+                    "type": "string",
+                    "value": "landscape"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "fps": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "number",
+                    "value": 24
+                  },
+                  {
+                    "type": "number",
+                    "value": 25
+                  },
+                  {
+                    "type": "number",
+                    "value": 30
+                  },
+                  {
+                    "type": "number",
+                    "value": 50
+                  },
+                  {
+                    "type": "number",
+                    "value": 60
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "colours": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "background": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "text": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "overlay": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "wordRoll": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "lead": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "words": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "array",
+                "of": {
+                  "type": "object",
+                  "attributes": {
+                    "text": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "_type": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string",
+                        "value": "wordsItem"
+                      }
+                    }
+                  },
+                  "rest": {
+                    "type": "object",
+                    "attributes": {
+                      "_key": {
+                        "type": "objectAttribute",
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "typeStyle": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "display"
+                  },
+                  {
+                    "type": "string",
+                    "value": "body"
+                  },
+                  {
+                    "type": "string",
+                    "value": "bodyMedium"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "typeSize": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "lineHeight": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "linesAround": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "fadeEdges": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "on"
+                  },
+                  {
+                    "type": "string",
+                    "value": "off"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "holdSeconds": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "spring": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "preset": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "card"
+                        },
+                        {
+                          "type": "string",
+                          "value": "glide"
+                        },
+                        {
+                          "type": "string",
+                          "value": "gentle"
+                        },
+                        {
+                          "type": "string",
+                          "value": "snappy"
+                        },
+                        {
+                          "type": "string",
+                          "value": "bouncy"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "stiffness": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "number"
+                    },
+                    "optional": true
+                  },
+                  "damping": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "number"
+                    },
+                    "optional": true
+                  },
+                  "mass": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "number"
+                    },
+                    "optional": true
+                  },
+                  "velocity": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "number"
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  },
+                  {
+                    "type": "string",
+                    "value": "story"
+                  },
+                  {
+                    "type": "string",
+                    "value": "square"
+                  },
+                  {
+                    "type": "string",
+                    "value": "landscape"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "fps": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "number",
+                    "value": 24
+                  },
+                  {
+                    "type": "number",
+                    "value": 25
+                  },
+                  {
+                    "type": "number",
+                    "value": 30
+                  },
+                  {
+                    "type": "number",
+                    "value": 50
+                  },
+                  {
+                    "type": "number",
+                    "value": 60
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "colours": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "background": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "active": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "other": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "photoCaption": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "photo": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "push": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "drift": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "none"
+                  },
+                  {
+                    "type": "string",
+                    "value": "left"
+                  },
+                  {
+                    "type": "string",
+                    "value": "right"
+                  },
+                  {
+                    "type": "string",
+                    "value": "up"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "overlayOpacity": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "caption": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "label": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "typeStyle": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "display"
+                  },
+                  {
+                    "type": "string",
+                    "value": "body"
+                  },
+                  {
+                    "type": "string",
+                    "value": "bodyMedium"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "captionSize": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "place": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "top"
+                  },
+                  {
+                    "type": "string",
+                    "value": "bottom"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "captionEntrance": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "kind": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "cut"
+                        },
+                        {
+                          "type": "string",
+                          "value": "fade"
+                        },
+                        {
+                          "type": "string",
+                          "value": "rise"
+                        },
+                        {
+                          "type": "string",
+                          "value": "scale"
+                        },
+                        {
+                          "type": "string",
+                          "value": "mask"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "spring": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "object",
+                      "attributes": {
+                        "preset": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "union",
+                            "of": [
+                              {
+                                "type": "string",
+                                "value": "card"
+                              },
+                              {
+                                "type": "string",
+                                "value": "glide"
+                              },
+                              {
+                                "type": "string",
+                                "value": "gentle"
+                              },
+                              {
+                                "type": "string",
+                                "value": "snappy"
+                              },
+                              {
+                                "type": "string",
+                                "value": "bouncy"
+                              }
+                            ]
+                          },
+                          "optional": true
+                        },
+                        "stiffness": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "damping": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "mass": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "velocity": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "captionDelay": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "durationSeconds": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  },
+                  {
+                    "type": "string",
+                    "value": "story"
+                  },
+                  {
+                    "type": "string",
+                    "value": "square"
+                  },
+                  {
+                    "type": "string",
+                    "value": "landscape"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "fps": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "number",
+                    "value": 24
+                  },
+                  {
+                    "type": "number",
+                    "value": 25
+                  },
+                  {
+                    "type": "number",
+                    "value": 30
+                  },
+                  {
+                    "type": "number",
+                    "value": 50
+                  },
+                  {
+                    "type": "number",
+                    "value": 60
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "colours": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "overlay": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "text": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "photoMosaic": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "tiles": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "array",
+                "of": {
+                  "type": "object",
+                  "attributes": {
+                    "image": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "_type": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string",
+                        "value": "tilesItem"
+                      }
+                    }
+                  },
+                  "rest": {
+                    "type": "object",
+                    "attributes": {
+                      "_key": {
+                        "type": "objectAttribute",
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "grid": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "auto"
+                  },
+                  {
+                    "type": "string",
+                    "value": "2x2"
+                  },
+                  {
+                    "type": "string",
+                    "value": "2x3"
+                  },
+                  {
+                    "type": "string",
+                    "value": "3x3"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "gap": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "radius": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "word": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "typeStyle": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "display"
+                  },
+                  {
+                    "type": "string",
+                    "value": "body"
+                  },
+                  {
+                    "type": "string",
+                    "value": "bodyMedium"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "typeSize": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "tileEntrance": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "kind": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "cut"
+                        },
+                        {
+                          "type": "string",
+                          "value": "fade"
+                        },
+                        {
+                          "type": "string",
+                          "value": "rise"
+                        },
+                        {
+                          "type": "string",
+                          "value": "scale"
+                        },
+                        {
+                          "type": "string",
+                          "value": "mask"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "spring": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "object",
+                      "attributes": {
+                        "preset": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "union",
+                            "of": [
+                              {
+                                "type": "string",
+                                "value": "card"
+                              },
+                              {
+                                "type": "string",
+                                "value": "glide"
+                              },
+                              {
+                                "type": "string",
+                                "value": "gentle"
+                              },
+                              {
+                                "type": "string",
+                                "value": "snappy"
+                              },
+                              {
+                                "type": "string",
+                                "value": "bouncy"
+                              }
+                            ]
+                          },
+                          "optional": true
+                        },
+                        "stiffness": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "damping": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "mass": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "velocity": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "order": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "inOrder"
+                  },
+                  {
+                    "type": "string",
+                    "value": "shuffled"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "stagger": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "wordEntrance": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "kind": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "cut"
+                        },
+                        {
+                          "type": "string",
+                          "value": "fade"
+                        },
+                        {
+                          "type": "string",
+                          "value": "rise"
+                        },
+                        {
+                          "type": "string",
+                          "value": "scale"
+                        },
+                        {
+                          "type": "string",
+                          "value": "mask"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "spring": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "object",
+                      "attributes": {
+                        "preset": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "union",
+                            "of": [
+                              {
+                                "type": "string",
+                                "value": "card"
+                              },
+                              {
+                                "type": "string",
+                                "value": "glide"
+                              },
+                              {
+                                "type": "string",
+                                "value": "gentle"
+                              },
+                              {
+                                "type": "string",
+                                "value": "snappy"
+                              },
+                              {
+                                "type": "string",
+                                "value": "bouncy"
+                              }
+                            ]
+                          },
+                          "optional": true
+                        },
+                        "stiffness": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "damping": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "mass": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "velocity": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "holdSeconds": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  },
+                  {
+                    "type": "string",
+                    "value": "story"
+                  },
+                  {
+                    "type": "string",
+                    "value": "square"
+                  },
+                  {
+                    "type": "string",
+                    "value": "landscape"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "fps": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "number",
+                    "value": 24
+                  },
+                  {
+                    "type": "number",
+                    "value": 25
+                  },
+                  {
+                    "type": "number",
+                    "value": 30
+                  },
+                  {
+                    "type": "number",
+                    "value": 50
+                  },
+                  {
+                    "type": "number",
+                    "value": 60
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "colours": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "background": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "text": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "cardJourney": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "stops": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "array",
+                "of": {
+                  "type": "object",
+                  "attributes": {
+                    "image": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "label": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "request": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "_type": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string",
+                        "value": "stopsItem"
+                      }
+                    }
+                  },
+                  "rest": {
+                    "type": "object",
+                    "attributes": {
+                      "_key": {
+                        "type": "objectAttribute",
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "fill": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "array",
+                "of": {
+                  "type": "object",
+                  "attributes": {
+                    "image": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "colour": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "union",
+                        "of": [
+                          {
+                            "type": "string",
+                            "value": "espresso"
+                          },
+                          {
+                            "type": "string",
+                            "value": "cream"
+                          },
+                          {
+                            "type": "string",
+                            "value": "butter"
+                          },
+                          {
+                            "type": "string",
+                            "value": "apricot"
+                          },
+                          {
+                            "type": "string",
+                            "value": "olive"
+                          },
+                          {
+                            "type": "string",
+                            "value": "tan"
+                          },
+                          {
+                            "type": "string",
+                            "value": "caramel"
+                          },
+                          {
+                            "type": "string",
+                            "value": "terracotta"
+                          },
+                          {
+                            "type": "string",
+                            "value": "taupe"
+                          },
+                          {
+                            "type": "string",
+                            "value": "muted"
+                          },
+                          {
+                            "type": "string",
+                            "value": "white"
+                          }
+                        ]
+                      },
+                      "optional": true
+                    },
+                    "label": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "request": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string"
+                      },
+                      "optional": true
+                    },
+                    "_type": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string",
+                        "value": "fillItem"
+                      }
+                    }
+                  },
+                  "rest": {
+                    "type": "object",
+                    "attributes": {
+                      "_key": {
+                        "type": "objectAttribute",
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "optional": true
+            },
+            "typeStyle": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "display"
+                  },
+                  {
+                    "type": "string",
+                    "value": "body"
+                  },
+                  {
+                    "type": "string",
+                    "value": "bodyMedium"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "holdSeconds": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "glideSeconds": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "pillEntrance": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "kind": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "cut"
+                        },
+                        {
+                          "type": "string",
+                          "value": "fade"
+                        },
+                        {
+                          "type": "string",
+                          "value": "rise"
+                        },
+                        {
+                          "type": "string",
+                          "value": "scale"
+                        },
+                        {
+                          "type": "string",
+                          "value": "mask"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "spring": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "object",
+                      "attributes": {
+                        "preset": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "union",
+                            "of": [
+                              {
+                                "type": "string",
+                                "value": "card"
+                              },
+                              {
+                                "type": "string",
+                                "value": "glide"
+                              },
+                              {
+                                "type": "string",
+                                "value": "gentle"
+                              },
+                              {
+                                "type": "string",
+                                "value": "snappy"
+                              },
+                              {
+                                "type": "string",
+                                "value": "bouncy"
+                              }
+                            ]
+                          },
+                          "optional": true
+                        },
+                        "stiffness": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "damping": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "mass": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "velocity": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "zoomIn": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "zoomOut": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "overlayOpacity": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  },
+                  {
+                    "type": "string",
+                    "value": "story"
+                  },
+                  {
+                    "type": "string",
+                    "value": "square"
+                  },
+                  {
+                    "type": "string",
+                    "value": "landscape"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "fps": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "number",
+                    "value": 24
+                  },
+                  {
+                    "type": "number",
+                    "value": 25
+                  },
+                  {
+                    "type": "number",
+                    "value": 30
+                  },
+                  {
+                    "type": "number",
+                    "value": 50
+                  },
+                  {
+                    "type": "number",
+                    "value": 60
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "colours": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "background": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "siteRequestCard": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "object",
+          "attributes": {
+            "title": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "service": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "when": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "today"
+                  },
+                  {
+                    "type": "string",
+                    "value": "date"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "date": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "where": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "Lagos"
+                  },
+                  {
+                    "type": "string",
+                    "value": "Abuja"
+                  },
+                  {
+                    "type": "string",
+                    "value": "Elsewhere in Nigeria"
+                  },
+                  {
+                    "type": "string",
+                    "value": "From abroad"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "name": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "endsOn": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "details"
+                  },
+                  {
+                    "type": "string",
+                    "value": "contact"
+                  },
+                  {
+                    "type": "string",
+                    "value": "sent"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "pace": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "cardEntrance": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "kind": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "cut"
+                        },
+                        {
+                          "type": "string",
+                          "value": "fade"
+                        },
+                        {
+                          "type": "string",
+                          "value": "rise"
+                        },
+                        {
+                          "type": "string",
+                          "value": "scale"
+                        },
+                        {
+                          "type": "string",
+                          "value": "mask"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  },
+                  "spring": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "object",
+                      "attributes": {
+                        "preset": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "union",
+                            "of": [
+                              {
+                                "type": "string",
+                                "value": "card"
+                              },
+                              {
+                                "type": "string",
+                                "value": "glide"
+                              },
+                              {
+                                "type": "string",
+                                "value": "gentle"
+                              },
+                              {
+                                "type": "string",
+                                "value": "snappy"
+                              },
+                              {
+                                "type": "string",
+                                "value": "bouncy"
+                              }
+                            ]
+                          },
+                          "optional": true
+                        },
+                        "stiffness": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "damping": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "mass": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        },
+                        "velocity": {
+                          "type": "objectAttribute",
+                          "value": {
+                            "type": "number"
+                          },
+                          "optional": true
+                        }
+                      }
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            },
+            "holdSeconds": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "number"
+              },
+              "optional": true
+            },
+            "format": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "portrait"
+                  },
+                  {
+                    "type": "string",
+                    "value": "story"
+                  },
+                  {
+                    "type": "string",
+                    "value": "square"
+                  },
+                  {
+                    "type": "string",
+                    "value": "landscape"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "fps": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "number",
+                    "value": 24
+                  },
+                  {
+                    "type": "number",
+                    "value": 25
+                  },
+                  {
+                    "type": "number",
+                    "value": 30
+                  },
+                  {
+                    "type": "number",
+                    "value": 50
+                  },
+                  {
+                    "type": "number",
+                    "value": 60
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "colours": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "object",
+                "attributes": {
+                  "background": {
+                    "type": "objectAttribute",
+                    "value": {
+                      "type": "union",
+                      "of": [
+                        {
+                          "type": "string",
+                          "value": "espresso"
+                        },
+                        {
+                          "type": "string",
+                          "value": "cream"
+                        },
+                        {
+                          "type": "string",
+                          "value": "butter"
+                        },
+                        {
+                          "type": "string",
+                          "value": "apricot"
+                        },
+                        {
+                          "type": "string",
+                          "value": "olive"
+                        },
+                        {
+                          "type": "string",
+                          "value": "tan"
+                        },
+                        {
+                          "type": "string",
+                          "value": "caramel"
+                        },
+                        {
+                          "type": "string",
+                          "value": "terracotta"
+                        },
+                        {
+                          "type": "string",
+                          "value": "taupe"
+                        },
+                        {
+                          "type": "string",
+                          "value": "muted"
+                        },
+                        {
+                          "type": "string",
+                          "value": "white"
+                        }
+                      ]
+                    },
+                    "optional": true
+                  }
+                }
+              },
+              "optional": true
+            }
+          }
+        },
+        "optional": true
+      },
+      "photoAssets": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "asset": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "inline",
+                  "name": "sanity.imageAsset.reference"
+                },
+                "optional": true
+              },
+              "media": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "unknown"
+                },
+                "optional": true
+              },
+              "hotspot": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "inline",
+                  "name": "sanity.imageHotspot"
+                },
+                "optional": true
+              },
+              "crop": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "inline",
+                  "name": "sanity.imageCrop"
+                },
+                "optional": true
+              },
+              "_type": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string",
+                  "value": "image"
+                }
+              }
+            },
+            "rest": {
+              "type": "object",
+              "attributes": {
+                "_key": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "optional": true
+      },
+      "services": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "_key": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                }
+              }
+            },
+            "rest": {
+              "type": "inline",
+              "name": "service.reference"
+            }
+          }
+        },
+        "optional": true
+      },
+      "exports": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "object",
+            "attributes": {
+              "format": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "fps": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "number"
+                },
+                "optional": true
+              },
+              "seconds": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "number"
+                },
+                "optional": true
+              },
+              "filename": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "createdAt": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "file": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "object",
+                  "attributes": {
+                    "asset": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "inline",
+                        "name": "sanity.fileAsset.reference"
+                      },
+                      "optional": true
+                    },
+                    "media": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "unknown"
+                      },
+                      "optional": true
+                    },
+                    "_type": {
+                      "type": "objectAttribute",
+                      "value": {
+                        "type": "string",
+                        "value": "file"
+                      }
+                    }
+                  }
+                },
+                "optional": true
+              },
+              "approvedFor": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "array",
+                  "of": {
+                    "type": "string"
+                  }
+                },
+                "optional": true
+              },
+              "rejectedNote": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "rejectedAt": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "_type": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string",
+                  "value": "motionExport"
+                }
+              }
+            },
+            "rest": {
+              "type": "object",
+              "attributes": {
+                "_key": {
+                  "type": "objectAttribute",
+                  "value": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "optional": true
+      }
+    }
+  },
+  {
     "name": "siteSettings",
     "type": "document",
     "attributes": {
@@ -188,36 +5794,6 @@
     }
   },
   {
-    "type": "type",
-    "name": "sanity.imageAsset.reference",
-    "value": {
-      "type": "object",
-      "attributes": {
-        "_ref": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "string"
-          }
-        },
-        "_type": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "string",
-            "value": "reference"
-          }
-        },
-        "_weak": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "boolean"
-          },
-          "optional": true
-        }
-      },
-      "dereferencesTo": "sanity.imageAsset"
-    }
-  },
-  {
     "name": "contactPage",
     "type": "document",
     "attributes": {
@@ -347,94 +5923,6 @@
           "type": "string"
         },
         "optional": true
-      }
-    }
-  },
-  {
-    "name": "sanity.imageCrop",
-    "type": "type",
-    "value": {
-      "type": "object",
-      "attributes": {
-        "_type": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "string",
-            "value": "sanity.imageCrop"
-          }
-        },
-        "top": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "number"
-          },
-          "optional": false
-        },
-        "bottom": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "number"
-          },
-          "optional": false
-        },
-        "left": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "number"
-          },
-          "optional": false
-        },
-        "right": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "number"
-          },
-          "optional": false
-        }
-      }
-    }
-  },
-  {
-    "name": "sanity.imageHotspot",
-    "type": "type",
-    "value": {
-      "type": "object",
-      "attributes": {
-        "_type": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "string",
-            "value": "sanity.imageHotspot"
-          }
-        },
-        "x": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "number"
-          },
-          "optional": false
-        },
-        "y": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "number"
-          },
-          "optional": false
-        },
-        "height": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "number"
-          },
-          "optional": false
-        },
-        "width": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "number"
-          },
-          "optional": false
-        }
       }
     }
   },

@@ -30,6 +30,11 @@ ${serviceList.map((s) => `- [${s.title}](${u(`/services/${s.slug}`)}): ${s.intro
 - [About us](${u("/about")}): who we are and how we work.
 - [Contact](${u("/contact")}): WhatsApp, email and a contact form.
 
+## Ask a question
+
+- [Ask ${site.name}](${u("/ask")}): put a question in the address, such as ${u("/ask/how-much-does-it-cost")}, and get our own answer in plain text.
+- [Every answer on one page](${u("/ask/all")})
+
 ## Optional
 
 - [Privacy policy](${u("/privacy")})

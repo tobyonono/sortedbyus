@@ -14,7 +14,795 @@
 
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
+type ArrayOf<T> = Array<
+  T & {
+    _key: string;
+  }
+>;
+
 // Source: src/lib/sanity/schema.json
+export type DeskFact = {
+  _id: string;
+  _type: "deskFact";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  question: string;
+  answer: string;
+  live?: boolean;
+  alsoAsked?: Array<string>;
+  topic?: string;
+  link?: string;
+  owner?: string;
+  checkedOn?: string;
+};
+
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type StaticPiece = {
+  _id: string;
+  _type: "staticPiece";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  named?: boolean;
+  layout:
+    | "brand-line"
+    | "request-sorted"
+    | "photo-request"
+    | "delivered"
+    | "recently-sorted"
+    | "good-to-know"
+    | "closing-phrase"
+    | "december-guide";
+  brandLine?: {
+    photo?: string;
+    side?: "left" | "right";
+    tint?: number;
+    line1?: string;
+    line2?: string;
+    ground?: "flat" | "textured";
+    textureSeed?: number;
+    format?: "portrait" | "square" | "story";
+  };
+  requestSorted?: {
+    label?: string;
+    from?: string;
+    where?: string;
+    ask?: string;
+    reply?: string;
+    colour?: "caramel" | "olive" | "terracotta" | "taupe";
+    ground?: "flat" | "textured";
+    textureSeed?: number;
+    format?: "portrait";
+  };
+  photoRequest?: {
+    photo?: string;
+    request?: string;
+    colour?: "caramel" | "olive" | "terracotta" | "taupe";
+    ground?: "flat" | "textured";
+    textureSeed?: number;
+    format?: "portrait" | "square";
+  };
+  delivered?: {
+    photo?: string;
+    label?: string;
+    text?: string;
+    colour?: "caramel" | "olive" | "terracotta" | "taupe";
+    ground?: "flat" | "textured";
+    textureSeed?: number;
+    format?: "story" | "portrait";
+  };
+  recentlySorted?: {
+    photo?: string;
+    ask?: string;
+    from?: string;
+    where?: string;
+    service?: string;
+    pair?:
+      | "espresso/amber"
+      | "amber/espresso"
+      | "mint/deepMoss"
+      | "oxblood/coral"
+      | "night/sky"
+      | "deepMoss/chartreuse"
+      | "umber/amber"
+      | "plum/pink";
+    format?: "portrait" | "square";
+  };
+  goodToKnow?: {
+    photo?: string;
+    series?: string;
+    number?: string;
+    topic?: string;
+    title1?: string;
+    title2?: string;
+    slides?: Array<{
+      pair?: string;
+      text?: string;
+      _type: "slidesItem";
+      _key: string;
+    }>;
+    signoff?: string;
+    action?: string;
+    ground?: "flat" | "textured";
+    textureSeed?: number;
+    format?: "portrait";
+  };
+  closingPhrase?: {
+    photo?: string;
+    overlay?: number;
+    line1?: string;
+    line2?: string;
+    setting?: "plain" | "levels";
+    levels?: Array<number>;
+    format?: "portrait" | "square" | "story";
+  };
+  decemberGuide?: {
+    photo?: string;
+    title?: string;
+    sub?: string;
+    requestsTitle?: string;
+    requests?: Array<{
+      credit?: string;
+      ask?: string;
+      _type: "requestsItem";
+      _key: string;
+    }>;
+    note?: string;
+    placesTitle?: string;
+    places?: Array<{
+      occasion?: string;
+      place?: string;
+      _type: "placesItem";
+      _key: string;
+    }>;
+    descriptor?: string;
+    contact?: string;
+    pair?:
+      | "espresso/amber"
+      | "umber/amber"
+      | "oxblood/coral"
+      | "deepMoss/chartreuse"
+      | "deepMoss/mint"
+      | "plum/pink"
+      | "night/sky";
+    ground?: "flat" | "textured";
+    textureSeed?: number;
+    format?: "pocket";
+  };
+  exports?: Array<{
+    image?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+    format?: string;
+    page?: number;
+    filename?: string;
+    createdAt?: string;
+    _type: "staticExport";
+    _key: string;
+  }>;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
+};
+
+export type ServiceReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "service";
+};
+
+export type HomePageReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "homePage";
+};
+
+export type HowItWorksPageReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "howItWorksPage";
+};
+
+export type CorporatePageReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "corporatePage";
+};
+
+export type AboutPageReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "aboutPage";
+};
+
+export type ContactPageReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "contactPage";
+};
+
+export type MotionReelReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "motionReel";
+};
+
+export type MotionCompositionReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "motionComposition";
+};
+
+export type SanityFileAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
+};
+
+export type Campaign = {
+  _id: string;
+  _type: "campaign";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  status?: "planning" | "inProduction" | "live" | "done";
+  startDate?: string;
+  endDate?: string;
+  brief?: string;
+  services?: Array<
+    {
+      _key: string;
+    } & ServiceReference
+  >;
+  pages?: ArrayOf<
+    | HomePageReference
+    | ServiceReference
+    | HowItWorksPageReference
+    | CorporatePageReference
+    | AboutPageReference
+    | ContactPageReference
+  >;
+  motion?: ArrayOf<MotionReelReference | MotionCompositionReference>;
+  finalVideos?: Array<{
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+    _key: string;
+  }>;
+  emails?: Array<{
+    subject: string;
+    status?: "draft" | "scheduled" | "sent";
+    sendDate?: string;
+    link?: string;
+    notes?: string;
+    _type: "campaignEmail";
+    _key: string;
+  }>;
+  channels?: Array<string>;
+};
+
+export type MotionReel = {
+  _id: string;
+  _type: "motionReel";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  format?: "portrait" | "story" | "square" | "landscape";
+  fps?: 24 | 25 | 30 | 50 | 60;
+  screens?: Array<{
+    composition?: MotionCompositionReference;
+    trimStart?: number;
+    trimEnd?: number;
+    transition?: {
+      type?: "cut" | "crossfade" | "push" | "slide" | "smart";
+      direction?: "left" | "right" | "up" | "down";
+      seconds?: number;
+      spring?: {
+        preset?: "card" | "glide" | "gentle" | "snappy" | "bouncy";
+        stiffness?: number;
+        damping?: number;
+        mass?: number;
+        velocity?: number;
+      };
+    };
+    _type: "reelScreen";
+    _key: string;
+  }>;
+  exports?: Array<{
+    format?: string;
+    fps?: number;
+    seconds?: number;
+    filename?: string;
+    createdAt?: string;
+    file?: {
+      asset?: SanityFileAssetReference;
+      media?: unknown;
+      _type: "file";
+    };
+    approvedFor?: Array<string>;
+    rejectedNote?: string;
+    rejectedAt?: string;
+    _type: "motionReelExport";
+    _key: string;
+  }>;
+};
+
+export type MotionComposition = {
+  _id: string;
+  _type: "motionComposition";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  named?: boolean;
+  template:
+    | "title-card"
+    | "sort-flash"
+    | "word-roll"
+    | "photo-caption"
+    | "photo-mosaic"
+    | "card-journey"
+    | "site-request-card";
+  titleCard?: {
+    lines?: Array<{
+      text?: string;
+      _type: "linesItem";
+      _key: string;
+    }>;
+    typeStyle?: "display" | "body" | "bodyMedium";
+    typeSize?: number;
+    align?: "left" | "centre" | "stepped";
+    place?: "top" | "middle" | "bottom";
+    lineEntrance?: {
+      kind?: "cut" | "fade" | "rise" | "scale" | "mask";
+      spring?: {
+        preset?: "card" | "glide" | "gentle" | "snappy" | "bouncy";
+        stiffness?: number;
+        damping?: number;
+        mass?: number;
+        velocity?: number;
+      };
+    };
+    stagger?: number;
+    durationSeconds?: number;
+    photo?: string;
+    overlayOpacity?: number;
+    format?: "portrait" | "story" | "square" | "landscape";
+    fps?: 24 | 25 | 30 | 50 | 60;
+    colours?: {
+      background?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+      text?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+    };
+  };
+  sortFlash?: {
+    lead?: string;
+    suffix?: string;
+    closer?: string;
+    beats?: Array<{
+      word?: string;
+      image?: string;
+      _type: "beatsItem";
+      _key: string;
+    }>;
+    typeStyle?: "display" | "body" | "bodyMedium";
+    typeSize?: number;
+    beatSeconds?: number;
+    endSeconds?: number;
+    wordEntrance?: {
+      kind?: "cut" | "fade" | "rise" | "scale" | "mask";
+      spring?: {
+        preset?: "card" | "glide" | "gentle" | "snappy" | "bouncy";
+        stiffness?: number;
+        damping?: number;
+        mass?: number;
+        velocity?: number;
+      };
+    };
+    overlayOpacity?: number;
+    format?: "portrait" | "story" | "square" | "landscape";
+    fps?: 24 | 25 | 30 | 50 | 60;
+    colours?: {
+      background?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+      text?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+      overlay?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+    };
+  };
+  wordRoll?: {
+    lead?: string;
+    words?: Array<{
+      text?: string;
+      _type: "wordsItem";
+      _key: string;
+    }>;
+    typeStyle?: "display" | "body" | "bodyMedium";
+    typeSize?: number;
+    lineHeight?: number;
+    linesAround?: number;
+    fadeEdges?: "on" | "off";
+    holdSeconds?: number;
+    spring?: {
+      preset?: "card" | "glide" | "gentle" | "snappy" | "bouncy";
+      stiffness?: number;
+      damping?: number;
+      mass?: number;
+      velocity?: number;
+    };
+    format?: "portrait" | "story" | "square" | "landscape";
+    fps?: 24 | 25 | 30 | 50 | 60;
+    colours?: {
+      background?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+      active?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+      other?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+    };
+  };
+  photoCaption?: {
+    photo?: string;
+    push?: number;
+    drift?: "none" | "left" | "right" | "up";
+    overlayOpacity?: number;
+    caption?: string;
+    label?: string;
+    typeStyle?: "display" | "body" | "bodyMedium";
+    captionSize?: number;
+    place?: "top" | "bottom";
+    captionEntrance?: {
+      kind?: "cut" | "fade" | "rise" | "scale" | "mask";
+      spring?: {
+        preset?: "card" | "glide" | "gentle" | "snappy" | "bouncy";
+        stiffness?: number;
+        damping?: number;
+        mass?: number;
+        velocity?: number;
+      };
+    };
+    captionDelay?: number;
+    durationSeconds?: number;
+    format?: "portrait" | "story" | "square" | "landscape";
+    fps?: 24 | 25 | 30 | 50 | 60;
+    colours?: {
+      overlay?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+      text?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+    };
+  };
+  photoMosaic?: {
+    tiles?: Array<{
+      image?: string;
+      _type: "tilesItem";
+      _key: string;
+    }>;
+    grid?: "auto" | "2x2" | "2x3" | "3x3";
+    gap?: number;
+    radius?: number;
+    word?: string;
+    typeStyle?: "display" | "body" | "bodyMedium";
+    typeSize?: number;
+    tileEntrance?: {
+      kind?: "cut" | "fade" | "rise" | "scale" | "mask";
+      spring?: {
+        preset?: "card" | "glide" | "gentle" | "snappy" | "bouncy";
+        stiffness?: number;
+        damping?: number;
+        mass?: number;
+        velocity?: number;
+      };
+    };
+    order?: "inOrder" | "shuffled";
+    stagger?: number;
+    wordEntrance?: {
+      kind?: "cut" | "fade" | "rise" | "scale" | "mask";
+      spring?: {
+        preset?: "card" | "glide" | "gentle" | "snappy" | "bouncy";
+        stiffness?: number;
+        damping?: number;
+        mass?: number;
+        velocity?: number;
+      };
+    };
+    holdSeconds?: number;
+    format?: "portrait" | "story" | "square" | "landscape";
+    fps?: 24 | 25 | 30 | 50 | 60;
+    colours?: {
+      background?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+      text?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+    };
+  };
+  cardJourney?: {
+    stops?: Array<{
+      image?: string;
+      label?: string;
+      request?: string;
+      _type: "stopsItem";
+      _key: string;
+    }>;
+    fill?: Array<{
+      image?: string;
+      colour?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+      label?: string;
+      request?: string;
+      _type: "fillItem";
+      _key: string;
+    }>;
+    typeStyle?: "display" | "body" | "bodyMedium";
+    holdSeconds?: number;
+    glideSeconds?: number;
+    pillEntrance?: {
+      kind?: "cut" | "fade" | "rise" | "scale" | "mask";
+      spring?: {
+        preset?: "card" | "glide" | "gentle" | "snappy" | "bouncy";
+        stiffness?: number;
+        damping?: number;
+        mass?: number;
+        velocity?: number;
+      };
+    };
+    zoomIn?: number;
+    zoomOut?: number;
+    overlayOpacity?: number;
+    format?: "portrait" | "story" | "square" | "landscape";
+    fps?: 24 | 25 | 30 | 50 | 60;
+    colours?: {
+      background?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+    };
+  };
+  siteRequestCard?: {
+    title?: string;
+    service?: string;
+    when?: "today" | "date";
+    date?: string;
+    where?: "Lagos" | "Abuja" | "Elsewhere in Nigeria" | "From abroad";
+    name?: string;
+    endsOn?: "details" | "contact" | "sent";
+    pace?: number;
+    cardEntrance?: {
+      kind?: "cut" | "fade" | "rise" | "scale" | "mask";
+      spring?: {
+        preset?: "card" | "glide" | "gentle" | "snappy" | "bouncy";
+        stiffness?: number;
+        damping?: number;
+        mass?: number;
+        velocity?: number;
+      };
+    };
+    holdSeconds?: number;
+    format?: "portrait" | "story" | "square" | "landscape";
+    fps?: 24 | 25 | 30 | 50 | 60;
+    colours?: {
+      background?:
+        | "espresso"
+        | "cream"
+        | "butter"
+        | "apricot"
+        | "olive"
+        | "tan"
+        | "caramel"
+        | "terracotta"
+        | "taupe"
+        | "muted"
+        | "white";
+    };
+  };
+  photoAssets?: Array<{
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+    _key: string;
+  }>;
+  services?: Array<
+    {
+      _key: string;
+    } & ServiceReference
+  >;
+  exports?: Array<{
+    format?: string;
+    fps?: number;
+    seconds?: number;
+    filename?: string;
+    createdAt?: string;
+    file?: {
+      asset?: SanityFileAssetReference;
+      media?: unknown;
+      _type: "file";
+    };
+    approvedFor?: Array<string>;
+    rejectedNote?: string;
+    rejectedAt?: string;
+    _type: "motionExport";
+    _key: string;
+  }>;
+};
+
 export type SiteSettings = {
   _id: string;
   _type: "siteSettings";
@@ -47,13 +835,6 @@ export type LegalPage = {
   seoDescription?: string;
 };
 
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-};
-
 export type ContactPage = {
   _id: string;
   _type: "contactPage";
@@ -74,22 +855,6 @@ export type ContactPage = {
   formHeading: string;
   formIntro: string;
   seoDescription?: string;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
 };
 
 export type AboutPage = {
@@ -676,12 +1441,26 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | SiteSettings
-  | LegalPage
+  | DeskFact
   | SanityImageAssetReference
-  | ContactPage
+  | StaticPiece
   | SanityImageCrop
   | SanityImageHotspot
+  | ServiceReference
+  | HomePageReference
+  | HowItWorksPageReference
+  | CorporatePageReference
+  | AboutPageReference
+  | ContactPageReference
+  | MotionReelReference
+  | MotionCompositionReference
+  | SanityFileAssetReference
+  | Campaign
+  | MotionReel
+  | MotionComposition
+  | SiteSettings
+  | LegalPage
+  | ContactPage
   | AboutPage
   | CorporatePage
   | HowItWorksPage
@@ -709,6 +1488,138 @@ export type LlmsServicesQueryResult = Array<{
     title: string;
   }> | null;
 }>;
+
+// Source: src/lib/agent-desk.ts
+// Variable: deskQuery
+// Query: {  "desk": *[_type == "deskFact" && live == true] | order(topic asc, question asc){_id, _updatedAt, question, answer, alsoAsked, topic, link, checkedOn},  "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{_id, _updatedAt, description, email, hours, whatsappNumber, whatsappDisplay},  "home": *[_type == "homePage" && _id == "homePage"][0]{_id, _updatedAt, offerHeading, offerIntro, faqs[]{q, a}, audiences[]{label, body}, catchallBody, processSteps[]{title, body}},  "how": *[_type == "howItWorksPage" && _id == "howItWorksPage"][0]{_id, _updatedAt, costs[]{title, body}, wrong[]{title, body}, faqs[]{q, a}, behindPoints[]{title, body}},  "about": *[_type == "aboutPage" && _id == "aboutPage"][0]{_id, _updatedAt, "story": pt::text(story), values[]{title, body}, whereHeading, whereList},  "corporate": *[_type == "corporatePage" && _id == "corporatePage"][0]{_id, _updatedAt, heroIntro, offersIntro, offers[]{title, body, items}, people[]{title, body}, models[]{title, bestFor, body}, faqs[]{q, a}},  "contact": *[_type == "contactPage" && _id == "contactPage"][0]{_id, _updatedAt, heroIntro},  "services": *[_type == "service" && defined(slug.current)] | order(order asc){_id, _updatedAt, title, "slug": slug.current, intro, tileSummary, offers[]{title, body}, examples[]{text}, faqs[]{q, a}},  "legal": *[_type == "legalPage"] | order(_id asc){_id, _updatedAt, title, sections[]{heading, body}}}
+export type DeskQueryResult = {
+  desk: Array<{
+    _id: string;
+    _updatedAt: string;
+    question: string;
+    answer: string;
+    alsoAsked: Array<string> | null;
+    topic: string | null;
+    link: string | null;
+    checkedOn: string | null;
+  }>;
+  settings: {
+    _id: "siteSettings";
+    _updatedAt: string;
+    description: string;
+    email: string;
+    hours: string | null;
+    whatsappNumber: string;
+    whatsappDisplay: string;
+  } | null;
+  home: {
+    _id: "homePage";
+    _updatedAt: string;
+    offerHeading: string;
+    offerIntro: string;
+    faqs: Array<{
+      q: string;
+      a: string;
+    }> | null;
+    audiences: Array<{
+      label: string;
+      body: string;
+    }> | null;
+    catchallBody: string;
+    processSteps: Array<{
+      title: string;
+      body: string;
+    }> | null;
+  } | null;
+  how: {
+    _id: "howItWorksPage";
+    _updatedAt: string;
+    costs: Array<{
+      title: string;
+      body: string;
+    }> | null;
+    wrong: Array<{
+      title: string;
+      body: string;
+    }> | null;
+    faqs: Array<{
+      q: string;
+      a: string;
+    }> | null;
+    behindPoints: Array<{
+      title: string;
+      body: string;
+    }> | null;
+  } | null;
+  about: {
+    _id: "aboutPage";
+    _updatedAt: string;
+    story: string;
+    values: Array<{
+      title: string;
+      body: string;
+    }> | null;
+    whereHeading: string;
+    whereList: Array<string>;
+  } | null;
+  corporate: {
+    _id: "corporatePage";
+    _updatedAt: string;
+    heroIntro: string;
+    offersIntro: string;
+    offers: Array<{
+      title: string;
+      body: string;
+      items: Array<string> | null;
+    }> | null;
+    people: Array<{
+      title: string;
+      body: string;
+    }> | null;
+    models: Array<{
+      title: string;
+      bestFor: string;
+      body: string;
+    }> | null;
+    faqs: Array<{
+      q: string;
+      a: string;
+    }> | null;
+  } | null;
+  contact: {
+    _id: "contactPage";
+    _updatedAt: string;
+    heroIntro: string;
+  } | null;
+  services: Array<{
+    _id: string;
+    _updatedAt: string;
+    title: string;
+    slug: string;
+    intro: string;
+    tileSummary: string;
+    offers: Array<{
+      title: string;
+      body: string;
+    }> | null;
+    examples: Array<{
+      text: string;
+    }> | null;
+    faqs: Array<{
+      q: string;
+      a: string;
+    }> | null;
+  }>;
+  legal: Array<{
+    _id: string;
+    _updatedAt: string;
+    title: string;
+    sections: Array<{
+      heading: string;
+      body: string;
+    }> | null;
+  }>;
+};
 
 // Source: src/lib/sanity/queries.ts
 // Variable: homeQuery
@@ -1384,6 +2295,7 @@ export type SiteQueryResult = {
 declare global {
   interface SanityQueries {
     '*[_type == "service" && defined(slug.current)] | order(order asc){title, "slug": slug.current, intro, "offer": offers[]{title}}': LlmsServicesQueryResult;
+    '{\n  "desk": *[_type == "deskFact" && live == true] | order(topic asc, question asc){_id, _updatedAt, question, answer, alsoAsked, topic, link, checkedOn},\n  "settings": *[_type == "siteSettings" && _id == "siteSettings"][0]{_id, _updatedAt, description, email, hours, whatsappNumber, whatsappDisplay},\n  "home": *[_type == "homePage" && _id == "homePage"][0]{_id, _updatedAt, offerHeading, offerIntro, faqs[]{q, a}, audiences[]{label, body}, catchallBody, processSteps[]{title, body}},\n  "how": *[_type == "howItWorksPage" && _id == "howItWorksPage"][0]{_id, _updatedAt, costs[]{title, body}, wrong[]{title, body}, faqs[]{q, a}, behindPoints[]{title, body}},\n  "about": *[_type == "aboutPage" && _id == "aboutPage"][0]{_id, _updatedAt, "story": pt::text(story), values[]{title, body}, whereHeading, whereList},\n  "corporate": *[_type == "corporatePage" && _id == "corporatePage"][0]{_id, _updatedAt, heroIntro, offersIntro, offers[]{title, body, items}, people[]{title, body}, models[]{title, bestFor, body}, faqs[]{q, a}},\n  "contact": *[_type == "contactPage" && _id == "contactPage"][0]{_id, _updatedAt, heroIntro},\n  "services": *[_type == "service" && defined(slug.current)] | order(order asc){_id, _updatedAt, title, "slug": slug.current, intro, tileSummary, offers[]{title, body}, examples[]{text}, faqs[]{q, a}},\n  "legal": *[_type == "legalPage"] | order(_id asc){_id, _updatedAt, title, sections[]{heading, body}}\n}': DeskQueryResult;
     '*[_type == "homePage" && _id == "homePage"][0]{..., heroImage{alt, hotspot, crop, asset->{_id, url, metadata{lqip}}}, catchallImage{alt, hotspot, crop, asset->{_id, url, metadata{lqip}}}, corpImage{alt, hotspot, crop, asset->{_id, url, metadata{lqip}}}, closingImage{alt, hotspot, crop, asset->{_id, url, metadata{lqip}}},\n    examples[]{label, text, image{alt, hotspot, crop, asset->{_id, url, metadata{lqip}}}}, processSteps[]{title, body, image{alt, hotspot, crop, asset->{_id, url, metadata{lqip}}}}, audiences[]{label, heading, body, button, image{alt, hotspot, crop, asset->{_id, url, metadata{lqip}}}}}': HomeQueryResult;
     '*[_type == "service" && slug.current == $slug][0]{title, "slug": slug.current, short, heroHeading, intro, heroImage{alt, hotspot, crop, asset->{_id, url, metadata{lqip}}}, offers[]{title, body},\n  examples[]{label, text, image{alt, hotspot, crop, asset->{_id, url, metadata{lqip}}}}, sideImage{alt, hotspot, crop, asset->{_id, url, metadata{lqip}}}, faqs[]{q, a}, closingImage{alt, hotspot, crop, asset->{_id, url, metadata{lqip}}}, breakText, breakImage{alt, hotspot, crop, asset->{_id, url, metadata{lqip}}}, breakLevels, seoDescription}': ServiceQueryResult;
     '*[_type == "service" && defined(slug.current)].slug.current': ServiceSlugsQueryResult;

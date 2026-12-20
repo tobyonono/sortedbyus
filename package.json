@@ -14,6 +14,10 @@
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "build:studio": "sanity build public/studio -y",
+    "test:desk": "node --experimental-strip-types --no-warnings --test \"agent-desk/test/**/*.test.ts\"",
+    "desk:report": "node --experimental-strip-types --no-warnings agent-desk/test/site/report.ts",
+    "desk:migrate:local": "wrangler d1 migrations apply DESK_DB --local",
+    "desk:migrate": "wrangler d1 migrations apply DESK_DB --remote",
     "typegen": "sanity schema extract --enforce-required-fields --path src/lib/sanity/schema.json --force && sanity typegen generate",
     "motion:harness": "vite motion/studio --open /harness.html",
     "motion:tokens": "node --experimental-strip-types --no-warnings scripts/motion-tokens.mjs"

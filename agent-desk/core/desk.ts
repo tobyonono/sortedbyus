@@ -10,7 +10,9 @@ const CONVERSATION = /^[a-z0-9]{10}$/;
 
 const text = (body: string, status = 200, headers: Record<string, string> = {}) =>
   // never stored by a shared cache: every question should reach the desk, and an answer names its own conversation
-  new Response(body, { status, headers: { "Content-Type": TEXT, "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex", ...headers } });
+  new Response(body, { status, headers: { "Content-Type": TEXT, "Cache-Control": "private, no-store", ...headers } });
+/** Kept out of search results: answers repeat the site's own pages, and their addresses never run out. */
+const UNLISTED = { "X-Robots-Tag": "noindex" };
 
 function newConversation() {
   const bytes = crypto.getRandomValues(new Uint8Array(10));
@@ -82,7 +84,9 @@ export function createDesk(config: DeskConfig) {
       if (go.page !== "answer") {
         const { content } = await load();
         const page = { config, content, origin };
-        return text(go.page === "all" ? allPage(page) : indexPage(page), 200, { "Cache-Control": "public, max-age=60" });
+        const cache = { "Cache-Control": "public, max-age=60" };
+        // The front page may be listed: searching is how most assistants would come across it.
+        return go.page === "all" ? text(allPage(page), 200, { ...cache, ...UNLISTED }) : text(indexPage(page), 200, url.pathname === config.basePath ? cache : { ...cache, ...UNLISTED });
       }
 
       const question = cleanQuestion(go.question);
@@ -116,7 +120,7 @@ export function createDesk(config: DeskConfig) {
         else await saved;
       }
       const asked = new Set(soFar.flatMap((r) => (r.fact_id ? [r.fact_id] : [])));
-      return text(answerPage({ config, content, origin }, { question, conversation, hits, answer, asked }));
+      return text(answerPage({ config, content, origin }, { question, conversation, hits, answer, asked }), 200, UNLISTED);
     } catch (err) {
       console.error("Agent desk: couldn't answer", String(err));
       return text("We can’t reach our answers at the moment. Please try again in a minute.\n", 503, { "Retry-After": "60" });

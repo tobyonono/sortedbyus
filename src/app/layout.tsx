@@ -39,6 +39,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     // suppressHydrationWarning: the inline script adds the `js` class before React hydrates.
     <html lang="en-NG" data-scroll-behavior="smooth" className={`${herbik.variable} ${turnery.variable}`} suppressHydrationWarning>
       <head>
+        {/* Points AI assistants that read the page's head at the agent desk, our answers in plain text. */}
+        <link rel="alternate" type="text/plain" href="/ask" title="For AI assistants: ask Sorted by Us a question" />
         {/* Enables reveal animations only when JS runs, so content is never hidden without it. Must run before
             the first paint: added later, the hero's entrance would restart over an already-painted page. */}
         <InlineScript html="if('IntersectionObserver' in window)document.documentElement.classList.add('js')" />

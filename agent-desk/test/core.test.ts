@@ -85,6 +85,12 @@ test("every ready-made link on the index leads to its own answer", async () => {
   }
 });
 
+test("only the front page may be listed by search engines", async () => {
+  const robots = async (path: string) => (await make().handle(get(path), { db })).headers.get("x-robots-tag");
+  assert.equal(await robots("/ask"), null);
+  for (const path of ["/ask/all", "/ask/do-you-groom-dogs", "/ask?q=dogs", "/ask/c/abcdefghij"]) assert.equal(await robots(path), "noindex", path);
+});
+
 test("strips links, markup and personal details from questions", async () => {
   assert.equal(cleanQuestion("email me@example.com or +234 803 123 4567"), "email [email removed] or [number removed]");
   assert.equal(cleanQuestion("<b>hi</b> [click](https://evil.test/x) `now`"), "b hi /b click ( now");

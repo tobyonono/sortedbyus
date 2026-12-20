@@ -1,0 +1,93 @@
+agent-desk/README.md
+  s_4961e1430d7cba::t_78dcbe02525873 1-66
+agent-desk/core/answer.ts
+  s_4961e1430d7cba::t_36dea2cc0c0e8b 1-128
+agent-desk/core/content.ts
+  s_4961e1430d7cba::t_048b55cdf7b94e 1-31
+agent-desk/core/desk.ts
+  s_4961e1430d7cba::t_daafaf58f0b846 1-183
+agent-desk/core/log.ts
+  s_4961e1430d7cba::t_45da48152bc90d 1-111
+agent-desk/core/search.ts
+  s_4961e1430d7cba::t_00c8180625fb7b 1-124
+agent-desk/core/text.ts
+  s_4961e1430d7cba::t_51cb855bb8ad6e 1-79
+agent-desk/core/types.ts
+  s_4961e1430d7cba::t_01760fdfe993da 1-83
+agent-desk/core/visitor.ts
+  s_4961e1430d7cba::t_20b994334fb05f 1-42
+agent-desk/migrations/0001_desk_log.sql
+  s_4961e1430d7cba::t_90aebc7f54dde7 1-26
+agent-desk/sanity/Desk.tsx
+  s_4961e1430d7cba::t_bb173b0d748af6 1-372
+agent-desk/sanity/api.ts
+  s_4961e1430d7cba::t_d1a948c151164f 1-45
+agent-desk/sanity/desk.css
+  s_4961e1430d7cba::t_93489951b33a4d 1-85
+agent-desk/sanity/deskFact.ts
+  s_4961e1430d7cba::t_c322e639e67fa9 1-45
+agent-desk/sanity/tool.tsx
+  s_4961e1430d7cba::t_781d112c6485b2 1-54
+agent-desk/test/core.test.ts
+  s_4961e1430d7cba::t_dfc8739f9e8e54 1-185
+agent-desk/test/site/content.json
+  s_4961e1430d7cba::t_6e650eddec417d 1-790
+agent-desk/test/site/questions.ts
+  s_4961e1430d7cba::t_1f154f4558dad0 1-139
+agent-desk/test/site/refresh.ts
+  s_4961e1430d7cba::t_be1db409614427 1-8
+agent-desk/test/site/report.ts
+  s_4961e1430d7cba::t_3b8b0281cd0419 1-13
+agent-desk/test/site/score.ts
+  s_4961e1430d7cba::t_082cd9a1a3461c 1-35
+agent-desk/test/site/site.test.ts
+  s_4961e1430d7cba::t_c81992cc48536d 1-32
+package.json
+  s_4961e1430d7cba::t_77bf3a0ac78f80 17-20
+sanity.config.ts
+  s_4961e1430d7cba::t_9f915ff7b956d7 10,38
+src/app/api/desk/route.ts
+  s_4961e1430d7cba::t_64187b0f8a3028 1-8
+src/app/ask/[[...path]]/route.ts
+  s_4961e1430d7cba::t_2bc59a7cc8e17e 1-9
+src/app/llms.txt/route.ts
+  s_4961e1430d7cba::t_bf0482122823d1 33-37
+src/app/robots.ts
+  s_4961e1430d7cba::t_e9e5f9319dd660 8-12
+src/components/layout/Footer.tsx
+  s_4961e1430d7cba::t_60bc43ecbe99b1 42-44
+src/lib/agent-desk-runtime.ts
+  s_4961e1430d7cba::t_bbce934eea29f8 1-18
+src/lib/agent-desk.ts
+  s_4961e1430d7cba::t_edb26128e769e1 1-240
+src/lib/sanity/schema.json
+  s_4961e1430d7cba::t_8df184508e0c20 2-5607
+src/lib/sanity/schemaTypes/index.ts
+  s_4961e1430d7cba::t_c9bd3b4db3e082 15,17
+src/lib/sanity/structure.ts
+  s_4961e1430d7cba::t_db07ff4ac515da 8,53-56
+src/lib/sanity/types.ts
+  s_4961e1430d7cba::t_aa300b313b4f40 17-22,24-805,1444,1446,1449-1463,1492-1623,2298
+src/styles/home.module.css
+  s_4961e1430d7cba::t_9c1ab9eed979eb 740-744
+tsconfig.json
+  s_4961e1430d7cba::t_65eafc2e2740fd 12,34
+wrangler.jsonc
+  s_4961e1430d7cba::t_d464568bb2ce62 22-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6e59d57e99ae383a2ca3bafe5b4d0d3874f93d27",
+  "prompts": {},
+  "sessions": {
+    "s_4961e1430d7cba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e12df23b-4e6e-4727-8b0d-c94b2851c69f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Toby Onono <ononop@tcd.ie>"
+    }
+  }
+}

@@ -76,6 +76,21 @@ const SYNONYMS = [
   ["move", "movers", "moving", "relocation", "packing"],
 ];
 const PHRASES: [string | RegExp, string][] = [
+  // How our customers say it, matched to the services it usually means.
+  ["detty december", "concert reservation party"],
+  ["owambe", "party"],
+  ["gele", "fabric"],
+  ["ankara", "fabric"],
+  ["aso oke", "fabric"],
+  ["adire", "fabric"],
+  ["agbada", "tailoring"],
+  ["jollof", "catering"],
+  ["small chops", "catering"],
+  ["nepa", "utility bill"],
+  ["light bill", "utility bill"],
+  ["gen", "generator"],
+  ["japa", "visa"],
+  ["ijgb", "abroad"],
   // "I'm in Toronto, can I use them?" is asking from abroad, whatever the city.
   [/\b(?:im|i am|i live|living|we live|i stay|based) in (?!lagos|abuja|nigeria|ibadan|jos|kano|enugu|port harcourt|lekki|ikeja|the)[a-z]+/g, "abroad"],
   ["how much", "cost"],
@@ -195,6 +210,7 @@ export function factsFrom(d: DeskQueryResult): DeskContent {
     add({
       ...base,
       id: `${s._id}.overview`,
+      starter: true,
       question: `What’s included in ${topic}?`,
       answer: [s.intro, `Includes: ${offers.map((o) => o.title!.toLowerCase()).join(", ")}.`, examples.length ? `The kind of thing people ask for: ${examples.slice(0, 4).join("; ")}.` : ""].filter(Boolean).join("\n\n"),
       topic,
@@ -210,7 +226,7 @@ export function factsFrom(d: DeskQueryResult): DeskContent {
     const path = "/corporate";
     const topic = "For companies";
     const offers = list(corporate.offers);
-    add({ ...base, id: "corporatePage.overview", question: "Do you work with companies?", answer: [corporate.heroIntro, corporate.offersIntro].filter(Boolean).join("\n\n"), topic, path, alts: ["What do you do for businesses?", "Corporate services"] });
+    add({ ...base, id: "corporatePage.overview", starter: true, question: "Do you work with companies?", answer: [corporate.heroIntro, corporate.offersIntro].filter(Boolean).join("\n\n"), topic, path, alts: ["What do you do for businesses?", "Corporate services"] });
     const models = list(corporate.models).filter((m) => m.title && m.body);
     add({ ...base, id: "corporatePage.models", question: "How can a company work with you?", answer: models.map((m) => `- ${m.title}: ${m.body} ${m.bestFor ? `${m.bestFor}.` : ""}`.trim()).join("\n"), topic, path, alts: ["Do you offer a retainer or monthly plan?", "Contract, project or subscription"] });
     offers.forEach((o, i) =>

@@ -102,6 +102,13 @@ export const TUNING: Case[] = [
   ["how many people work there", null],
   ["do they offer a student discount", null],
   ["can they translate a document into french", null],
+  // Customers' own words, after a miss on "Detty December" in testing.
+  ["can you find things for detty december", [`${V}.offers.5`, `${V}.offers.0`, `${V}.offers.2`]],
+  ["what can you do for my owambe", [`${V}.offers.2`, `${V}.offers.3`, `${G}.offers.3`, `${V}.overview`]],
+  ["find me a gele and ankara", [`${S}.offers.1`]],
+  ["jollof and small chops for forty", [`${V}.offers.3`, `${V}.overview`, "corporatePage.offers.3"]],
+  ["pay my nepa bill", [`${E}.offers.1`]],
+  ["someone to service my gen", [`${H}.offers.5`]],
 ];
 
 /** Never tuned on: only used to report how well the search does. Once you act on a miss, move it up and add a new one. */

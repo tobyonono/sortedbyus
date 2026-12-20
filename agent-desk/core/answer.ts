@@ -90,8 +90,11 @@ export function allPage(page: Page) {
 function nextQuestions(facts: Fact[], hits: Hit[], answer: Answer, asked: Set<string>) {
   const shown = new Set([answer.main, ...answer.also].flatMap((h) => (h ? [h.fact.id] : [])));
   const free = (f: Fact) => !shown.has(f.id) && !asked.has(f.id);
-  // Nothing matched, so near-misses would be noise: offer the opening questions instead.
-  if (!answer.main) return facts.filter(free).slice(0, 4);
+  // Nothing matched, so near-misses would be noise: offer what the business does instead.
+  if (!answer.main) {
+    const starters = facts.filter((f) => f.starter && free(f));
+    return starters.length ? starters : facts.filter(free).slice(0, 4);
+  }
   const runnersUp = hits.slice(0, 8).map((h) => h.fact).filter(free).slice(0, 2);
   const topic = answer.main.fact.topic;
   const sameTopic = facts.filter((f) => f.topic === topic && free(f) && !runnersUp.includes(f));

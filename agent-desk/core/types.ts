@@ -12,6 +12,11 @@ export type Fact = {
   path?: string;
   /** Extra words to search on, never shown. */
   keywords?: string;
+  /**
+   * Offered when nothing matches. Mark one for each thing the business does: an assistant that knows a word the desk
+   * doesn't can then pick the right one.
+   */
+  starter?: boolean;
   /** Multiplies its search score. 1 unless set. */
   boost?: number;
   /** Where it is edited. */

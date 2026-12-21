@@ -21,6 +21,13 @@ const CSP = [
   "frame-ancestors 'self'",
 ].join("; ");
 
+/**
+ * Keeps sortedbyus.com out of search results while pages still hold unfinished text (How it works, About, Privacy,
+ * Terms, the phone number). Set to false once that's filled in. People and assistants with a link can still read it.
+ * robots.txt stays open on purpose: a search engine has to be able to read a page to see that it shouldn't list it.
+ */
+const HIDE_FROM_SEARCH = true;
+
 const nextConfig: NextConfig = {
   // React Compiler memoizes components and hooks automatically, so the code never needs useMemo/useCallback.
   reactCompiler: true,
@@ -64,6 +71,7 @@ const nextConfig: NextConfig = {
         source: "/:path((?!studio(?:/|$)).*)",
         headers: [{ key: "Content-Security-Policy-Report-Only", value: CSP }],
       },
+      ...(HIDE_FROM_SEARCH ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }] : []),
       // Keep the temporary workers.dev copy out of search results; sortedbyus.com is the canonical address.
       {
         source: "/:path*",

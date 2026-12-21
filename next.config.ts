@@ -33,7 +33,16 @@ const nextConfig: NextConfig = {
   },
   // Short address for the motion studio (a Studio tool).
   async redirects() {
-    return [{ source: "/motion", destination: "/studio/motion", permanent: false }];
+    return [
+      // One address for the site: www goes to sortedbyus.com.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www\\.sortedbyus\\.com" }],
+        destination: "https://sortedbyus.com/:path*",
+        permanent: true,
+      },
+      { source: "/motion", destination: "/studio/motion", permanent: false },
+    ];
   },
   async headers() {
     return [

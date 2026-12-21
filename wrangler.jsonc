@@ -5,6 +5,13 @@
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // The site's address. www goes to the same Worker and is redirected (next.config.ts).
+  "routes": [
+    { "pattern": "sortedbyus.com", "custom_domain": true },
+    { "pattern": "www.sortedbyus.com", "custom_domain": true }
+  ],
+  // Keep the workers.dev copy on too: listing routes would otherwise turn it off
+  "workers_dev": true,
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

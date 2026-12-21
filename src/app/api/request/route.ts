@@ -6,6 +6,7 @@ const MAX: Record<string, number> = { message: 4000, page: 200 };
 
 /**
  * Website form submissions -> a "Website request" document in Sanity (Studio → Website requests → New).
+ * The dot in the id keeps it private: the dataset is public, and Sanity only shows ids with a dot to people signed in.
  * Uses the SANITY_WRITE_TOKEN secret (Cloudflare secret in production, .env.local / .dev.vars locally).
  */
 export async function POST(req: Request) {
@@ -32,7 +33,7 @@ export async function POST(req: Request) {
 
   const client = createClient({ projectId, dataset, apiVersion, token, useCdn: false });
   try {
-    await client.create({ _type: "request", status: "new", receivedAt: new Date().toISOString(), ...clean });
+    await client.create({ _id: `request.${crypto.randomUUID()}`, _type: "request", status: "new", receivedAt: new Date().toISOString(), ...clean });
   } catch (err) {
     // Sanity unreachable or the token rejected: log it (Workers observability) and let the form fall back
     // (the quick request card opens WhatsApp; the contact form shows its error message).

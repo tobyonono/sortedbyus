@@ -20,6 +20,8 @@ import { compositionLinks } from "./links";
 import { SiteServices, useLoadSiteServices } from "./siteServices";
 import { ReelEditor } from "./ReelEditor";
 import { uploadAsset } from "./uploadAsset";
+import { EditConflict, keepMine, saveGuard } from "./saveGuard";
+import { placeholders } from "./placeholders";
 
 const TYPE = "motionComposition";
 
@@ -72,6 +74,7 @@ export function Studio({ client }: { client: SanityClient }) {
     (title: string, e: unknown) => toast.push({ status: "error", title, description: String((e as Error)?.message ?? e), closable: true, duration: 8000 }),
     [toast],
   );
+  const [guard] = useState(() => saveGuard(client));
   const frameRef = useRef(0);
   const latest = useRef<Doc | null>(null);
   const pending = useRef<Doc | null>(null);
@@ -135,11 +138,21 @@ export function Studio({ client }: { client: SanityClient }) {
       try {
         while (pending.current) {
           const d = pending.current;
-          await client
-            .patch(d._id)
-            .set({ title: d.title, named: d.named, [templateField(d.template)]: d.data, ...compositionLinks(d.template, d.data) })
-            .unset(["data"])
-            .commit();
+          try {
+            await guard.save(d._id, { title: d.title, named: d.named, [templateField(d.template)]: d.data, ...compositionLinks(d.template, d.data) }, ["data"]);
+          } catch (e) {
+            if (!(e instanceof EditConflict)) throw e;
+            guard.see(e.theirs);
+            if (keepMine(d.title)) continue;
+            const theirs = readComposition(e.theirs as unknown as StoredDoc);
+            pending.current = null;
+            latest.current = theirs;
+            setDoc(theirs);
+            setPast([]);
+            setFuture([]);
+            setSave("saved");
+            return false;
+          }
           if (pending.current === d) pending.current = null;
           setRows((r) => r?.map((x) => (x._id === d._id ? { ...x, title: d.title, named: d.named, [templateField(d.template)]: d.data, _updatedAt: new Date().toISOString() } : x)) ?? r);
         }
@@ -154,7 +167,7 @@ export function Studio({ client }: { client: SanityClient }) {
     };
     saving.current = flush().finally(() => { saving.current = null; });
     return saving.current;
-  }, [client, fail]);
+  }, [guard, fail]);
 
   const loadExports = useCallback(async (id: string) => {
     if (latest.current?._id !== id) return;
@@ -203,9 +216,10 @@ export function Studio({ client }: { client: SanityClient }) {
       while (pending.current) {
         if (!(await saveNow()) || request !== openRequest.current) return;
       }
+      guard.see(d);
       select(readComposition(d));
     },
-    [client, saveNow, select, fail],
+    [client, guard, saveNow, select, fail],
   );
 
   /** Upload an exported MP4 to Sanity and list it on the composition. */
@@ -336,13 +350,15 @@ export function Studio({ client }: { client: SanityClient }) {
     const t = templateById(doc.template);
     if (!t) return;
     autoRan.current = true;
+    // a link exports once, even if you leave the Motion tab and come back
+    const formats = linkedExport.splice(0);
     const id = "motion-export-link";
     const progress = (title: string) => toast.push({ id, status: "info", title, duration: 600_000 });
     (async () => {
       const done: string[] = [];
       try {
-        for (const [i, format] of linkedExport.entries()) {
-          const label = `Rendering ${aspectLabel(format)}${linkedExport.length > 1 ? ` (${i + 1} of ${linkedExport.length})` : ""}`;
+        for (const [i, format] of formats.entries()) {
+          const label = `Rendering ${aspectLabel(format)}${formats.length > 1 ? ` (${i + 1} of ${formats.length})` : ""}`;
           let shown = -1;
           progress(label);
           const source = compositionSource(t, doc.data);
@@ -509,7 +525,9 @@ export function Studio({ client }: { client: SanityClient }) {
       void _createdAt;
       void _updatedAt;
       await client.transaction().createOrReplace({ ...rest, _id: id, _type: TYPE }).delete(current._id).commit();
-      select(readComposition({ ...draft, _id: id }));
+      const published = await client.getDocument<StoredDoc>(id).catch(() => undefined);
+      if (published) guard.see(published);
+      select(readComposition(published ?? { ...draft, _id: id }));
       toast.push({ status: "success", title: `Published “${current.title}”` });
       void refresh();
     } catch (e) {
@@ -686,10 +704,13 @@ export function Studio({ client }: { client: SanityClient }) {
           key={reelId}
           client={client}
           id={reelId}
-          onOpenComposition={(id) => {
-            setReelId(null);
-            void open(id);
+          // the reel stays until the composition has loaded: clearing it first would open the newest composition instead
+          onOpenComposition={(id) => void open(id)}
+          onPublished={(id) => {
+            setReelId(id);
+            void refresh();
           }}
+          onAutoExport={() => linkedExport.splice(0)}
           onChanged={refresh}
           autoExport={linkedReelId && baseId(reelId) === baseId(linkedReelId) ? linkedExport : undefined}
           autoDownload={linkedDownload}
@@ -946,6 +967,7 @@ export function Studio({ client }: { client: SanityClient }) {
         <ExportDialog
           title={doc.title}
           source={compositionSource(template, doc.data)}
+          unfilled={placeholders(doc.data)}
           format={doc.data.format}
           fps={doc.data.fps}
           frame={frameRef.current}

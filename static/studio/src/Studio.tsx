@@ -5,6 +5,7 @@ import { applyPhoto, ControlSections, type PhotoTarget } from "../../../motion/s
 import { MediaPicker } from "../../../motion/studio/src/MediaPicker";
 import { baseId, isDraft, preferDrafts, slugify } from "../../../motion/studio/src/compositions";
 import { SiteServices, useLoadSiteServices } from "../../../motion/studio/src/siteServices";
+import { EditConflict, keepMine, saveGuard } from "../../../motion/studio/src/saveGuard";
 import { uploadAsset } from "../../../motion/studio/src/uploadAsset";
 import type { BaseData } from "../../../motion/engine";
 import { SIZES, type StaticData, type StaticFormat } from "../../engine";
@@ -52,6 +53,8 @@ export function Studio({ client }: { client: SanityClient }) {
   const pending = useRef<Piece | null>(null);
   const saving = useRef<Promise<boolean> | null>(null);
   const timer = useRef(0);
+  const openRequest = useRef(0);
+  const [guard] = useState(() => saveGuard(client));
 
   const refresh = useCallback(
     () =>
@@ -76,7 +79,21 @@ export function Studio({ client }: { client: SanityClient }) {
       try {
         while (pending.current) {
           const d = pending.current;
-          await client.patch(d._id).set({ title: d.title, named: d.named, layout: d.layout, [layoutField(d.layout)]: d.data }).commit();
+          try {
+            await guard.save(d._id, { title: d.title, named: d.named, layout: d.layout, [layoutField(d.layout)]: d.data });
+          } catch (e) {
+            if (!(e instanceof EditConflict)) throw e;
+            guard.see(e.theirs);
+            if (keepMine(d.title)) continue;
+            const theirs = readPiece(e.theirs as unknown as StoredPiece);
+            pending.current = null;
+            latest.current = theirs;
+            setDoc(theirs);
+            setPast([]);
+            setFuture([]);
+            setSave("saved");
+            return false;
+          }
           if (pending.current === d) pending.current = null;
           setRows((r) => r?.map((x) => (x._id === d._id ? { ...x, title: d.title, named: d.named, [layoutField(d.layout)]: d.data, _updatedAt: new Date().toISOString() } : x)) ?? r);
         }
@@ -93,7 +110,7 @@ export function Studio({ client }: { client: SanityClient }) {
       saving.current = null;
     });
     return saving.current;
-  }, [client, fail]);
+  }, [guard, fail]);
 
   const select = useCallback((next: Piece | null) => {
     latest.current = next;
@@ -112,18 +129,38 @@ export function Studio({ client }: { client: SanityClient }) {
 
   const open = useCallback(
     async (row: StoredPiece) => {
-      if (!(await saveNow())) return;
-      select(readPiece(row));
+      const request = ++openRequest.current;
+      // the list's copy of the open piece can be older than what's on screen, so clicking it changes nothing
+      if (!(await saveNow()) || request !== openRequest.current || latest.current?._id === row._id) return;
+      // read it again: someone may have changed it since the list loaded
+      const fresh = await client.getDocument<StoredPiece>(row._id).catch((e) => (fail("Couldn’t open that piece", e), undefined));
+      if (!fresh || request !== openRequest.current) return;
+      // edits can arrive while the next piece is loading
+      while (pending.current) if (!(await saveNow()) || request !== openRequest.current) return;
+      guard.see(fresh);
+      select(readPiece(fresh));
     },
-    [saveNow, select],
+    [client, guard, saveNow, select, fail],
   );
+
+  useEffect(() => {
+    const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
+      if (!pending.current) return;
+      event.preventDefault();
+      event.returnValue = true;
+    };
+    window.addEventListener("beforeunload", warnBeforeLeaving);
+    return () => window.removeEventListener("beforeunload", warnBeforeLeaving);
+  }, []);
 
   useEffect(() => {
     void refresh().then((list) => {
       const first = (linkedId && list.find((r) => baseId(r._id) === linkedId)) || list[0];
-      if (first && !latest.current) select(readPiece(first));
+      if (!first || latest.current) return;
+      guard.see(first);
+      select(readPiece(first));
     });
-  }, [refresh, select]);
+  }, [guard, refresh, select]);
 
   const update = (next: Piece) => {
     latest.current = next;
@@ -186,6 +223,8 @@ export function Studio({ client }: { client: SanityClient }) {
     if (!created) return;
     await refresh();
     setChoosing(false);
+    ++openRequest.current;
+    guard.see(created);
     select(readPiece(created as unknown as StoredPiece));
   };
 
@@ -197,12 +236,15 @@ export function Studio({ client }: { client: SanityClient }) {
       return fail("Couldn’t delete it", e);
     }
     if (latest.current && baseId(latest.current._id) === baseId(row._id)) {
+      ++openRequest.current;
       pending.current = null;
       select(null);
     }
     toast.push({ status: "success", title: `Deleted “${row.title}”` });
     const list = await refresh();
-    if (!latest.current && list[0]) select(readPiece(list[0]));
+    if (latest.current || !list[0]) return;
+    guard.see(list[0]);
+    select(readPiece(list[0]));
   };
 
   /** Upload each page to the media library and list it on the piece. */
@@ -264,7 +306,7 @@ export function Studio({ client }: { client: SanityClient }) {
             <button
               onClick={(e) => {
                 closeMenu(e.currentTarget);
-                void create(r.layout, readPiece(r));
+                void create(r.layout, piece);
               }}
             >
               Duplicate

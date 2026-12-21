@@ -4,8 +4,9 @@
 type Doc = Record<string, any> & { _id: string };
 
 export function fakeSanity(seed: Doc[]) {
-  const store = new Map<string, Doc>(seed.map((d) => [d._id, { _updatedAt: new Date().toISOString(), ...d }]));
-  const touch = (d: Doc) => ((d._updatedAt = new Date().toISOString()), d);
+  const rev = () => Math.random().toString(36).slice(2);
+  const store = new Map<string, Doc>(seed.map((d) => [d._id, { _updatedAt: new Date().toISOString(), _rev: rev(), ...d }]));
+  const touch = (d: Doc) => ((d._updatedAt = new Date().toISOString()), (d._rev = rev()), d);
   const client = {
     store,
     async fetch(query: string, params: Record<string, any> = {}) {
@@ -57,7 +58,9 @@ export function fakeSanity(seed: Doc[]) {
     },
     patch(id: string) {
       const ops: ((d: Doc) => void)[] = [];
+      let from: string | null = null;
       const p = {
+        ifRevisionId: (r: string) => ((from = r), p),
         set: (o: Record<string, any>) =>
           (ops.push((d) => {
             for (const [k, v] of Object.entries(o)) {
@@ -85,9 +88,11 @@ export function fakeSanity(seed: Doc[]) {
         setIfMissing: (o: Record<string, any>) => (ops.push((d) => Object.keys(o).forEach((k) => (d[k] ??= o[k]))), p),
         append: (k: string, items: any[]) => (ops.push((d) => (d[k] = [...(d[k] ?? []), ...items])), p),
         commit: async () => {
-          const d = store.get(id)!;
+          const d = store.get(id);
+          if (!d) throw new Error(`The document with the ID "${id}" was not found`);
+          if (from && d._rev !== from) throw Object.assign(new Error("Revision mismatch"), { statusCode: 409 });
           ops.forEach((f) => f(d));
-          return touch(d);
+          return structuredClone(touch(d));
         },
       };
       return p;

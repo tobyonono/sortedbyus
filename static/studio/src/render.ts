@@ -34,17 +34,6 @@ export async function renderPage(layout: Layout, data: StaticData, page: number)
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("The browser couldn’t make the PNG."))), "image/png"));
 }
 
-/** Words still in [square brackets]: placeholders for the owner, which shouldn't go out. */
-export function placeholders(data: unknown): string[] {
-  const found = new Set<string>();
-  const walk = (v: unknown) => {
-    if (typeof v === "string") for (const m of v.match(/\[[^\]]+\]/g) ?? []) found.add(m);
-    else if (v && typeof v === "object") Object.values(v).forEach(walk);
-  };
-  walk(data);
-  return [...found];
-}
-
 export function download(blob: Blob, filename: string) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);

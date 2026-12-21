@@ -9,6 +9,7 @@ export type ExportMeta = { format: FormatKey; fps: number; seconds: number; file
 export function ExportDialog({
   title,
   source,
+  unfilled = [],
   format,
   fps: startFps,
   frame,
@@ -18,6 +19,8 @@ export function ExportDialog({
   title: string;
   /** What to render: a composition or a reel. */
   source: PlayableSource;
+  /** Words still in [square brackets], to warn about. */
+  unfilled?: string[];
   /** The format and frame rate it's currently shown in (preselected). */
   format: FormatKey;
   fps: number;
@@ -165,6 +168,12 @@ export function ExportDialog({
           <input type="checkbox" checked={still} onChange={(e) => setStill(e.target.checked)} />
           Also save the current frame ({frame}) as PNG
         </label>
+
+        {!!unfilled.length && (
+          <p className="error" role="alert">
+            Still to fill in: {unfilled.join(", ")}. These are placeholders for the owner, so check them before this goes out.
+          </p>
+        )}
 
         {(missing.length > 0 || error) && (
           <div className="missing-photos" ref={notice} tabIndex={-1}>

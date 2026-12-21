@@ -8,9 +8,11 @@ import { framePreparer } from "./framePrep";
 import { imageFor, loadFonts, preloadImages } from "./media";
 
 export function PlayablePreview({
-  playable, width, still, poster, className, style, fluid,
+  playable, content, width, still, poster, className, style, fluid,
 }: {
   playable: Playable;
+  /** Stills that can be edited while on screen: something that changes with the words and settings, so it redraws. */
+  content?: string;
   width: number;
   still?: number;
   /** Looping previews: the frame to show instead when reduced motion is on. */
@@ -27,7 +29,7 @@ export function PlayablePreview({
   // Draw at the screen's pixel density so thumbnails stay sharp on retina displays.
   const dpr = typeof window === "undefined" ? 1 : Math.min(2, window.devicePixelRatio || 1);
   // Re-run when what's drawn changes, not on every render.
-  const key = `${playable.format}|${playable.fps}|${playable.frames()}|${playable.images().join("|")}|${still ?? ""}|${poster ?? ""}|${width}`;
+  const key = `${playable.format}|${playable.fps}|${playable.frames()}|${playable.images().join("|")}|${still ?? ""}|${poster ?? ""}|${width}|${content ?? ""}`;
   const latest = useRef(playable);
   latest.current = playable;
 

@@ -4,7 +4,8 @@ import { useState } from "react";
 import { Modal } from "../../../motion/studio/src/Modal";
 import { SIZES, sizeOf, type Layout, type StaticData } from "../../engine";
 import { PageCanvas } from "./Stage";
-import { download, placeholders, renderPage, zip } from "./render";
+import { placeholders } from "../../../motion/studio/src/placeholders";
+import { download, renderPage, zip } from "./render";
 
 export type ExportedPage = { page: number; filename: string; blob: Blob };
 

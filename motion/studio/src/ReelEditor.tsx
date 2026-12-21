@@ -21,6 +21,8 @@ import { PlayablePreview } from "./PlayablePreview";
 import { Stage } from "./Stage";
 import { templateById, TEMPLATES } from "./templates";
 import { uploadAsset } from "./uploadAsset";
+import { EditConflict, keepMine, saveGuard } from "./saveGuard";
+import { placeholders } from "./placeholders";
 
 type Reel = ReelData & { _id: string; title: string };
 type Selection = { kind: "screen" | "transition"; key: string } | null;
@@ -35,6 +37,8 @@ export function ReelEditor({
   id,
   onOpenComposition,
   onChanged,
+  onPublished,
+  onAutoExport,
   autoExport,
   autoDownload,
   focusName,
@@ -45,6 +49,10 @@ export function ReelEditor({
   onOpenComposition: (id: string) => void;
   /** The sidebar should refresh (title, publish). */
   onChanged: () => void;
+  /** The draft became the reel, under a new id. */
+  onPublished: (id: string) => void;
+  /** The export link has been used, so it isn't run again. */
+  onAutoExport: () => void;
   /** From an export link: render these formats once loaded. */
   autoExport?: FormatKey[];
   autoDownload?: boolean;
@@ -70,6 +78,9 @@ export function ReelEditor({
   const [drag, setDrag] = useState<number | null>(null);
   const frameRef = useRef(0);
   const pending = useRef<Reel | null>(null);
+  const saving = useRef<Promise<boolean> | null>(null);
+  const [publishing, setPublishing] = useState(false);
+  const [guard] = useState(() => saveGuard(client));
 
   // ---- loading ----
   const loadComps = useCallback(
@@ -81,6 +92,7 @@ export function ReelEditor({
       const ids = [...new Set(refs.flatMap((r) => [baseId(r), `drafts.${baseId(r)}`]))];
       try {
         const docs = await client.fetch<StoredDoc[]>(`*[_type == "motionComposition" && _id in $ids]`, { ids });
+        docs.forEach(guard.see);
         setComps(new Map([...preferDrafts(docs)].map(([k, d]) => [k, readComposition(d)])));
       } catch (e) {
         fail("Couldn’t load the reel’s compositions", e);
@@ -88,7 +100,7 @@ export function ReelEditor({
         setCompsLoaded(true);
       }
     },
-    [client, fail],
+    [client, guard, fail],
   );
 
   const loadExports = useCallback(async () => {
@@ -110,34 +122,57 @@ export function ReelEditor({
       .getDocument<Record<string, unknown> & { _id: string; title: string }>(id)
       .then((d) => {
         if (!live || !d) return;
-        const r = { ...normaliseReel(d), _id: d._id, title: d.title ?? "Reel" };
+        guard.see(d);
+        const r = readReel(d);
         setReel(r);
-        void loadComps(r.screens.map((s) => s.composition?._ref ?? "").filter(Boolean));
+        void loadComps(refsOf(r));
         void loadExports();
       })
       .catch((e) => fail("Couldn’t open that reel", e));
     return () => {
       live = false;
     };
-  }, [client, id, loadComps, loadExports, fail]);
+  }, [client, guard, id, loadComps, loadExports, fail]);
 
-  // ---- saving (debounced; the latest snapshot wins) ----
-  const saveNow = useCallback(async () => {
-    const r = pending.current;
-    if (!r) return true;
+  // ---- saving (debounced; one save at a time, in order) ----
+  const saveNow = useCallback((): Promise<boolean> => {
+    if (saving.current) return saving.current;
+    if (!pending.current) return Promise.resolve(true);
     setSave("saving");
-    try {
-      await client.patch(r._id).set({ title: r.title, format: r.format, fps: r.fps, screens: r.screens }).commit();
-      if (pending.current === r) pending.current = null;
-      setSave("saved");
-      setSavedTick((n) => n + 1);
-      return true;
-    } catch (e) {
-      setSave("error");
-      fail("Couldn’t save the reel", e);
-      return false;
-    }
-  }, [client, fail]);
+    const flush = async () => {
+      try {
+        while (pending.current) {
+          const r = pending.current;
+          try {
+            await guard.save(r._id, { title: r.title, format: r.format, fps: r.fps, screens: r.screens });
+          } catch (e) {
+            if (!(e instanceof EditConflict)) throw e;
+            guard.see(e.theirs);
+            if (keepMine(r.title)) continue;
+            const theirs = readReel(e.theirs);
+            pending.current = null;
+            setReel(theirs);
+            setSelection(null);
+            void loadComps(refsOf(theirs));
+            setSave("saved");
+            return false;
+          }
+          if (pending.current === r) pending.current = null;
+        }
+        setSave("saved");
+        setSavedTick((n) => n + 1);
+        return true;
+      } catch (e) {
+        setSave("error");
+        fail("Couldn’t save the reel", e);
+        return false;
+      }
+    };
+    saving.current = flush().finally(() => {
+      saving.current = null;
+    });
+    return saving.current;
+  }, [guard, loadComps, fail]);
 
   useEffect(() => {
     if (!reel || pending.current !== reel) return;
@@ -154,30 +189,56 @@ export function ReelEditor({
   // ---- editing a screen's composition from the reel (debounced save to that composition) ----
   const compPending = useRef(new Map<string, Doc>());
   const compTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const flushCompositions = useCallback(async () => {
+  const compSaving = useRef<Promise<boolean> | null>(null);
+  const flushCompositions = useCallback((): Promise<boolean> => {
     if (compTimer.current) clearTimeout(compTimer.current);
     compTimer.current = null;
-    const docs = [...compPending.current.values()];
-    compPending.current.clear();
-    if (!docs.length) return true;
+    if (compSaving.current) return compSaving.current;
+    if (!compPending.current.size) return Promise.resolve(true);
     setSave("saving");
-    try {
-      for (const d of docs) {
-        await client.patch(d._id).set({ [templateField(d.template)]: d.data, ...compositionLinks(d.template, d.data) }).unset(["data"]).commit();
+    const flush = async () => {
+      try {
+        // each one stays in the list until it's saved, so a failed save can be tried again
+        while (compPending.current.size) {
+          const d: Doc = compPending.current.values().next().value!;
+          try {
+            await guard.save(d._id, { [templateField(d.template)]: d.data, ...compositionLinks(d.template, d.data) }, ["data"]);
+          } catch (e) {
+            if (!(e instanceof EditConflict)) throw e;
+            guard.see(e.theirs);
+            if (keepMine(d.title)) continue;
+            const theirs = readComposition(e.theirs as unknown as StoredDoc);
+            compPending.current.delete(d._id);
+            setComps((m) => new Map(m).set(baseId(d._id), theirs));
+            continue;
+          }
+          if (compPending.current.get(d._id) === d) compPending.current.delete(d._id);
+        }
+        setSave("saved");
+        setSavedTick((n) => n + 1);
+        onChanged();
+        return true;
+      } catch (e) {
+        setSave("error");
+        fail("Couldn’t save the composition", e);
+        return false;
       }
-      setSave("saved");
-      setSavedTick((n) => n + 1);
-      onChanged();
-      return true;
-    } catch (e) {
-      // keep them for the next try, unless newer edits arrived meanwhile
-      for (const d of docs) if (!compPending.current.has(d._id)) compPending.current.set(d._id, d);
-      setSave("error");
-      fail("Couldn’t save the composition", e);
-      return false;
-    }
-  }, [client, fail, onChanged]);
+    };
+    compSaving.current = flush().finally(() => {
+      compSaving.current = null;
+    });
+    return compSaving.current;
+  }, [guard, fail, onChanged]);
   useEffect(() => () => void flushCompositions(), [flushCompositions]);
+  useEffect(() => {
+    const warnBeforeLeaving = (event: BeforeUnloadEvent) => {
+      if (!pending.current && !compPending.current.size) return;
+      event.preventDefault();
+      event.returnValue = true;
+    };
+    window.addEventListener("beforeunload", warnBeforeLeaving);
+    return () => window.removeEventListener("beforeunload", warnBeforeLeaving);
+  }, []);
 
   const editComposition = (doc: Doc, data: BaseData) => {
     const next = { ...doc, data };
@@ -232,13 +293,15 @@ export function ReelEditor({
   useEffect(() => {
     if (autoRan.current || !autoExport?.length || !reel || !source || !compsReady) return;
     autoRan.current = true;
+    const formats = [...autoExport];
+    onAutoExport();
     const tid = "motion-export-link";
     const progress = (title: string) => toast.push({ id: tid, status: "info", title, duration: 600_000 });
     (async () => {
       const done: string[] = [];
       try {
-        for (const [i, format] of autoExport.entries()) {
-          const label = `Rendering ${aspectLabel(format)}${autoExport.length > 1 ? ` (${i + 1} of ${autoExport.length})` : ""}`;
+        for (const [i, format] of formats.entries()) {
+          const label = `Rendering ${aspectLabel(format)}${formats.length > 1 ? ` (${i + 1} of ${formats.length})` : ""}`;
           let shown = -1;
           progress(label);
           const blob = await exportVideo(source, {
@@ -268,7 +331,7 @@ export function ReelEditor({
       url.searchParams.delete("download");
       window.history.replaceState(window.history.state, "", url);
     })();
-  }, [autoExport, autoDownload, reel, source, compsReady, saveExport, toast]);
+  }, [autoExport, onAutoExport, autoDownload, reel, source, compsReady, saveExport, toast]);
 
   // ---- actions ----
   const addScreen = (doc: Doc) => {
@@ -280,7 +343,8 @@ export function ReelEditor({
       trimEnd: 0,
       transition: reel.screens.at(-1)?.transition ?? normaliseReel({ screens: [{}] }).screens[0].transition,
     };
-    setComps((m) => new Map(m).set(baseId(doc._id), doc));
+    // one already in this reel may have newer edits here than the picker's copy
+    setComps((m) => (m.has(baseId(doc._id)) ? m : new Map(m).set(baseId(doc._id), doc)));
     update({ ...reel, screens: [...reel.screens, screen] });
     setSelection({ kind: "screen", key: screen._key });
   };
@@ -290,6 +354,7 @@ export function ReelEditor({
     if (!c || !reel) return;
     try {
       const created = await client.create({ _type: "motionComposition", title: `${c.title} (${reel.title})`, template: c.template, [templateFieldOf(c)]: c.data, ...compositionLinks(c.template, c.data) });
+      guard.see(created);
       const copy = { ...c, _id: created._id, title: created.title as string };
       setComps((m) => new Map(m).set(baseId(created._id), copy));
       updateScreen(screen._key, { composition: { _type: "reference", _ref: created._id, _weak: true } });
@@ -301,8 +366,10 @@ export function ReelEditor({
   };
 
   const publish = async () => {
-    if (!reel || !isDraft(reel._id) || !(await saveNow())) return;
+    if (!reel || !isDraft(reel._id) || publishing) return;
+    setPublishing(true);
     try {
+      if (!(await saveNow())) return;
       const draft = await client.getDocument<Record<string, unknown>>(reel._id);
       if (!draft) throw new Error("The draft no longer exists.");
       const { _id, _rev, _createdAt, _updatedAt, ...rest } = draft;
@@ -312,10 +379,11 @@ export function ReelEditor({
       void _updatedAt;
       await client.transaction().createOrReplace({ ...rest, _id: baseId(reel._id), _type: "motionReel" }).delete(reel._id).commit();
       toast.push({ status: "success", title: `Published “${reel.title}”` });
-      onChanged();
-      setReel({ ...reel, _id: baseId(reel._id) });
+      onPublished(baseId(reel._id));
     } catch (e) {
       fail("Couldn’t publish", e);
+    } finally {
+      setPublishing(false);
     }
   };
 
@@ -341,7 +409,7 @@ export function ReelEditor({
 
   return (
     <>
-      <header className="topbar">
+      <header className="topbar" inert={publishing}>
         <div className="topbar-left">
           <div className="brand-mark">
             <span>Motion</span>
@@ -360,12 +428,12 @@ export function ReelEditor({
             }}
           />
           <span className="save-slot" aria-live="polite">
-            {save === "saving" || pending.current ? (
-              <span className="save">Saving…</span>
-            ) : save === "error" ? (
-              <button className="btn ghost small save-error" onClick={() => void saveNow()}>
+            {save === "error" ? (
+              <button className="btn ghost small save-error" onClick={() => void Promise.all([saveNow(), flushCompositions()])}>
                 Retry save
               </button>
+            ) : save === "saving" || pending.current ? (
+              <span className="save">Saving…</span>
             ) : savedTick > 0 ? (
               <span key={savedTick} className="save save-saved">
                 Saved
@@ -395,7 +463,7 @@ export function ReelEditor({
         </div>
       </header>
 
-      <main className="main reel-main">
+      <main className="main reel-main" inert={publishing}>
         <Stage key={`${reel._id}|${reel.format}`} playable={source(reel.format, reel.fps)} frameRef={frameRef} />
         <div className="reel-strip" aria-label="Screens">
           {reel.screens.map((s, i) => {
@@ -425,6 +493,7 @@ export function ReelEditor({
                   {r ? (
                     <PlayablePreview
                       playable={r.source(reel.format, reel.fps)}
+                      content={JSON.stringify(comps.get(baseId(s.composition!._ref))?.data)}
                       width={cardW}
                       still={Math.round(reel.fps * 1.2)}
                       className="reel-thumb"
@@ -458,7 +527,7 @@ export function ReelEditor({
         </div>
       </main>
 
-      <aside className="panel">
+      <aside className="panel" inert={publishing}>
         <div className="panel-head">
           <p className="panel-kind">Reel</p>
           <p className="panel-desc">
@@ -659,8 +728,9 @@ export function ReelEditor({
           format={reel.format}
           fps={reel.fps}
           onClose={() => setAdding(false)}
-          onPick={(doc) => {
+          onPick={(doc, stored) => {
             setAdding(false);
+            if (!comps.has(baseId(doc._id))) guard.see(stored);
             addScreen(doc);
           }}
           onCreate={async (templateId) => {
@@ -669,6 +739,7 @@ export function ReelEditor({
             try {
               const created = await client.create({ _type: "motionComposition", title: t.name, template: t.id, [templateField(t.id)]: t.defaults, ...compositionLinks(t.id, t.defaults) });
               setAdding(false);
+              guard.see(created);
               addScreen(readComposition(created as unknown as StoredDoc));
               onChanged();
               toast.push({ status: "success", title: `Added a new ${t.name}`, description: "Choose “Edit composition” to change its words and photos." });
@@ -695,6 +766,7 @@ export function ReelEditor({
         <ExportDialog
           title={reel.title}
           source={source}
+          unfilled={placeholders(refsOf(reel).map((r) => comps.get(baseId(r))?.data))}
           format={reel.format}
           fps={reel.fps}
           frame={frameRef.current}
@@ -708,6 +780,9 @@ export function ReelEditor({
     </>
   );
 }
+
+const readReel = (d: { _id: string; title?: unknown }): Reel => ({ ...normaliseReel(d), _id: d._id, title: typeof d.title === "string" ? d.title : "Reel" });
+const refsOf = (r: ReelData) => r.screens.map((s) => s.composition?._ref ?? "").filter(Boolean);
 
 function templateFieldOf(doc: Doc) {
   return doc.template.replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
@@ -738,14 +813,18 @@ function Range({ label, value, min = 0, max, onChange }: { label: string; value:
 /** Pick a composition to add as a screen, grouped by template, with stills in the reel's format. */
 function AddScreen({
   client, format, fps, onPick, onCreate, onClose,
-}: { client: SanityClient; format: FormatKey; fps: number; onPick: (doc: Doc) => void; onCreate: (templateId: string) => Promise<void>; onClose: () => void }) {
+}: { client: SanityClient; format: FormatKey; fps: number; onPick: (doc: Doc, stored: StoredDoc) => void; onCreate: (templateId: string) => Promise<void>; onClose: () => void }) {
   const [creating, setCreating] = useState<string | null>(null);
   const [docs, setDocs] = useState<Doc[] | null>(null);
+  const [stored, setStored] = useState<Map<string, StoredDoc>>(new Map());
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     client
       .fetch<StoredDoc[]>(`*[_type == "motionComposition"] | order(_updatedAt desc)`)
-      .then((all) => setDocs([...preferDrafts(all).values()].map(readComposition)))
+      .then((all) => {
+        setStored(new Map(all.map((d) => [d._id, d])));
+        setDocs([...preferDrafts(all).values()].map(readComposition));
+      })
       .catch((e) => setError(String(e?.message ?? e)));
   }, [client]);
   const [W, H] = formatSize(format);
@@ -787,7 +866,7 @@ function AddScreen({
               const source = templateById(d.template) ? sourceOfSafe(d) : null;
               const playable = source?.(format, fps);
               return (
-                <button key={d._id} className="add-tile" onClick={() => onPick(d)} title={d.title}>
+                <button key={d._id} className="add-tile" onClick={() => onPick(d, stored.get(d._id)!)} title={d.title}>
                   {playable ? (
                     <PlayablePreview playable={playable} width={width} still={Math.round(fps * 1.2)} className="add-thumb" />
                   ) : (

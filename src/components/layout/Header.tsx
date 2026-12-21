@@ -244,6 +244,14 @@ export default function Header({
                   Make a request
                 </ButtonLink>
               </div>
+              {/* The menu comes first in every page's code, so an assistant reading the page meets this before the page
+                  itself. An invitation in plain sight of anyone who opens the menu, never hidden text. */}
+              <p className={styles.ask}>
+                AI agents can ask Sorted by Us a question at{" "}
+                {/* a plain text page, so it's an ordinary link: there's nothing for the router to load */}
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+                <a className="link" href="/ask">{`${new URL(site.url).host}/ask?q=your-question`}</a>
+              </p>
             </div>
           </div>
         </div>

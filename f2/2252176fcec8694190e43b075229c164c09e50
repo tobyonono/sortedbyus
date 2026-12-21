@@ -1,0 +1,19 @@
+next.config.ts
+  s_c9878fe6e44aa3::t_9962341f04eb8e 24-30,74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f22252176fcec8694190e43b075229c164c09e50",
+  "prompts": {},
+  "sessions": {
+    "s_c9878fe6e44aa3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c2f2e59c-449a-41cd-ae94-82af911680d8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Toby Onono <ononop@tcd.ie>"
+    }
+  }
+}

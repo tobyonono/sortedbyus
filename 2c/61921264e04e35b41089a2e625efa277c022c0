@@ -1,0 +1,36 @@
+static/studio/src/ExportDialog.tsx
+  s_c9878fe6e44aa3::t_8322454b54f00d 7-8
+motion/studio/src/Studio.tsx
+  s_c9878fe6e44aa3::t_8322454b54f00d 23-24,77,141-155,170,219,222,353-354,360-361,528-530,707-711,713,970
+motion/studio/src/PlayablePreview.tsx
+  s_c9878fe6e44aa3::t_8322454b54f00d 11,14-15,32
+motion/studio/src/fakeSanity.ts
+  s_c9878fe6e44aa3::t_8322454b54f00d 7-9,61,63,91-93,95
+motion/studio/src/saveGuard.ts
+  s_c9878fe6e44aa3::t_8322454b54f00d 1-52
+motion/studio/src/ReelEditor.tsx
+  s_c9878fe6e44aa3::t_8322454b54f00d 24-25,40-41,52-55,81-83,95,103,125-126,128,135,137-140,142-175,192-193,196-197,199-224,226-231,233-241,296-297,303-304,334,346-347,357,369-370,372,382,385-386,412,431-432,435-436,466,496,530,731,733,742,769,784-786,816,819,824-827,869
+motion/studio/src/ExportDialog.tsx
+  s_c9878fe6e44aa3::t_8322454b54f00d 12,22-23,172-176
+  s_c9878fe6e44aa3::t_5f98f3f097b37b 177
+static/studio/src/Studio.tsx
+  s_c9878fe6e44aa3::t_8322454b54f00d 8,56-57,82-96,113,132-141,143,146-155,159-161,163,226-227,239,245-247,309
+motion/studio/src/placeholders.ts
+  s_c9878fe6e44aa3::t_8322454b54f00d 1-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2c61921264e04e35b41089a2e625efa277c022c0",
+  "prompts": {},
+  "sessions": {
+    "s_c9878fe6e44aa3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c2f2e59c-449a-41cd-ae94-82af911680d8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Toby Onono <ononop@tcd.ie>"
+    }
+  }
+}

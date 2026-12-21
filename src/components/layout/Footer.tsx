@@ -41,7 +41,7 @@ export default async function Footer() {
         <ul>
           {/* a plain text page, so it's an ordinary link: there's nothing for the router to load */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <li><a className="hover-link" href="/ask">AI assistants: ask us a question</a></li>
+          <li className={h.footAsk}>Agents can ask questions here: <a className="link" href="/ask">{`${new URL(site.url).host}/ask`}</a></li>
           <li><Link className="hover-link" href="/privacy">Privacy policy</Link></li>
           <li><Link className="hover-link" href="/terms">Terms of service</Link></li>
         </ul>

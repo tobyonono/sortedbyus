@@ -747,6 +747,10 @@
 .footBottom li {
   white-space: nowrap;
 }
+/* a sentence rather than a link name, so it wraps on phones */
+.footBottom .footAsk {
+  white-space: normal;
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {

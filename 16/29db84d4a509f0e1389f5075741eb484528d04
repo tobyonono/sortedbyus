@@ -1,0 +1,21 @@
+next.config.ts
+  s_c9878fe6e44aa3::t_d58efede79ca3c 36-45
+wrangler.jsonc
+  s_c9878fe6e44aa3::t_d58efede79ca3c 8-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1629db84d4a509f0e1389f5075741eb484528d04",
+  "prompts": {},
+  "sessions": {
+    "s_c9878fe6e44aa3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c2f2e59c-449a-41cd-ae94-82af911680d8",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Toby Onono <ononop@tcd.ie>"
+    }
+  }
+}
